@@ -344,7 +344,8 @@ public final class QueueEngine {
                 before.actualStartAt(),
                 before.completedAt(),
                 before.cancelledAt()));
-        return finish(state, AuditAction.HOLD, visitId, visits, null, OrderMode.PRESERVE);
+        // 挂起成功后整条候诊队列要按现行四类循环规则重新派生；已上屏的候诊者仍作为受保护前缀。
+        return finish(state, AuditAction.HOLD, visitId, visits, null, OrderMode.ENTRANT);
     }
 
     public static AppState recall(AppState state, String visitId) {

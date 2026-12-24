@@ -27,4 +27,4 @@
 
 - Java 自动测试 `scripts/test.ps1`：**1205 checks 全部 PASS**（Foundation 101、QueueEngine 122、OpdService 499、Persistence 116、HttpApi 367），原有上屏冻结断言保持。
 - 静态 QA `node tools/qa-static.mjs`：**30/30**。
-- 浏览器 QA `node tools/qa-screen-browser.mjs`：**40/40 assertions，0 console errors**；截图与报告在 `docs/qa/evidence/screen-workbench-browser/`。新增断言覆盖：电视窗口宽度不超过 760px 且小于主列宽、水平居中；两张卡片单列上下堆叠；纸白底/墨色文字；首次呼叫前队首可经 API 降级并恢复自动；呼叫中/就诊中/准备位卡片均无改为优先/改为普通/恢复自动；直接 POST 升级、降级、恢复自动均 409 且版本与审计不变；接诊位空档两位准备者同样锁定；准备位 3005 仍保留挂起/退号并在挂起后由 2009 补位；大屏卡片不显示类别标签与“人工”标记（含追加场景：人工覆盖并升为优先的 1005 上屏后，当前接诊区仍显示“优/人工”，电视屏卡片两者均不显示，截图 `07-manual-override-on-screen.png`）。
+- 浏览器 QA `node tools/qa-screen-browser.mjs`：**41/41 assertions，0 console errors**（ADR-010 挂起整队刷新后的当前结果）；截图与报告在 `docs/qa/evidence/screen-workbench-browser/`。新增断言覆盖：电视窗口宽度不超过 760px 且小于主列宽、水平居中；两张卡片单列上下堆叠；纸白底/墨色文字；首次呼叫前队首可经 API 降级并恢复自动；呼叫中/就诊中/准备位卡片均无改为优先/改为普通/恢复自动；直接 POST 升级、降级、恢复自动均 409 且版本与审计不变；接诊位空档两位准备者同样锁定；准备位 3005 仍保留挂起/退号，挂起后整条候诊队列刷新并由 1014 补位（见 [ADR-010](ADR-010-hold-refreshes-waiting-queue.md)）；大屏卡片不显示类别标签与“人工”标记（含追加场景：人工覆盖并升为优先的 1005 上屏后，当前接诊区仍显示“优/人工”，电视屏卡片两者均不显示，截图 `07-manual-override-on-screen.png`）。

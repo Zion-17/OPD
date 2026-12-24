@@ -312,7 +312,7 @@ async function main() {
         check((await text('#final-queue tbody tr')).includes('2009'), '下方等候表从 2009 开始');
         await shot('02-called-screen-ready.png');
 
-        // 准备者挂起：等候队首 2009 补屏幕第二位。
+        // 准备者挂起：整条候诊队列按现行规则重新派生，新队首 1014 补屏幕第二位。
         const prepareHold = await evaluate(`(() => {
             const card = document.querySelector('#final-queue .screen-card[data-visit-id="v-example-05"]');
             const button = [...card.querySelectorAll('button')].find((b) => b.textContent.trim() === '挂起' && !b.disabled);
@@ -322,29 +322,40 @@ async function main() {
         })()`);
         check(prepareHold === 'clicked', '大屏准备者卡片提供挂起');
         await waitIdle();
-        await waitFor('document.querySelector("#final-queue .screen-card[data-visit-id=\\"v-example-09\\"]")');
+        await waitFor('document.querySelector("#final-queue .screen-card[data-visit-id=\\"v-example-14\\"]")');
         cards = await screenCards();
         check(cards[0].visitId === 'v-example-13' && cards[0].status === '呼叫中'
-            && cards[1].visitId === 'v-example-09' && cards[1].status === '准备',
-            '准备者 3005 挂起后，2009 补屏幕第二位准备');
-        check(screenLocked(cards[1]), '补位到屏幕的 2009 同样不显示身份变更按钮');
+            && cards[1].visitId === 'v-example-14' && cards[1].status === '准备',
+            '准备者 3005 挂起后整条候诊队列刷新，1014 补屏幕第二位准备');
+        check(screenLocked(cards[1]), '补位到屏幕的 1014 同样不显示身份变更按钮');
+        const rowsAfterHold = await evaluate(
+            '[...document.querySelectorAll("#final-queue tbody tr .number")].map((n) => n.textContent.trim())');
+        check(JSON.stringify(rowsAfterHold) === JSON.stringify([
+            '3006', '2009', '4001', '1015', '3007', '2010', '4002',
+            '1016', '3008', '2011', '4003', '2012', '4004',
+        ]), '挂起 3005 后屏幕下方整条候诊队列按四类循环重新派生为 3006,2009,4001,1015,…');
         await click('#suspended-panel', '召回');
         await waitFor('!document.querySelector("#suspended-panel [data-visit-id]")');
         cards = await screenCards();
-        check(cards[1].visitId === 'v-example-09' && cards[1].status === '准备',
-            '召回 3005 后当前屏幕 Preparing 的 2009 不被挤掉');
+        check(cards[0].visitId === 'v-example-13' && cards[0].status === '呼叫中'
+            && cards[1].visitId === 'v-example-14' && cards[1].status === '准备',
+            '召回 3005 后当前屏幕准备的 1014 不被挤掉');
         const afterRecall = await evaluate(`(async () => {
             const state = (await (await fetch('/api/state')).json()).state;
-            return state.finalOrder.indexOf('v-example-05');
+            return {
+                index: state.finalOrder.indexOf('v-example-05'),
+                firstRow: document.querySelector('#final-queue tbody tr .number')?.textContent.trim() ?? '',
+            };
         })()`);
-        check(afterRecall >= 2, '被召回的 3005 位于屏幕下方等候队列');
+        check(afterRecall.index === 1 && afterRecall.firstRow === '3005',
+            '被召回的 3005 回到屏幕下方等候队列队首，不挤掉已上屏的 1014');
         await shot('03-prepared-hold-recall.png');
 
         await click('#consultation-panel', '开始接诊');
         await waitFor('document.querySelector("#consultation-panel")?.textContent.includes("就诊中")');
         cards = await screenCards();
-        check(cards[0].status === '就诊中' && cards[1].visitId === 'v-example-09' && cards[1].status === '准备',
-            '开始接诊后屏幕第一位就诊中、第二位准备');
+        check(cards[0].status === '就诊中' && cards[1].visitId === 'v-example-14' && cards[1].status === '准备',
+            '开始接诊后屏幕第一位就诊中、第二位准备 1014');
         check(screenLocked(cards[1]), '就诊中时第二位准备者仍不显示身份变更按钮');
         const consultLock = await apiAttempt('/api/visits/v-example-13/priority',
             { priority: false, reason: 'QA：就诊中不可降级' });
@@ -359,19 +370,19 @@ async function main() {
         await click('#consultation-panel', '挂起');
         await waitFor('document.querySelector("#consultation-panel")?.textContent.includes("接诊位空闲")');
         cards = await screenCards();
-        check(cards[0].visitId === 'v-example-09' && cards[0].status === '准备'
-            && cards[1].visitId === 'v-example-01' && cards[1].status === '准备',
-            '就诊中挂起后原第二位升第一位、第三位升第二位，二者仍为准备');
+        check(cards[0].visitId === 'v-example-14' && cards[0].status === '准备'
+            && cards[1].visitId === 'v-example-05' && cards[1].status === '准备',
+            '就诊中挂起后整条队列刷新：1014 升第一位、3005 升第二位，二者仍为准备');
         check(screenLocked(cards[0]) && screenLocked(cards[1]), '接诊位空档时屏幕两位准备者均不显示身份变更按钮');
         check(cards[0].identityMarks.length === 0 && cards[1].identityMarks.length === 0,
             '接诊位空档时屏幕两位均不显示类别标签与“人工”标记');
-        const doubleLock = await apiAttempt('/api/visits/v-example-01/priority',
+        const doubleLock = await apiAttempt('/api/visits/v-example-05/priority',
             { priority: true, reason: 'QA：双准备位第二位不可升级' });
         check(doubleLock.status === 409 && doubleLock.code === 'ACTION_NOT_ALLOWED'
             && doubleLock.revisionAfter === doubleLock.revisionBefore
             && doubleLock.auditAfter === doubleLock.auditBefore,
-            '接诊位空档时第二位准备者 4001 升级被拒，状态、版本、审计不变');
-        check((await text('#consultation-panel')).includes('2009')
+            '接诊位空档时第二位准备者 3005 升级被拒，状态、版本、审计不变');
+        check((await text('#consultation-panel')).includes('1014')
             && await evaluate('[...document.querySelectorAll("#consultation-panel button")].some((b) => b.textContent.trim() === "呼叫" && !b.disabled)'),
             '升到第一位的准备者等待医生再次呼叫');
         await shot('05-first-held-two-preparing.png');
@@ -379,9 +390,9 @@ async function main() {
         await click('#consultation-panel', '呼叫');
         await waitFor('document.querySelector("#consultation-panel")?.textContent.includes("呼叫中")');
         cards = await screenCards();
-        check(cards[0].visitId === 'v-example-09' && cards[0].status === '呼叫中'
-            && cards[1].visitId === 'v-example-01' && cards[1].status === '准备',
-            '再次呼叫后原准备者 2009 变为呼叫中，4001 补准备');
+        check(cards[0].visitId === 'v-example-14' && cards[0].status === '呼叫中'
+            && cards[1].visitId === 'v-example-05' && cards[1].status === '准备',
+            '再次呼叫后原准备者 1014 变为呼叫中，3005 补准备');
         await shot('06-recalled-prompt-called.png');
 
         // 追加场景：带人工覆盖且升为优先的患者上屏后，大屏仍只显示患者身份信息。

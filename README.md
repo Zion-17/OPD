@@ -23,22 +23,22 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run.ps1 -Port 8080
 当前浏览器与静态证据：
 
 ```powershell
-node tools/qa-screen-browser.mjs           # 当前患者大屏/电视窗口排版/前两位递补/在屏身份锁定/去类别与人工标记验证：40/40 断言，0 控制台错误
+node tools/qa-screen-browser.mjs           # 当前患者大屏/电视窗口排版/前两位递补/挂起整队刷新/在屏身份锁定/去类别与人工标记验证：41/41 断言，0 控制台错误
 node tools/qa-static.mjs --out docs/qa/evidence/two-level-queue-static.json   # 30/30
 node tools/perf-bench.mjs --writes 150 --reads 30 --out benchmarks/perf-after-run1.json
 node tools/perf-bench.mjs --classes build/baseline-classes --writes 150 --reads 30 --out benchmarks/perf-before-rerun.json
 ```
 
-`tools/qa-screen-browser.mjs` 起一个隔离服务（临时端口、临时数据目录）与无头 Chrome 1440×900，验证：电视窗口不超过 760px、在主列内水平居中、两张卡片单列上下堆叠、纸白底墨色文字；首次呼叫前大屏为空、16 人全部在下方等候表，且队首 1013 仍可经 API 人工降级并恢复自动；呼叫 1013 后大屏第一位呼叫中、第二位 3005 准备，3005 卡片不显示改为优先/改为普通/恢复自动（挂起、退号保留），呼叫中与准备位的升级、降级、恢复自动直连 POST 均 409 且版本、审计不变；大屏卡片不显示优/普等类别标签与“人工”覆盖标记；挂起准备者 3005 后 2009 补到第二位且同样无身份按钮；召回 3005 落在屏幕下方不挤掉 2009；开始接诊后 1013 就诊中、2009 准备且就诊中不可降级；挂起就诊中 1013 后 2009 升第一位、4001 升第二位且两者仍为准备、均无身份按钮，4001 升级被拒；再次呼叫 2009 后进入呼叫中、4001 保持准备；追加场景：人工覆盖并升为优先的 1005 上屏后，当前接诊区仍带“优/人工”，电视屏卡片不显示类别标签与“人工”标记。报告 `docs/qa/evidence/screen-workbench-browser/report.json`，截图在其 `screenshots/`。`tools/qa-state-machine-browser.mjs` 与 `docs/qa/evidence/state-machine-browser/`、`docs/qa/evidence/two-level-queue-browser/` 为 ADR-007 之前的历史 QA，不再作为当前验收依据。
+`tools/qa-screen-browser.mjs` 起一个隔离服务（临时端口、临时数据目录）与无头 Chrome 1440×900，验证：电视窗口不超过 760px、在主列内水平居中、两张卡片单列上下堆叠、纸白底墨色文字；首次呼叫前大屏为空、16 人全部在下方等候表，且队首 1013 仍可经 API 人工降级并恢复自动；呼叫 1013 后大屏第一位呼叫中、第二位 3005 准备，3005 卡片不显示改为优先/改为普通/恢复自动（挂起、退号保留），呼叫中与准备位的升级、降级、恢复自动直连 POST 均 409 且版本、审计不变；大屏卡片不显示优/普等类别标签与“人工”覆盖标记；挂起准备者 3005 后整条候诊队列按现行规则重新派生（屏幕下方为 `3006,2009,4001,1015,…`），新队首 1014 补到第二位且同样无身份按钮；召回 3005 回到屏幕下方队首（`3005,2009,4001,…`）不挤掉 1014；开始接诊后 1013 就诊中、1014 准备且就诊中不可降级；挂起就诊中 1013 后整条队列再次刷新，1014 升第一位、3005 升第二位且两者仍为准备、均无身份按钮，3005 升级被拒；再次呼叫 1014 后进入呼叫中、3005 保持准备；追加场景：人工覆盖并升为优先的 1005 上屏后，当前接诊区仍带“优/人工”，电视屏卡片不显示类别标签与“人工”标记。报告 `docs/qa/evidence/screen-workbench-browser/report.json`，截图在其 `screenshots/`。`tools/qa-state-machine-browser.mjs` 与 `docs/qa/evidence/state-machine-browser/`、`docs/qa/evidence/two-level-queue-browser/` 为 ADR-007 之前的历史 QA，不再作为当前验收依据。
 
 `tools/qa-browser.mjs`、`qa-http.mjs`、`qa-density.mjs`、`ui-benchmark.mjs` 是 v1 历史 QA 工具，未按 schemaVersion 2 重写，当前可能不再通过；`docs/qa/report.md` 等旧报告保留为 v1 历史，不是当前验收依据。
 
-## 现行规则摘要（ADR-008，2026-12-24）
+## 现行规则摘要（ADR-008，2026-12-24；挂起整队刷新见 ADR-010）
 
 - **四类基础队**仍各自只装 WAITING 并按 suffix 数值升序；显示号/统一后缀流水和人工升降级不变（后缀不变，只换前缀）。
-- **最终顺序**仍按固定循环“优患→普患→优回→普回”取各类队首，基础队内 suffix 升序，空类跳过；常规叫号/挂起/退号只移除本人，其余顺序保持。
+- **最终顺序**仍按固定循环“优患→普患→优回→普回”取各类队首，基础队内 suffix 升序，空类跳过；叫号/退号只移除本人，其余顺序保持；**挂起成功后整条候诊队列按现行规则重新派生**（[ADR-010](docs/adr/ADR-010-hold-refreshes-waiting-queue.md)），屏幕前两位仍受保护。
 - **屏幕前两位保护**：第一次呼叫前屏幕为空；呼叫后屏幕第一位为呼叫中/就诊中、第二位为等候队首准备。接诊位暂时无人但已呼叫过时，等候队首两位占屏（均准备）。新签到、召回、退回/恢复候诊、屏幕下方改优先都不得挤掉屏幕前两位；已上屏候诊者的优先状态冻结。
-- **递补与“准备”**：第一位挂起/诊结/其他离场后，原第二位升第一位仍保持“准备”，原第三位升第二位准备；必须再次呼叫，第一位才进入呼叫中/就诊中。第二位离场由等候队首补准备。底层仍不新增 READY 状态。
+- **递补与“准备”**：第一位挂起/诊结/其他离场后，原第二位升第一位仍保持“准备”，原第三位升第二位准备；必须再次呼叫，第一位才进入呼叫中/就诊中。第二位挂起时先刷新整队，再由刷新后的等候队首补准备（示例：挂起 3005 后 1014 补位）。底层仍不新增 READY 状态。
 - **业务时钟**：`业务时间＝系统时间＋偏移量`，默认偏移 0，跟随服务端系统时间（Asia/Shanghai）每秒走动；保留快进，新增“还原系统时间”清偏移；自然走时不写盘、不推进 revision；调时只影响之后记录，不改历史时间与已冻结资格。
 - **自动回诊**：挂号时取业务时间 `T`，同一 `patientId` 历史 `actualStartAt` 存在 `T−24h ≤ actualStartAt < T` 即回诊；正好 24h 算，超过不算；只在点“开始接诊”写 `actualStartAt`，挂号时冻结，之后不重算。
 

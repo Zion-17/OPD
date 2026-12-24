@@ -149,9 +149,9 @@ final class QueueEngineTest {
                 "hold 目标状态转为已挂起");
         t.equal(ex(2, 3, 4), held.queues().get(QueueCategory.STANDARD_RETURN),
                 "挂起只从所属基础队列移除目标，其余仍按 suffix 升序");
-        t.equal(ex(13, 5, 9, 14, 6, 10, 2, 15, 7, 11, 3, 16, 8, 12, 4),
+        t.equal(ex(13, 5, 9, 2, 14, 6, 10, 3, 15, 7, 11, 4, 16, 8, 12),
                 held.finalOrder(),
-                "挂起 4001 后只移除该成员，其余候诊者保持既有顺序");
+                "挂起 4001 后整条候诊队列按固定四类循环重新派生，4002 进入普通回诊轮转");
         t.equal(initial.revision(), held.revision(), "领域引擎不自行改 revision");
         t.equal(initial.nextSuffix(), held.nextSuffix(), "挂起不改统一后缀计数器");
         t.equal(initial.patients(), held.patients(), "挂起不改患者集合");
@@ -172,18 +172,18 @@ final class QueueEngineTest {
         t.equal(ex(10, 11, 12),
                 heldMiddle.queues().get(QueueCategory.PRIORITY_RETURN),
                 "挂起优先回诊队首 2009 只影响该基础队列");
-        t.equal(ex(13, 5, 1, 14, 6, 10, 2, 15, 7, 11, 3, 16, 8, 12, 4),
+        t.equal(ex(13, 5, 10, 1, 14, 6, 11, 2, 15, 7, 12, 3, 16, 8, 4),
                 heldMiddle.finalOrder(),
-                "挂起 2009 后不移位其余候诊者的既有相对顺序");
+                "挂起 2009 后整条候诊队列按固定四类循环重新派生，2010 进入优先回诊轮转");
         AppState recalledMiddle = QueueEngine.recall(heldMiddle, "v-example-09");
         t.equal(initial.finalOrder(), recalledMiddle.finalOrder(),
                 "优先回诊 2009 召回后按 suffix 9 回到基础队首位，最终顺序恢复");
         InvariantChecker.requireValid(recalledMiddle);
 
         AppState heldHead = QueueEngine.hold(initial, "v-example-13");
-        t.equal(ex(5, 9, 1, 14, 6, 10, 2, 15, 7, 11, 3, 16, 8, 12, 4),
+        t.equal(ex(14, 5, 9, 1, 15, 6, 10, 2, 16, 7, 11, 3, 8, 12, 4),
                 heldHead.finalOrder(),
-                "挂起最终队首 1013 后，原第二位 3005 补位");
+                "挂起最终队首 1013 后，整条候诊队列按四类循环从优先患者 1014 重新派生");
         AppState recalledHead = QueueEngine.recall(heldHead, "v-example-13");
         t.equal(initial.finalOrder(),
                 recalledHead.finalOrder(),
@@ -373,15 +373,15 @@ final class QueueEngineTest {
                 "屏幕下方改优先不影响屏幕第一位");
         InvariantChecker.requireValid(upgradedBelow);
 
-        // 第二位（准备者）挂起：第一位的呼叫中不动，第三位 2009 补到准备位。
+        // 第二位（准备者）挂起：第一位的呼叫中不动，整条候诊队列重新派生后由新队首 1014 补到准备位。
         AppState preparedHeld = QueueEngine.hold(called, "v-example-05");
         t.equal(VisitStatus.SUSPENDED, visit(preparedHeld, "v-example-05").status(),
                 "准备中的屏幕患者可以挂起");
-        t.equal(List.of("v-example-09"), QueueEngine.screenWaitingIds(preparedHeld),
-                "准备者挂起后由等候队首 2009 补到屏幕第二位");
+        t.equal(List.of("v-example-14"), QueueEngine.screenWaitingIds(preparedHeld),
+                "准备者挂起后整条候诊队列刷新，由优先患者队首 1014 补到屏幕第二位");
         AppState preparedRecalled = QueueEngine.recall(preparedHeld, "v-example-05");
-        t.equal("v-example-09", preparedRecalled.finalOrder().get(0),
-                "召回 3005 不能挤掉当前准备者 2009");
+        t.equal("v-example-14", preparedRecalled.finalOrder().get(0),
+                "召回 3005 不能挤掉当前准备者 1014");
         t.check(!QueueEngine.screenWaitingIds(preparedRecalled).contains("v-example-05"),
                 "召回的 3005 回到屏幕下方等候队列");
         InvariantChecker.requireValid(preparedRecalled);
