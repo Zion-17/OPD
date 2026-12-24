@@ -1,0 +1,381 @@
+{
+  "startedAt": "2026-12-23T00:32:39.358Z",
+  "assertions": [
+    {
+      "ok": true,
+      "message": "空态显示候诊队列为空"
+    },
+    {
+      "ok": true,
+      "message": "空态接诊位空闲"
+    },
+    {
+      "ok": true,
+      "message": "空态接诊区说明"
+    },
+    {
+      "ok": true,
+      "message": "示例通过接口载入成功"
+    },
+    {
+      "ok": true,
+      "message": "示例 16 人全部在候诊顺序"
+    },
+    {
+      "ok": true,
+      "message": "摘要：16 人候诊、接诊位空闲"
+    },
+    {
+      "ok": true,
+      "message": "空闲时显示下一位候选 4001（后缀 1）"
+    },
+    {
+      "ok": true,
+      "message": "空闲时提供叫号按钮"
+    },
+    {
+      "ok": true,
+      "message": "候诊顺序首位 4001 标为下一位"
+    },
+    {
+      "ok": true,
+      "message": "候诊行仍显示可用文字状态"
+    },
+    {
+      "ok": true,
+      "message": "API 快照提供派生展示字段：示例 4001 年龄 36、checkedIn=true"
+    },
+    {
+      "ok": true,
+      "message": "候诊行在显示号下显示患者序号 1"
+    },
+    {
+      "ok": true,
+      "message": "候诊行在姓名旁显示性别与年龄"
+    },
+    {
+      "ok": true,
+      "message": "候诊行患者姓名是患者资料入口"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：患者ID"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：患者序号"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：患者姓名"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：性别"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：年龄"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：是否优先"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：是否回诊"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：挂号时间"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：门诊时间"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：等候状态"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：是否签到"
+    },
+    {
+      "ok": true,
+      "message": "患者资料显示患者ID、序号与姓名"
+    },
+    {
+      "ok": true,
+      "message": "患者资料显示性别与年龄"
+    },
+    {
+      "ok": true,
+      "message": "患者资料显示实际优先及其自动来源"
+    },
+    {
+      "ok": true,
+      "message": "患者资料显示是否回诊"
+    },
+    {
+      "ok": true,
+      "message": "未填写计划门诊时间时患者资料显示空值与说明"
+    },
+    {
+      "ok": true,
+      "message": "患者资料显示是否签到与等候状态"
+    },
+    {
+      "ok": true,
+      "message": "患者资料显示挂号时间"
+    },
+    {
+      "ok": true,
+      "message": "关闭患者资料后焦点回到原患者入口"
+    },
+    {
+      "ok": true,
+      "message": "固定示例整表按 suffix 数值升序，不按类别轮转"
+    },
+    {
+      "ok": true,
+      "message": "挂起 4003 后移出候诊顺序"
+    },
+    {
+      "ok": true,
+      "message": "挂起者出现在已挂起/已过号区并可召回"
+    },
+    {
+      "ok": true,
+      "message": "召回 4003 按 suffix 3 回到原相对位置，整表恢复 4001,4002,4003,4004…"
+    },
+    {
+      "ok": true,
+      "message": "改优先标记只把 3005 改为 1005 并进入优先初诊分类"
+    },
+    {
+      "ok": true,
+      "message": "改优先标记后 suffix 5 仍排在上方，全表名次不变"
+    },
+    {
+      "ok": true,
+      "message": "四类分类视图也按 suffix 排：优先初诊为 1005、1013、1014、1015、1016"
+    },
+    {
+      "ok": true,
+      "message": "工作台明确公示后缀升序与优先标记不改名次"
+    },
+    {
+      "ok": true,
+      "message": "规则证据结束后重新载入示例以继续状态机 smoke"
+    },
+    {
+      "ok": true,
+      "message": "叫号后候诊顺序移出 4001，剩 15 人"
+    },
+    {
+      "ok": true,
+      "message": "接诊区显示已叫号 4001"
+    },
+    {
+      "ok": true,
+      "message": "已叫号提供开始接诊"
+    },
+    {
+      "ok": true,
+      "message": "叫号 4001 后按 suffix 升序，下一位候选为 4002"
+    },
+    {
+      "ok": true,
+      "message": "叫号后剩余候诊者仍按 suffix 数值升序"
+    },
+    {
+      "ok": true,
+      "message": "重呼后状态仍为已叫号"
+    },
+    {
+      "ok": true,
+      "message": "开始接诊不改候诊人数"
+    },
+    {
+      "ok": true,
+      "message": "就诊中显示实际开始时间"
+    },
+    {
+      "ok": true,
+      "message": "就诊中出现完成当前按钮"
+    },
+    {
+      "ok": true,
+      "message": "在诊期间新患者挂号并签到成功"
+    },
+    {
+      "ok": true,
+      "message": "新签到后原就诊中 4001 不被降级"
+    },
+    {
+      "ok": true,
+      "message": "新签到者进入候诊，候诊人数 15→16"
+    },
+    {
+      "ok": true,
+      "message": "新签到者出现在候诊顺序"
+    },
+    {
+      "ok": true,
+      "message": "就诊中的 4001 仍在当前接诊区"
+    },
+    {
+      "ok": true,
+      "message": "完成当前不自动开始下一位，候诊人数仍为 16"
+    },
+    {
+      "ok": true,
+      "message": "完成后显示下一位候选"
+    },
+    {
+      "ok": true,
+      "message": "过号后右侧已挂起/已过号区显示记录"
+    },
+    {
+      "ok": true,
+      "message": "过号后候诊人数 16→15"
+    },
+    {
+      "ok": true,
+      "message": "过号后接诊位空闲可再叫号"
+    },
+    {
+      "ok": true,
+      "message": "过号恢复候诊后回到候诊顺序"
+    },
+    {
+      "ok": true,
+      "message": "过号恢复的 4002 按 suffix 2 回到第一行，不排尾"
+    },
+    {
+      "ok": true,
+      "message": "恢复候诊后已过号区清空"
+    },
+    {
+      "ok": true,
+      "message": "新增待签到患者成功，显示号 3018"
+    },
+    {
+      "ok": true,
+      "message": "取号与到场视图显示待签到者"
+    },
+    {
+      "ok": true,
+      "message": "待签到行提供退号按钮"
+    },
+    {
+      "ok": true,
+      "message": "待签到卡片在姓名旁显示性别与年龄"
+    },
+    {
+      "ok": true,
+      "message": "待签到卡片显示门诊时间（计划就诊）"
+    },
+    {
+      "ok": true,
+      "message": "挂号出生日期输入上限等于当前虚拟日期"
+    },
+    {
+      "ok": true,
+      "message": "出生日期标签写明不晚于当前虚拟日期"
+    },
+    {
+      "ok": true,
+      "message": "未来出生日期触发浏览器约束校验，表单不能提交"
+    },
+    {
+      "ok": true,
+      "message": "退号后待签到列表不再显示该患者"
+    },
+    {
+      "ok": true,
+      "message": "退号成功提示出现在通知区"
+    },
+    {
+      "ok": true,
+      "message": "界面新患者挂号表单可提交"
+    },
+    {
+      "ok": true,
+      "message": "界面新增患者自动获得顺序ID P0019，实际=P0019"
+    },
+    {
+      "ok": true,
+      "message": "界面新增患者进入待签到列表"
+    },
+    {
+      "ok": true,
+      "message": "界面新增患者姓名可打开患者资料"
+    },
+    {
+      "ok": true,
+      "message": "患者资料显示新的顺序患者ID P0019"
+    },
+    {
+      "ok": true,
+      "message": "已取消记录的患者姓名仍可打开患者资料"
+    },
+    {
+      "ok": true,
+      "message": "未签到即退号的记录在资料中显示是否签到=否、等候状态=已取消"
+    },
+    {
+      "ok": true,
+      "message": "退号后的资料仍保留计划门诊时间"
+    },
+    {
+      "ok": true,
+      "message": "审计视图显示新动作文字标签"
+    },
+    {
+      "ok": true,
+      "message": "回归结束时候诊队列 16 人"
+    },
+    {
+      "ok": true,
+      "message": "控制台视图可渲染：时钟与操作员"
+    },
+    {
+      "ok": true,
+      "message": "控制台账显示新状态计数"
+    },
+    {
+      "ok": true,
+      "message": "控制台账显示接诊位或下一位候选"
+    }
+  ],
+  "failures": [],
+  "console": [],
+  "screenshots": [
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\01-empty-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\10-patient-details-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\02-example-idle-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\13-hold-removed-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\14-recall-restored-original-position-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\15-priority-label-does-not-reorder-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\03-called-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\04-in-consultation-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\05-completed-next-candidate-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\06-absent-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\11-intake-pending-patient-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\07-intake-cancelled-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\12-patient-details-cancelled-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\08-audit-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\state-machine-browser\\screenshots\\09-control-1440x900.png"
+  ],
+  "finalMetrics": {
+    "scrollWidth": 1440,
+    "scrollHeight": 900,
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "rows": 16
+  },
+  "finishedAt": "2026-12-23T00:32:45.918Z",
+  "ok": true
+}

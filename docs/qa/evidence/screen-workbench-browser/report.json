@@ -1,0 +1,184 @@
+{
+  "startedAt": "2026-12-24T03:24:01.498Z",
+  "assertions": [
+    {
+      "ok": true,
+      "message": "示例载入成功"
+    },
+    {
+      "ok": true,
+      "message": "患者大屏是电视式窗口，不占满左侧主列全宽"
+    },
+    {
+      "ok": true,
+      "message": "电视窗口在左侧主列内水平居中"
+    },
+    {
+      "ok": true,
+      "message": "大屏两位上下两行堆叠，不再左右并列"
+    },
+    {
+      "ok": true,
+      "message": "大屏主体使用纸白底与墨色文字，不再是深色底"
+    },
+    {
+      "ok": true,
+      "message": "首次呼叫前大屏为空，两张屏幕卡都没有患者"
+    },
+    {
+      "ok": true,
+      "message": "首次呼叫前 16 人全部在下方等候列表"
+    },
+    {
+      "ok": true,
+      "message": "大屏明确提示尚未呼叫"
+    },
+    {
+      "ok": true,
+      "message": "首次呼叫前大屏为空，队首 1013 仍可人工降级"
+    },
+    {
+      "ok": true,
+      "message": "首次呼叫前队首 1013 可恢复自动"
+    },
+    {
+      "ok": true,
+      "message": "首次呼叫前改回自动后队首恢复 1013、3005，全部 16 人仍在下方"
+    },
+    {
+      "ok": true,
+      "message": "呼叫 1013 后屏幕第一位显示呼叫中"
+    },
+    {
+      "ok": true,
+      "message": "屏幕第二位由 3005 显示准备"
+    },
+    {
+      "ok": true,
+      "message": "已在屏幕的 1013、3005 不再重复出现在下方等候表"
+    },
+    {
+      "ok": true,
+      "message": "屏幕第一位呼叫中卡片不提供操作按钮"
+    },
+    {
+      "ok": true,
+      "message": "已上屏准备者 3005 不显示改为优先/改为普通/恢复自动，挂起与退号保留"
+    },
+    {
+      "ok": true,
+      "message": "大屏两位不显示优/普等类别标签与“人工”覆盖标记"
+    },
+    {
+      "ok": true,
+      "message": "屏幕准备位 3005 升级被拒，状态、版本、审计不变"
+    },
+    {
+      "ok": true,
+      "message": "屏幕准备位 3005 恢复自动被拒，状态、版本、审计不变"
+    },
+    {
+      "ok": true,
+      "message": "屏幕第一位呼叫中 1013 降级被拒，状态、版本、审计不变"
+    },
+    {
+      "ok": true,
+      "message": "屏幕第一位呼叫中 1013 恢复自动被拒，状态、版本、审计不变"
+    },
+    {
+      "ok": true,
+      "message": "下方等候表从 2009 开始"
+    },
+    {
+      "ok": true,
+      "message": "大屏准备者卡片提供挂起"
+    },
+    {
+      "ok": true,
+      "message": "准备者 3005 挂起后，2009 补屏幕第二位准备"
+    },
+    {
+      "ok": true,
+      "message": "补位到屏幕的 2009 同样不显示身份变更按钮"
+    },
+    {
+      "ok": true,
+      "message": "召回 3005 后当前屏幕 Preparing 的 2009 不被挤掉"
+    },
+    {
+      "ok": true,
+      "message": "被召回的 3005 位于屏幕下方等候队列"
+    },
+    {
+      "ok": true,
+      "message": "开始接诊后屏幕第一位就诊中、第二位准备"
+    },
+    {
+      "ok": true,
+      "message": "就诊中时第二位准备者仍不显示身份变更按钮"
+    },
+    {
+      "ok": true,
+      "message": "屏幕第一位就诊中 1013 仍不可降级，状态、版本、审计不变"
+    },
+    {
+      "ok": true,
+      "message": "就诊中提供挂起按钮"
+    },
+    {
+      "ok": true,
+      "message": "就诊中挂起后原第二位升第一位、第三位升第二位，二者仍为准备"
+    },
+    {
+      "ok": true,
+      "message": "接诊位空档时屏幕两位准备者均不显示身份变更按钮"
+    },
+    {
+      "ok": true,
+      "message": "接诊位空档时屏幕两位均不显示类别标签与“人工”标记"
+    },
+    {
+      "ok": true,
+      "message": "接诊位空档时第二位准备者 4001 升级被拒，状态、版本、审计不变"
+    },
+    {
+      "ok": true,
+      "message": "升到第一位的准备者等待医生再次呼叫"
+    },
+    {
+      "ok": true,
+      "message": "再次呼叫后原准备者 2009 变为呼叫中，4001 补准备"
+    },
+    {
+      "ok": true,
+      "message": "追加场景：重新载入固定示例"
+    },
+    {
+      "ok": true,
+      "message": "追加场景：将 3005 人工改为优先"
+    },
+    {
+      "ok": true,
+      "message": "带人工优先覆盖的患者上屏后，大屏不显示优/普类别标签与“人工”标记"
+    }
+  ],
+  "failures": [],
+  "console": [],
+  "screenshots": [
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\screen-workbench-browser\\screenshots\\01-before-first-call.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\screen-workbench-browser\\screenshots\\02-called-screen-ready.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\screen-workbench-browser\\screenshots\\03-prepared-hold-recall.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\screen-workbench-browser\\screenshots\\04-in-consultation-screen.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\screen-workbench-browser\\screenshots\\05-first-held-two-preparing.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\screen-workbench-browser\\screenshots\\06-recalled-prompt-called.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\screen-workbench-browser\\screenshots\\07-manual-override-on-screen.png"
+  ],
+  "finalState": [
+    {
+      "id": "v-example-05",
+      "status": "CALLED"
+    }
+  ],
+  "finishedAt": "2026-12-24T03:24:05.070Z",
+  "ok": true
+}

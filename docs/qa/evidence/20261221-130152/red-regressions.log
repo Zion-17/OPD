@@ -1,0 +1,13 @@
+﻿COMMAND: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
+STARTED: 2026-12-21T13:10:08.7472507+08:00
+EXIT_CODE: 1
+Build OK: 29 Java files -> build/classes
+PASS FoundationTest: 74 checks
+PASS QueueEngineTest: 26 checks
+Exception in thread "main" java.lang.AssertionError: 原因两端去 Unicode 空白，内部的 NBSP 保留；期望=加急 原因，实际=　加急 原因　
+	at opd.TestKit.check(TestKit.java:13)
+	at opd.TestKit.equal(TestKit.java:18)
+	at opd.OpdServiceTest.unicodeWhitespaceReasonsAreStrippedAndBlankReasonsRejected(OpdServiceTest.java:627)
+	at opd.OpdServiceTest.run(OpdServiceTest.java:52)
+	at opd.OpdServiceTest.main(OpdServiceTest.java:38)
+	at opd.AllTests.main(AllTests.java:10)

@@ -1,0 +1,129 @@
+﻿PROPERTIES {"title": null, "subject": null, "creator": "wjc", "description": null, "created": "2023-05-12T19:23:08", "modified": "2026-12-21T08:41:14"}
+DEFINED NAMES {}
+
+=== Sheet1 visible A1:S38 ===
+MERGED ['N20:O20', 'A1:S4', 'K6:M6', 'H20:K20', 'F7:H7', 'K7:M7']
+FREEZE None FILTER None TABLES [] VALIDATIONS []
+CONDITIONAL []
+A1 s '门诊排队规则\n1.四条队列，显示按照优先1001，优先回诊2001，普通3001，回诊4001分别开始计数。患者挂号的时候就获取序号，患者签到后加入队列，可以通过挂起，将患者移出等候队列，也可以召回挂起的患者重新入队\n2.要能够手动对患者的优先级进行提升和降级，升级或降级后相对序号不变，比如3003升级后就是1003，2022降级后就是4022\n3.年龄80岁以上的患者自动优先，24小时内有过门诊记录的患者自动回诊\n4.队列第一位的就诊状态是就诊中，第二位是准备，其余是等候，前两位的顺序不会因为后面加入的不同等级的患者改变。' 
+K6 s '回诊患者隔一插一' 
+S6 s '患者结构体' 
+F7 s '优先队列' 
+K7 s '普通队列' 
+S7 s '患者ID' 
+S8 s '患者序号' 
+F9 s '优先回诊患者' 
+H9 s '优先患者' 
+K9 s '回诊患者' 
+M9 s '普通患者' 
+S9 s '患者姓名' 
+H10 n 13 
+M10 n 5 
+S10 s '性别' 
+F11 n 9 
+G11 s '→' 
+K11 n 1 
+L11 s '→' 
+S11 s '年龄' 
+H12 n 14 
+M12 n 6 
+S12 s '是否优先' 
+F13 n 10 
+G13 s '→' 
+K13 n 2 
+L13 s '→' 
+S13 s '是否回诊' 
+H14 n 15 
+M14 n 7 
+S14 s '挂号时间' 
+F15 n 11 
+G15 s '→' 
+K15 n 3 
+L15 s '→' 
+S15 s '门诊时间' 
+H16 n 16 
+M16 n 8 
+S16 s '等候状态' 
+F17 n 12 
+G17 s '→' 
+K17 n 4 
+L17 s '→' 
+S17 s '是否签到' 
+H20 s '优先患者隔一插一' 
+N20 s '最终队列' 
+H21 s '优先队列' 
+K21 s '普通队列' 
+H22 n 13 
+I22 s '→' 
+J22 s '→' 
+N22 s '优' 
+O22 n 13 
+K23 n 5 
+N23 s '普' 
+O23 n 5 
+H24 n 9 
+I24 s '→' 
+J24 s '→' 
+N24 s '优回' 
+O24 n 9 
+K25 n 1 
+N25 s '回' 
+O25 n 1 
+H26 n 14 
+I26 s '→' 
+J26 s '→' 
+N26 s '优' 
+O26 n 14 
+K27 n 6 
+N27 s '普' 
+O27 n 6 
+H28 n 10 
+I28 s '→' 
+J28 s '→' 
+N28 s '优回' 
+O28 n 10 
+K29 n 2 
+N29 s '回' 
+O29 n 2 
+H30 n 15 
+I30 s '→' 
+J30 s '→' 
+N30 s '优' 
+O30 n 15 
+K31 n 7 
+N31 s '普' 
+O31 n 7 
+H32 n 11 
+I32 s '→' 
+J32 s '→' 
+N32 s '优回' 
+O32 n 11 
+K33 n 3 
+N33 s '回' 
+O33 n 3 
+H34 n 16 
+I34 s '→' 
+J34 s '→' 
+N34 s '优' 
+O34 n 16 
+K35 n 8 
+N35 s '普' 
+O35 n 8 
+H36 n 12 
+I36 s '→' 
+J36 s '→' 
+N36 s '优回' 
+O36 n 12 
+K37 n 4 
+N37 s '回' 
+O37 n 4 
+
+=== Sheet2 visible A1:A1 ===
+MERGED []
+FREEZE None FILTER None TABLES [] VALIDATIONS []
+CONDITIONAL []
+
+=== Sheet3 visible A1:A1 ===
+MERGED []
+FREEZE None FILTER None TABLES [] VALIDATIONS []
+CONDITIONAL []

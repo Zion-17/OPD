@@ -1,0 +1,27 @@
+{
+  "label": "v2 after one-fsync backup rotation",
+  "at": "2026-12-22T00:55:22.290Z",
+  "node": "v26.14.0",
+  "writes": 120,
+  "reads": 120,
+  "writePipeline": {
+    "count": 120,
+    "totalMs": 961.123,
+    "meanMs": 8.009,
+    "p50Ms": 6.92,
+    "p95Ms": 9.935,
+    "maxMs": 135.783,
+    "opsPerSecond": 124.854
+  },
+  "readState": {
+    "count": 120,
+    "totalMs": 57.197,
+    "meanMs": 0.477,
+    "p50Ms": 0.437,
+    "p95Ms": 0.72,
+    "maxMs": 0.888,
+    "opsPerSecond": 2098.019
+  },
+  "stateBytesApprox": 9643,
+  "finalRevision": 136
+}

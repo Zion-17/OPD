@@ -1,0 +1,27 @@
+{
+  "label": "v2 optimized run 2",
+  "at": "2026-12-22T00:58:54.134Z",
+  "node": "v26.14.0",
+  "writes": 150,
+  "reads": 30,
+  "writePipeline": {
+    "count": 150,
+    "totalMs": 530.538,
+    "meanMs": 3.537,
+    "p50Ms": 3.399,
+    "p95Ms": 4.799,
+    "maxMs": 7.569,
+    "opsPerSecond": 282.732
+  },
+  "readState": {
+    "count": 30,
+    "totalMs": 13.235,
+    "meanMs": 0.441,
+    "p50Ms": 0.435,
+    "p95Ms": 0.594,
+    "maxMs": 0.652,
+    "opsPerSecond": 2266.768
+  },
+  "stateBytesApprox": 9643,
+  "finalRevision": 166
+}

@@ -1,0 +1,220 @@
+<!doctype html>
+<!--
+THESIS: a working queue ledger, not a card dashboard: one viewport, one active job, four hard-edged views.
+OWN-WORLD: ink command bar, warm white paper, vermilion signal accent, thin rules, tabular figures, compact controls.
+STORY: read the live queue, take one action, then switch to the audit trail and see the reason; intake and setup are one click away.
+FIRST VIEWPORT: full-height split with the dense final queue on the left and four source queues plus the suspended tray on the right.
+FORM: tabbed operations ledger; direction pinned by the user's one-desktop-screen brief.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md.
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>门诊排队台 · 本机教学演示</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="app-shell">
+    <header class="topbar">
+        <a class="brand" href="#workspace" aria-label="门诊排队台 · 工作台">
+            <span class="brand-mark">OPD</span>
+            <span class="brand-text">门诊排队台<small>LOCAL · 虚构数据</small></span>
+        </a>
+        <nav class="app-nav" aria-label="主要视图">
+            <a class="nav-tab" href="#workspace" data-view="workspace" aria-keyshortcuts="1">
+                <span class="nav-num">1</span>工作台<span class="nav-count" id="nav-workspace-count">0</span>
+            </a>
+            <a class="nav-tab" href="#intake" data-view="intake" aria-keyshortcuts="2">
+                <span class="nav-num">2</span>取号与到场<span class="nav-count" id="nav-pending-count">0</span>
+            </a>
+            <a class="nav-tab" href="#audit" data-view="audit" aria-keyshortcuts="3">
+                <span class="nav-num">3</span>审计<span class="nav-count" id="nav-audit-count">0</span>
+            </a>
+            <a class="nav-tab" href="#control" data-view="control" aria-keyshortcuts="4">
+                <span class="nav-num">4</span>控制台
+            </a>
+        </nav>
+        <div class="top-status">
+            <div class="status-cell status-clock">
+                <span class="status-label">虚拟时刻</span>
+                <strong id="top-clock">—</strong>
+            </div>
+            <div class="status-cell status-operator">
+                <span class="status-label">操作员</span>
+                <strong id="top-operator">—</strong>
+            </div>
+            <div class="status-cell status-revision">
+                <span class="status-label">REV</span>
+                <strong id="revision">—</strong>
+            </div>
+        </div>
+    </header>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <main id="main" class="view-shell" tabindex="-1">
+        <section id="view-workspace" class="view" data-view-panel="workspace" aria-label="工作台">
+            <div class="workspace-grid">
+                <section class="panel work-main" aria-labelledby="final-heading">
+                    <header class="pane-head">
+                        <div class="pane-title-group">
+                            <h1 id="final-heading">患者大屏与排队顺序</h1>
+                            <span class="pane-note" id="final-summary">正在读取…</span>
+                        </div>
+                        <p class="rule-note"><span class="rule-dot" aria-hidden="true"></span>四类基础队内后缀升序 · 优患→普患→优回→普回循环 · 屏幕前两位受保护，后来者不挤占 · 首次呼叫后才出现屏幕两位</p>
+                    </header>
+                    <div id="consultation-panel" class="consultation-panel" aria-label="当前接诊"><p class="empty-state">正在加载接诊位…</p></div>
+                    <div id="final-queue" class="work-table"><p class="empty-state">正在加载排队顺序…</p></div>
+                </section>
+
+                <aside class="work-rail" aria-label="四类基础队、已挂起与已过号">
+                    <section class="panel rail-panel" aria-labelledby="queues-heading">
+                        <header class="pane-head">
+                            <h2 id="queues-heading">四类基础队</h2>
+                            <span class="pane-note">基础队 · 各类内按序号后缀升序</span>
+                        </header>
+                        <div id="source-queues"><p class="empty-state">正在加载四类队列…</p></div>
+                    </section>
+                    <section class="panel rail-panel rail-suspended" aria-labelledby="suspended-heading">
+                        <header class="pane-head">
+                            <h2 id="suspended-heading">已挂起 / 已过号</h2>
+                            <span class="pane-note" id="suspended-count">0 人</span>
+                        </header>
+                        <div id="suspended-panel"><p class="empty-state">正在加载已挂起…</p></div>
+                    </section>
+                </aside>
+            </div>
+        </section>
+
+        <section id="view-intake" class="view" data-view-panel="intake" aria-label="取号与到场" hidden>
+            <div class="intake-grid">
+                <section class="panel intake-form" aria-labelledby="registration-heading">
+                    <header class="pane-head">
+                        <h1 id="registration-heading">取号与登记</h1>
+                        <span class="pane-note">先取号 · 后签到</span>
+                    </header>
+                    <div id="registration-panel"><p class="empty-state">正在加载挂号表单…</p></div>
+                </section>
+                <div class="intake-flow">
+                    <section class="panel intake-pending" aria-labelledby="pending-heading">
+                        <header class="pane-head">
+                            <div class="pane-title-group">
+                                <h2 id="pending-heading">待签到</h2>
+                                <span class="pane-note">签到后进入所属类别队 · 队内按序号后缀升序</span>
+                            </div>
+                            <span class="pane-note" id="pending-count">0 人</span>
+                        </header>
+                        <div id="pending-list"><p class="empty-state">正在加载待签到…</p></div>
+                    </section>
+                    <section class="panel intake-completed" aria-labelledby="completed-heading">
+                        <header class="pane-head">
+                            <div class="pane-title-group">
+                                <h2 id="completed-heading">诊结 / 已取消</h2>
+                                <span class="pane-note">只读留存 · 再次挂号仅预选</span>
+                            </div>
+                            <span class="pane-note" id="completed-count">0 人</span>
+                        </header>
+                        <div id="completed-panel"><p class="empty-state">正在加载诊结记录…</p></div>
+                    </section>
+                </div>
+                <aside class="intake-rail" aria-label="在院台账与到场流程">
+                    <section class="panel intake-ledger" aria-labelledby="intake-ledger-heading">
+                        <header class="pane-head">
+                            <h2 id="intake-ledger-heading">在院台账</h2>
+                            <span class="pane-note">当前快照</span>
+                        </header>
+                        <div id="intake-overview"><p class="empty-state">正在读取在院概况…</p></div>
+                        <section class="intake-steps" aria-labelledby="intake-steps-heading">
+                            <h3 id="intake-steps-heading">到场流转</h3>
+                            <ol class="flow-steps">
+                                <li>
+                                    <span class="flow-step-num" aria-hidden="true">1</span>
+                                    <div><strong>挂号取号</strong><p>按挂号时冻结的资格生成显示号，只进入待签到。</p></div>
+                                </li>
+                                <li>
+                                    <span class="flow-step-num" aria-hidden="true">2</span>
+                                    <div><strong>到场签到</strong><p>按挂号时类别进入所属基础队等候，队内按序号后缀升序；未签到不占队位。</p></div>
+                                </li>
+                                <li>
+                                    <span class="flow-step-num" aria-hidden="true">3</span>
+                                    <div><strong>工作台接诊</strong><p>屏幕前两位受保护；呼叫后第一位进入呼叫中，第二位准备；第一位离场后按序递补，准备者需再呼叫才进入呼叫中。</p></div>
+                                </li>
+                            </ol>
+                        </section>
+                    </section>
+                </aside>
+            </div>
+        </section>
+
+        <section id="view-audit" class="view" data-view-panel="audit" aria-label="审计" hidden>
+            <section class="panel audit-panel" aria-labelledby="audit-heading">
+                <header class="pane-head">
+                    <h1 id="audit-heading">业务审计</h1>
+                    <span class="pane-note" id="audit-count-note">只追加 · 按发生顺序</span>
+                </header>
+                <div id="audit-log" class="audit-scroll" tabindex="0" aria-label="操作审计流水"><p class="empty-state">正在加载审计流水…</p></div>
+            </section>
+        </section>
+
+        <section id="view-control" class="view" data-view-panel="control" aria-label="控制台" hidden>
+            <div class="control-grid">
+                <div class="control-main">
+                    <section class="panel control-clock" aria-labelledby="clock-heading">
+                        <header class="pane-head">
+                            <div class="pane-title-group">
+                                <h1 id="clock-heading">时间与操作员</h1>
+                                <span class="pane-note">手动推进 · 不回算资格或队列</span>
+                            </div>
+                            <span class="pane-note">Asia/Shanghai · 允许回拨</span>
+                        </header>
+                        <div id="clock-bar"><p class="empty-state">正在加载业务时钟…</p></div>
+                    </section>
+                    <section class="panel control-demo" aria-labelledby="demo-heading">
+                        <header class="pane-head">
+                            <div class="pane-title-group">
+                                <h2 id="demo-heading">演示与数据</h2>
+                                <span class="pane-note">固定夹具与重置均需确认</span>
+                            </div>
+                        </header>
+                        <div id="demo-controls"><p class="empty-state">正在加载演示控制…</p></div>
+                    </section>
+                </div>
+                <aside class="control-rail" aria-label="当前台账与操作口径">
+                    <section class="panel control-ledger" aria-labelledby="control-ledger-heading">
+                        <header class="pane-head">
+                            <h2 id="control-ledger-heading">当前台账</h2>
+                            <span class="pane-note">同一份服务端快照</span>
+                        </header>
+                        <div id="control-ledger"><p class="empty-state">正在读取当前台账…</p></div>
+                    </section>
+                    <section class="panel control-guide" aria-labelledby="control-guide-heading">
+                        <header class="pane-head">
+                            <h2 id="control-guide-heading">快捷键与口径</h2>
+                            <span class="pane-note">非输入焦点时生效</span>
+                        </header>
+                        <ol class="key-map" aria-label="视图快捷键">
+                            <li><kbd>1</kbd><a href="#workspace">工作台</a><span>患者大屏、排队顺序、四类基础队与已挂起／已过号</span></li>
+                            <li><kbd>2</kbd><a href="#intake">取号与到场</a><span>登记、待签到与诊结／已取消</span></li>
+                            <li><kbd>3</kbd><a href="#audit">审计</a><span>按发生顺序回查原因与换队</span></li>
+                    <li><kbd>4</kbd><a href="#control">控制台</a><span>业务时间、操作员与演示数据</span></li>
+                        </ol>
+                        <div class="control-boundary">
+                            <h3>演示边界</h3>
+                            <p>本机回环、仅虚构数据；不连接真实 HIS，不用于真实医疗排队或医疗决策。</p>
+                            <p>调钟与操作员只影响之后的记录，不会重算已冻结的资格或重排已有队列。</p>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </section>
+    </main>
+</div>
+<dialog id="dialog" class="dialog"></dialog>
+<noscript><p class="noscript">此工作台需要启用 JavaScript 才能读取和操作服务端状态。</p></noscript>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

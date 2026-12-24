@@ -1,0 +1,27 @@
+{
+  "label": "v1 baseline (16-visit example)",
+  "at": "2026-12-22T00:48:46.315Z",
+  "node": "v26.14.0",
+  "writes": 120,
+  "reads": 120,
+  "writePipeline": {
+    "count": 120,
+    "totalMs": 1001.009,
+    "meanMs": 8.342,
+    "p50Ms": 8.113,
+    "p95Ms": 10.585,
+    "maxMs": 14.542,
+    "opsPerSecond": 119.879
+  },
+  "readState": {
+    "count": 120,
+    "totalMs": 43.052,
+    "meanMs": 0.359,
+    "p50Ms": 0.348,
+    "p95Ms": 0.455,
+    "maxMs": 0.59,
+    "opsPerSecond": 2787.333
+  },
+  "stateBytesApprox": 8923,
+  "finalRevision": 136
+}

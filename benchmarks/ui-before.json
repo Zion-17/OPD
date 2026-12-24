@@ -1,0 +1,135 @@
+{
+  "capturedAt": "2026-12-21T04:34:35.001Z",
+  "baseUrl": "http://127.0.0.1:18084",
+  "browser": "Chrome/159.0.8154.112",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "requestedViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "runs": 7,
+  "warmupRunsDiscarded": 1,
+  "layoutExample": {
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "scrollHeight": 2456,
+    "scrollWidth": 1425,
+    "screens": 2.729,
+    "finalRowsTotal": 16,
+    "finalRowsVisible": 5,
+    "sourceQueuesVisible": 0,
+    "visibleInteractiveControls": 17,
+    "renderedSections": 9,
+    "activeView": "all"
+  },
+  "tasks": {
+    "upgradeAndAudit": {
+      "full": {
+        "median": 31.4,
+        "min": 27.6,
+        "max": 35.2,
+        "samples": [
+          27.6,
+          29.2,
+          29.2,
+          31.4,
+          31.5,
+          32.6,
+          35.2
+        ]
+      },
+      "upgradeStep": {
+        "median": 27.7,
+        "min": 24.5,
+        "max": 29.7,
+        "samples": [
+          24.5,
+          26.6,
+          27,
+          27.7,
+          28.3,
+          29.6,
+          29.7
+        ]
+      },
+      "auditVisibleStep": {
+        "median": 2.8,
+        "min": 1.8,
+        "max": 7.5,
+        "samples": [
+          1.8,
+          2.2,
+          2.6,
+          2.8,
+          3.1,
+          3.2,
+          7.5
+        ]
+      }
+    },
+    "registerCheckInView": {
+      "full": {
+        "median": 52.3,
+        "min": 47.7,
+        "max": 64.1,
+        "samples": [
+          47.7,
+          48,
+          52,
+          52.3,
+          62.7,
+          63.2,
+          64.1
+        ]
+      },
+      "registerStep": {
+        "median": 31,
+        "min": 20.5,
+        "max": 32.1,
+        "samples": [
+          20.5,
+          29.2,
+          30,
+          31,
+          31.5,
+          31.7,
+          32.1
+        ]
+      },
+      "checkInStep": {
+        "median": 29.7,
+        "min": 15.1,
+        "max": 31.4,
+        "samples": [
+          15.1,
+          17,
+          17,
+          29.7,
+          30.2,
+          30.5,
+          31.4
+        ]
+      },
+      "finalVisibleStep": {
+        "median": 1.7,
+        "min": 1.4,
+        "max": 2.9,
+        "samples": [
+          1.4,
+          1.6,
+          1.6,
+          1.7,
+          1.8,
+          2,
+          2.9
+        ]
+      }
+    }
+  },
+  "method": {
+    "stateSetup": "HTTP reset + load example/reset to empty before each measured run",
+    "scrolling": "If the target is outside the viewport, use native smooth scroll and wait until it is visible; otherwise no scroll",
+    "input": "Set the form/textarea values through DOM setters, then click with DOM click; page reload excluded from timings",
+    "timing": "performance.now() inside the benchmark process around page interactions; includes CDP round trips and smooth scrolling"
+  }
+}

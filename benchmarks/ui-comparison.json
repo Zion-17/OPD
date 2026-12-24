@@ -1,0 +1,71 @@
+{
+  "viewport": "1440x900",
+  "browser": "Chrome/159.0.8154.112",
+  "samplesPerTask": 7,
+  "structural": {
+    "pageScrollHeightPx": {
+      "before": 2456,
+      "after": 900,
+      "changePct": -63.4
+    },
+    "screensToSeeWholePage": {
+      "before": 2.729,
+      "after": 1,
+      "changePct": -63.4
+    },
+    "finalRowsVisibleInFirstScreen": {
+      "before": 5,
+      "after": 16,
+      "changePct": 220
+    },
+    "sourceQueuesVisibleInFirstScreen": {
+      "before": 0,
+      "after": 4
+    },
+    "coreItemsVisibleInFirstScreen": {
+      "before": 5,
+      "after": 20,
+      "changePct": 300
+    },
+    "visibleInteractiveControls": {
+      "before": 17,
+      "after": 34,
+      "changePct": 100
+    }
+  },
+  "afterViews": {
+    "workspace": {
+      "scrollHeight": 900,
+      "innerHeight": 900,
+      "screens": 1
+    },
+    "intake": {
+      "scrollHeight": 900,
+      "innerHeight": 900,
+      "screens": 1
+    },
+    "audit": {
+      "scrollHeight": 900,
+      "innerHeight": 900,
+      "screens": 1
+    },
+    "control": {
+      "scrollHeight": 900,
+      "innerHeight": 900,
+      "screens": 1
+    }
+  },
+  "automationTimingMs": {
+    "upgradeAndAudit": {
+      "beforeMedian": 31.4,
+      "afterMedian": 33.5,
+      "changePct": 6.7
+    },
+    "registerCheckInView": {
+      "beforeMedian": 52.3,
+      "afterMedian": 68.1,
+      "changePct": 30.2
+    }
+  },
+  "interpretation": "Structural metrics improved by more than 50%; the short automated timing proxy did not improve and is reported separately without claiming a time saving."
+}

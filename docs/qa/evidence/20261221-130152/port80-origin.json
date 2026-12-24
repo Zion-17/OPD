@@ -1,0 +1,26 @@
+{
+  "health": {
+    "ok": true,
+    "data": {
+      "status": "UP"
+    }
+  },
+  "initialRevision": 0,
+  "attempts": [
+    {
+      "origin": "http://127.0.0.1",
+      "status": 200,
+      "ok": true,
+      "revision": 1,
+      "operator": "端口八十本机"
+    },
+    {
+      "origin": "http://localhost",
+      "status": 200,
+      "ok": true,
+      "revision": 2,
+      "operator": "端口八十回环"
+    }
+  ],
+  "finalRevision": 2
+}

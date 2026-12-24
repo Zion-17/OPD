@@ -1,0 +1,250 @@
+{
+  "capturedAt": "2026-12-23T00:32:37.811Z",
+  "files": [
+    "favicon.svg",
+    "index.html",
+    "js/api.js",
+    "js/app.js",
+    "js/components/audit-log.js",
+    "js/components/clock-bar.js",
+    "js/components/completed-panel.js",
+    "js/components/consultation-panel.js",
+    "js/components/demo-controls.js",
+    "js/components/dialogs.js",
+    "js/components/final-queue.js",
+    "js/components/patient-profile.js",
+    "js/components/pending-list.js",
+    "js/components/registration-panel.js",
+    "js/components/source-queues.js",
+    "js/components/suspended-panel.js",
+    "js/dom.js",
+    "js/labels.js",
+    "styles.css"
+  ],
+  "checks": [
+    {
+      "id": "syntax.js/api.js",
+      "ok": true,
+      "message": "js/api.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/app.js",
+      "ok": true,
+      "message": "js/app.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/components/audit-log.js",
+      "ok": true,
+      "message": "js/components/audit-log.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/components/clock-bar.js",
+      "ok": true,
+      "message": "js/components/clock-bar.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/components/completed-panel.js",
+      "ok": true,
+      "message": "js/components/completed-panel.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/components/consultation-panel.js",
+      "ok": true,
+      "message": "js/components/consultation-panel.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/components/demo-controls.js",
+      "ok": true,
+      "message": "js/components/demo-controls.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/components/dialogs.js",
+      "ok": true,
+      "message": "js/components/dialogs.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/components/final-queue.js",
+      "ok": true,
+      "message": "js/components/final-queue.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/components/patient-profile.js",
+      "ok": true,
+      "message": "js/components/patient-profile.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/components/pending-list.js",
+      "ok": true,
+      "message": "js/components/pending-list.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/components/registration-panel.js",
+      "ok": true,
+      "message": "js/components/registration-panel.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/components/source-queues.js",
+      "ok": true,
+      "message": "js/components/source-queues.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/components/suspended-panel.js",
+      "ok": true,
+      "message": "js/components/suspended-panel.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/dom.js",
+      "ok": true,
+      "message": "js/dom.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "syntax.js/labels.js",
+      "ok": true,
+      "message": "js/labels.js ES module 语法通过",
+      "actual": ""
+    },
+    {
+      "id": "ban./\\binnerHTML\\b/",
+      "ok": true,
+      "message": "前端 JS 不含危险模式 /\\binnerHTML\\b/",
+      "actual": []
+    },
+    {
+      "id": "ban./\\bouterHTML\\b/",
+      "ok": true,
+      "message": "前端 JS 不含危险模式 /\\bouterHTML\\b/",
+      "actual": []
+    },
+    {
+      "id": "ban./\\beval\\s*\\(/",
+      "ok": true,
+      "message": "前端 JS 不含危险模式 /\\beval\\s*\\(/",
+      "actual": []
+    },
+    {
+      "id": "ban./new\\s+Function\\b/",
+      "ok": true,
+      "message": "前端 JS 不含危险模式 /new\\s+Function\\b/",
+      "actual": []
+    },
+    {
+      "id": "ban./document\\.write\\b/",
+      "ok": true,
+      "message": "前端 JS 不含危险模式 /document\\.write\\b/",
+      "actual": []
+    },
+    {
+      "id": "ban.inline-script",
+      "ok": true,
+      "message": "首页不含内联脚本",
+      "actual": null
+    },
+    {
+      "id": "ban.inline-event",
+      "ok": true,
+      "message": "首页不含内联事件处理属性",
+      "actual": null
+    },
+    {
+      "id": "ban.remote-reference",
+      "ok": true,
+      "message": "运行时 HTML/CSS/JS 不引用远程脚本、样式、字体或模块",
+      "actual": null
+    },
+    {
+      "id": "css.braces",
+      "ok": true,
+      "message": "styles.css 花括号平衡",
+      "actual": null
+    },
+    {
+      "id": "html.lang",
+      "ok": true,
+      "message": "首页 lang 为 zh-CN",
+      "actual": null
+    },
+    {
+      "id": "html.skip-link",
+      "ok": true,
+      "message": "首页提供跳到主要内容链接",
+      "actual": null
+    },
+    {
+      "id": "html.favicon",
+      "ok": true,
+      "message": "首页声明本地 favicon 避免默认 404",
+      "actual": null
+    },
+    {
+      "id": "whitelist.exact",
+      "ok": true,
+      "message": "web/ 下运行时文件与 StaticFiles 白名单逐项一致（无多漏）",
+      "actual": {
+        "allowed": [
+          "favicon.svg",
+          "index.html",
+          "js/api.js",
+          "js/app.js",
+          "js/components/audit-log.js",
+          "js/components/clock-bar.js",
+          "js/components/completed-panel.js",
+          "js/components/consultation-panel.js",
+          "js/components/demo-controls.js",
+          "js/components/dialogs.js",
+          "js/components/final-queue.js",
+          "js/components/patient-profile.js",
+          "js/components/pending-list.js",
+          "js/components/registration-panel.js",
+          "js/components/source-queues.js",
+          "js/components/suspended-panel.js",
+          "js/dom.js",
+          "js/labels.js",
+          "styles.css"
+        ],
+        "files": [
+          "favicon.svg",
+          "index.html",
+          "js/api.js",
+          "js/app.js",
+          "js/components/audit-log.js",
+          "js/components/clock-bar.js",
+          "js/components/completed-panel.js",
+          "js/components/consultation-panel.js",
+          "js/components/demo-controls.js",
+          "js/components/dialogs.js",
+          "js/components/final-queue.js",
+          "js/components/patient-profile.js",
+          "js/components/pending-list.js",
+          "js/components/registration-panel.js",
+          "js/components/source-queues.js",
+          "js/components/suspended-panel.js",
+          "js/dom.js",
+          "js/labels.js",
+          "styles.css"
+        ]
+      }
+    },
+    {
+      "id": "csp.script-self",
+      "ok": true,
+      "message": "静态 CSP 保持 default-src/script-src 'self'",
+      "actual": null
+    }
+  ],
+  "failures": []
+}

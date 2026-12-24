@@ -1,0 +1,4913 @@
+{
+  "startedAt": "2026-12-21T05:16:06.556Z",
+  "baseUrl": "http://127.0.0.1:18184",
+  "outputDir": "F:\\Data\\Documents\\deepseek-harness\\OPD\\build\\qa-preview\\run2",
+  "browser": {
+    "product": "Chrome/159.0.8154.112",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "cases": [
+    {
+      "id": "P5-LAYOUT-EMPTY",
+      "title": "四视图空态布局与截图",
+      "ok": true,
+      "assertions": 12,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "P5-LAYOUT-EXAMPLE",
+      "title": "示例态四视图布局、密度与截图",
+      "ok": true,
+      "assertions": 18,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "P5-A-EXAMPLE",
+      "title": "A 示例：确认替换、取消零请求、16 号完整显示",
+      "ok": true,
+      "assertions": 10,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "P5-INTAKE-DRAFT",
+      "title": "取号表单模式切换保留草稿并把焦点放回控件",
+      "ok": true,
+      "assertions": 3,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "P5-B-REGISTRATION",
+      "title": "B/E/F 统一流水、80 岁、24h 回诊、到场表单与完成预选",
+      "ok": false,
+      "assertions": 20,
+      "failed": 1,
+      "error": null
+    },
+    {
+      "id": "P5-D-G-H-ACTIONS",
+      "title": "D/E/G/H 工作台操作、人工覆盖可见性、原因与焦点回退",
+      "ok": true,
+      "assertions": 19,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "P5-G-COMPLETE-FREEZE",
+      "title": "G 完成滑窗与新签到高优先不改冻结前两位",
+      "ok": true,
+      "assertions": 7,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "P5-CONTROL-J",
+      "title": "控制台设钟/回拨/快进/操作员/重置与只读约束",
+      "ok": true,
+      "assertions": 15,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "P5-NAV-AND-DIALOG",
+      "title": "四视图导航、历史、数字键、弹窗焦点与 Esc 取消",
+      "ok": true,
+      "assertions": 12,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "P5-RESYNC-CONFLICT",
+      "title": "过期 revision：409 后自动重读最新快照并可继续操作",
+      "ok": true,
+      "assertions": 5,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "P5-A11Y",
+      "title": "四视图语义、可访问名称、对比度、目标尺寸、键盘焦点与减少动态效果",
+      "ok": false,
+      "assertions": 51,
+      "failed": 1,
+      "error": null
+    },
+    {
+      "id": "P5-RESPONSIVE",
+      "title": "1366/1024/390/720×450 响应式、缩放与页面导航可见性",
+      "ok": true,
+      "assertions": 49,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "P5-CONSOLE",
+      "title": "全流程 console/资源错误为空",
+      "ok": true,
+      "assertions": 2,
+      "failed": 0,
+      "error": null
+    }
+  ],
+  "assertions": [
+    {
+      "case": "P5-LAYOUT-EMPTY",
+      "id": "empty.workspace.active",
+      "ok": true,
+      "message": "workspace 空态为当前视图",
+      "actual": "workspace"
+    },
+    {
+      "case": "P5-LAYOUT-EMPTY",
+      "id": "empty.workspace.no-horizontal-overflow",
+      "ok": true,
+      "message": "workspace 空态无横向溢出",
+      "actual": 1440
+    },
+    {
+      "case": "P5-LAYOUT-EMPTY",
+      "id": "empty.workspace.full-height",
+      "ok": true,
+      "message": "workspace 空态桌面端占满视口，底距 ≤24px",
+      "actual": {
+        "bottomGap": 14,
+        "scrollHeight": 900
+      }
+    },
+    {
+      "case": "P5-LAYOUT-EMPTY",
+      "id": "empty.intake.active",
+      "ok": true,
+      "message": "intake 空态为当前视图",
+      "actual": "intake"
+    },
+    {
+      "case": "P5-LAYOUT-EMPTY",
+      "id": "empty.intake.no-horizontal-overflow",
+      "ok": true,
+      "message": "intake 空态无横向溢出",
+      "actual": 1440
+    },
+    {
+      "case": "P5-LAYOUT-EMPTY",
+      "id": "empty.intake.full-height",
+      "ok": true,
+      "message": "intake 空态桌面端占满视口，底距 ≤24px",
+      "actual": {
+        "bottomGap": 14,
+        "scrollHeight": 900
+      }
+    },
+    {
+      "case": "P5-LAYOUT-EMPTY",
+      "id": "empty.audit.active",
+      "ok": true,
+      "message": "audit 空态为当前视图",
+      "actual": "audit"
+    },
+    {
+      "case": "P5-LAYOUT-EMPTY",
+      "id": "empty.audit.no-horizontal-overflow",
+      "ok": true,
+      "message": "audit 空态无横向溢出",
+      "actual": 1440
+    },
+    {
+      "case": "P5-LAYOUT-EMPTY",
+      "id": "empty.audit.full-height",
+      "ok": true,
+      "message": "audit 空态桌面端占满视口，底距 ≤24px",
+      "actual": {
+        "bottomGap": 14,
+        "scrollHeight": 900
+      }
+    },
+    {
+      "case": "P5-LAYOUT-EMPTY",
+      "id": "empty.control.active",
+      "ok": true,
+      "message": "control 空态为当前视图",
+      "actual": "control"
+    },
+    {
+      "case": "P5-LAYOUT-EMPTY",
+      "id": "empty.control.no-horizontal-overflow",
+      "ok": true,
+      "message": "control 空态无横向溢出",
+      "actual": 1440
+    },
+    {
+      "case": "P5-LAYOUT-EMPTY",
+      "id": "empty.control.full-height",
+      "ok": true,
+      "message": "control 空态桌面端占满视口，底距 ≤24px",
+      "actual": {
+        "bottomGap": 14,
+        "scrollHeight": 900
+      }
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.workspace.active",
+      "ok": true,
+      "message": "workspace 示例态为当前视图",
+      "actual": "workspace"
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.workspace.no-horizontal-overflow",
+      "ok": true,
+      "message": "workspace 示例态无横向溢出",
+      "actual": 1440
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.workspace.full-height",
+      "ok": true,
+      "message": "workspace 示例态桌面端占满视口，底距 ≤24px",
+      "actual": {
+        "bottomGap": 14,
+        "scrollHeight": 900
+      }
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.workspace.final-order-A",
+      "ok": true,
+      "message": "最终队列按 A 的 16 个号",
+      "actual": [
+        "1013",
+        "3005",
+        "2009",
+        "4001",
+        "1014",
+        "3006",
+        "2010",
+        "4002",
+        "1015",
+        "3007",
+        "2011",
+        "4003",
+        "1016",
+        "3008",
+        "2012",
+        "4004"
+      ]
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.workspace.16-rows",
+      "ok": true,
+      "message": "16 行最终队列全部在首屏",
+      "actual": 16
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.workspace.only-workspace",
+      "ok": true,
+      "message": "工作台不渲染其他视图的附加元素",
+      "actual": null
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.intake.active",
+      "ok": true,
+      "message": "intake 示例态为当前视图",
+      "actual": "intake"
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.intake.no-horizontal-overflow",
+      "ok": true,
+      "message": "intake 示例态无横向溢出",
+      "actual": 1440
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.intake.full-height",
+      "ok": true,
+      "message": "intake 示例态桌面端占满视口，底距 ≤24px",
+      "actual": {
+        "bottomGap": 14,
+        "scrollHeight": 900
+      }
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.intake.reference-elements",
+      "ok": true,
+      "message": "取号页含 4 条号段口径、3 步到场流转与 6 项在院计数",
+      "actual": {
+        "prefixRules": 4,
+        "flowSteps": 3,
+        "statusTally": 6,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.audit.active",
+      "ok": true,
+      "message": "audit 示例态为当前视图",
+      "actual": "audit"
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.audit.no-horizontal-overflow",
+      "ok": true,
+      "message": "audit 示例态无横向溢出",
+      "actual": 1440
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.audit.full-height",
+      "ok": true,
+      "message": "audit 示例态桌面端占满视口，底距 ≤24px",
+      "actual": {
+        "bottomGap": 14,
+        "scrollHeight": 900
+      }
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.control.active",
+      "ok": true,
+      "message": "control 示例态为当前视图",
+      "actual": "control"
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.control.no-horizontal-overflow",
+      "ok": true,
+      "message": "control 示例态无横向溢出",
+      "actual": 1440
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.control.full-height",
+      "ok": true,
+      "message": "control 示例态桌面端占满视口，底距 ≤24px",
+      "actual": {
+        "bottomGap": 14,
+        "scrollHeight": 900
+      }
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "example.control.reference-elements",
+      "ok": true,
+      "message": "控制台含 4 个快捷快进、4 项示例摘要、6 项实时台账与 4 个快捷键",
+      "actual": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 4,
+        "demoBrief": 4,
+        "ledgerFacts": 6,
+        "keyMap": 4
+      }
+    },
+    {
+      "case": "P5-LAYOUT-EXAMPLE",
+      "id": "layout.read-only",
+      "ok": true,
+      "message": "仅浏览四视图不改变 revision",
+      "actual": 48
+    },
+    {
+      "case": "P5-A-EXAMPLE",
+      "id": "example.dialog.title",
+      "ok": true,
+      "message": "示例弹窗标题说明动作",
+      "actual": "载入固定示例？"
+    },
+    {
+      "case": "P5-A-EXAMPLE",
+      "id": "example.dialog.explain",
+      "ok": true,
+      "message": "示例弹窗说明替换范围与取消行为",
+      "actual": "载入固定示例？\n\n这会替换当前全部患者、就诊、四队、最终队列和审计。示例为固定虚构快照，四类各 4 人，最终顺序按 A。版本号递增；取消不会发送任何请求。\n\n取消\n确认载入示例"
+    },
+    {
+      "case": "P5-A-EXAMPLE",
+      "id": "example.dialog.initial-focus",
+      "ok": true,
+      "message": "确认弹窗打开时焦点在弹窗内",
+      "actual": {
+        "open": true,
+        "title": "载入固定示例？",
+        "text": "载入固定示例？\n\n这会替换当前全部患者、就诊、四队、最终队列和审计。示例为固定虚构快照，四类各 4 人，最终顺序按 A。版本号递增；取消不会发送任何请求。\n\n取消\n确认载入示例",
+        "errorHidden": true,
+        "errorText": "",
+        "textareaValue": null,
+        "activeTag": "BUTTON",
+        "activeInDialog": true
+      }
+    },
+    {
+      "case": "P5-A-EXAMPLE",
+      "id": "example.cancel.no-write",
+      "ok": true,
+      "message": "取消载入示例不发送写请求",
+      "actual": 49
+    },
+    {
+      "case": "P5-A-EXAMPLE",
+      "id": "example.confirm.toast",
+      "ok": true,
+      "message": "确认后显示成功反馈与实际结果",
+      "actual": {
+        "hidden": false,
+        "kind": "success",
+        "text": "成功：已载入示例：四类各 4 人，最终顺序按 A。"
+      }
+    },
+    {
+      "case": "P5-A-EXAMPLE",
+      "id": "example.confirm.revision",
+      "ok": true,
+      "message": "确认载入示例只推进一次 revision",
+      "actual": 50
+    },
+    {
+      "case": "P5-A-EXAMPLE",
+      "id": "example.confirm.fixture",
+      "ok": true,
+      "message": "示例快照为 16 人、nextSuffix=17",
+      "actual": {
+        "nextSuffix": 17,
+        "visits": 16
+      }
+    },
+    {
+      "case": "P5-A-EXAMPLE",
+      "id": "example.final-order-A",
+      "ok": true,
+      "message": "DOM 中最终队列严格等于验收 A 顺序",
+      "actual": [
+        "1013",
+        "3005",
+        "2009",
+        "4001",
+        "1014",
+        "3006",
+        "2010",
+        "4002",
+        "1015",
+        "3007",
+        "2011",
+        "4003",
+        "1016",
+        "3008",
+        "2012",
+        "4004"
+      ]
+    },
+    {
+      "case": "P5-A-EXAMPLE",
+      "id": "example.first-two-status",
+      "ok": true,
+      "message": "示例首两位为就诊中与准备",
+      "actual": [
+        "就诊中",
+        "准备"
+      ]
+    },
+    {
+      "case": "P5-A-EXAMPLE",
+      "id": "example.source-queues",
+      "ok": true,
+      "message": "四类来源队各显示 4 人",
+      "actual": [
+        "4 人",
+        "4 人",
+        "4 人",
+        "4 人"
+      ]
+    },
+    {
+      "case": "P5-INTAKE-DRAFT",
+      "id": "draft.focus.to-toggle",
+      "ok": true,
+      "message": "切换挂号对象后焦点留在新的活动分段",
+      "actual": "已有患者"
+    },
+    {
+      "case": "P5-INTAKE-DRAFT",
+      "id": "draft.values-retained",
+      "ok": true,
+      "message": "新患者→已有患者→新患者后三项草稿均保留",
+      "actual": {
+        "name": "草稿患者",
+        "birthDate": "1946-12-21",
+        "plannedAt": "2026-12-22T09:00",
+        "focus": "新患者"
+      }
+    },
+    {
+      "case": "P5-INTAKE-DRAFT",
+      "id": "draft.focus.returned",
+      "ok": true,
+      "message": "切回新患者后焦点在新患者按钮",
+      "actual": "新患者"
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "B.first.prefix",
+      "ok": true,
+      "message": "80 岁新患者取后缀 001，前缀 1、自动优先且不自动回诊",
+      "actual": {
+        "id": "v-e9f53f70-4b9f-4254-9baf-db89756eff03",
+        "patientId": "p-4380ced8-ea20-4fbd-957d-e5361a74a2fd",
+        "suffix": 1,
+        "displayNumber": "1001",
+        "category": "PRIORITY_FIRST",
+        "status": "PENDING_CHECK_IN",
+        "autoPriority": true,
+        "manualPriorityOverride": null,
+        "effectivePriority": true,
+        "autoReturn": false,
+        "registeredAt": "2026-12-21T08:30:00+08:00",
+        "plannedAt": null,
+        "checkedInAt": null,
+        "heldAt": null,
+        "actualStartAt": null,
+        "completedAt": null,
+        "allowedActions": [
+          "CHECK_IN"
+        ]
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "B.first.explain",
+      "ok": true,
+      "message": "挂号反馈显示 1001 与自动优先原因",
+      "actual": {
+        "hidden": false,
+        "kind": "success",
+        "text": "成功：1001 待签到：挂号当天已满 80 周岁，自动优先。"
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "B.first.pending-ui-focus",
+      "ok": true,
+      "message": "挂号后只进待签到，清空表单并把焦点移回姓名",
+      "actual": {
+        "count": 1,
+        "text": "1001\n八十回诊\n优（优先初诊）\n待签到\n\n挂号：2026-12-21 08:30:00+08:00\n\n签到",
+        "focusName": "name"
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "B.first.check-in",
+      "ok": true,
+      "message": "签到后成为最终第 1 位并记录 actualStartAt",
+      "actual": {
+        "id": "v-e9f53f70-4b9f-4254-9baf-db89756eff03",
+        "patientId": "p-4380ced8-ea20-4fbd-957d-e5361a74a2fd",
+        "suffix": 1,
+        "displayNumber": "1001",
+        "category": "PRIORITY_FIRST",
+        "status": "IN_CONSULTATION",
+        "autoPriority": true,
+        "manualPriorityOverride": null,
+        "effectivePriority": true,
+        "autoReturn": false,
+        "registeredAt": "2026-12-21T08:30:00+08:00",
+        "plannedAt": null,
+        "checkedInAt": "2026-12-21T08:30:00+08:00",
+        "heldAt": null,
+        "actualStartAt": "2026-12-21T08:30:00+08:00",
+        "completedAt": null,
+        "allowedActions": [
+          "COMPLETE"
+        ]
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "B.first.complete",
+      "ok": true,
+      "message": "完成当前后状态已完成且最终队列清空",
+      "actual": {
+        "id": "v-e9f53f70-4b9f-4254-9baf-db89756eff03",
+        "patientId": "p-4380ced8-ea20-4fbd-957d-e5361a74a2fd",
+        "suffix": 1,
+        "displayNumber": "1001",
+        "category": "PRIORITY_FIRST",
+        "status": "COMPLETED",
+        "autoPriority": true,
+        "manualPriorityOverride": null,
+        "effectivePriority": true,
+        "autoReturn": false,
+        "registeredAt": "2026-12-21T08:30:00+08:00",
+        "plannedAt": null,
+        "checkedInAt": "2026-12-21T08:30:00+08:00",
+        "heldAt": null,
+        "actualStartAt": "2026-12-21T08:30:00+08:00",
+        "completedAt": "2026-12-21T08:30:00+08:00",
+        "allowedActions": []
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "F.clock.advance",
+      "ok": true,
+      "message": "快捷快进 +1 分钟只推进虚拟时钟 60 秒",
+      "actual": "2026-12-21T08:31:00+08:00"
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "E.frozen-no-recompute",
+      "ok": true,
+      "message": "调钟不重算已冻结资格、不追加业务审计",
+      "actual": {
+        "audit": 3,
+        "first": {
+          "id": "v-e9f53f70-4b9f-4254-9baf-db89756eff03",
+          "patientId": "p-4380ced8-ea20-4fbd-957d-e5361a74a2fd",
+          "suffix": 1,
+          "displayNumber": "1001",
+          "category": "PRIORITY_FIRST",
+          "status": "COMPLETED",
+          "autoPriority": true,
+          "manualPriorityOverride": null,
+          "effectivePriority": true,
+          "autoReturn": false,
+          "registeredAt": "2026-12-21T08:30:00+08:00",
+          "plannedAt": null,
+          "checkedInAt": "2026-12-21T08:30:00+08:00",
+          "heldAt": null,
+          "actualStartAt": "2026-12-21T08:30:00+08:00",
+          "completedAt": "2026-12-21T08:30:00+08:00",
+          "allowedActions": []
+        }
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "B.second.priority-return",
+      "ok": true,
+      "message": "80 岁且有 24h 内开始记录，后缀 002 显示 2002",
+      "actual": {
+        "id": "v-345afb23-9b9a-417c-9615-3424fdeabf8b",
+        "patientId": "p-4380ced8-ea20-4fbd-957d-e5361a74a2fd",
+        "suffix": 2,
+        "displayNumber": "2002",
+        "category": "PRIORITY_RETURN",
+        "status": "PENDING_CHECK_IN",
+        "autoPriority": true,
+        "manualPriorityOverride": null,
+        "effectivePriority": true,
+        "autoReturn": true,
+        "registeredAt": "2026-12-21T08:31:00+08:00",
+        "plannedAt": null,
+        "checkedInAt": null,
+        "heldAt": null,
+        "actualStartAt": null,
+        "completedAt": null,
+        "allowedActions": [
+          "CHECK_IN"
+        ]
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "B.second.explain",
+      "ok": true,
+      "message": "再次挂号反馈同时解释自动优先与自动回诊",
+      "actual": {
+        "hidden": false,
+        "kind": "success",
+        "text": "成功：2002 待签到：挂号当天已满 80 周岁，自动优先；24 小时内存在实际接诊开始记录，自动回诊。"
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "B.third.ordinary",
+      "ok": true,
+      "message": "普通新患者后缀 003 显示 3003，反馈未触发自动标记",
+      "actual": {
+        "visit": {
+          "id": "v-17bb9338-1ce4-4d71-a1d6-79e5e553fed0",
+          "patientId": "p-8947646a-1580-47fc-ae64-902306bf0e54",
+          "suffix": 3,
+          "displayNumber": "3003",
+          "category": "STANDARD_FIRST",
+          "status": "PENDING_CHECK_IN",
+          "autoPriority": false,
+          "manualPriorityOverride": null,
+          "effectivePriority": false,
+          "autoReturn": false,
+          "registeredAt": "2026-12-21T08:31:00+08:00",
+          "plannedAt": null,
+          "checkedInAt": null,
+          "heldAt": null,
+          "actualStartAt": null,
+          "completedAt": null,
+          "allowedActions": [
+            "CHECK_IN"
+          ]
+        },
+        "toast": {
+          "hidden": false,
+          "kind": "success",
+          "text": "成功：3003 待签到：未触发自动优先或自动回诊，按普通初诊取号。"
+        }
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "F.actual-start-at",
+      "ok": true,
+      "message": "普通患者签到成为首位，actualStartAt 用当前虚拟时刻",
+      "actual": {
+        "id": "v-17bb9338-1ce4-4d71-a1d6-79e5e553fed0",
+        "patientId": "p-8947646a-1580-47fc-ae64-902306bf0e54",
+        "suffix": 3,
+        "displayNumber": "3003",
+        "category": "STANDARD_FIRST",
+        "status": "IN_CONSULTATION",
+        "autoPriority": false,
+        "manualPriorityOverride": null,
+        "effectivePriority": false,
+        "autoReturn": false,
+        "registeredAt": "2026-12-21T08:31:00+08:00",
+        "plannedAt": null,
+        "checkedInAt": "2026-12-21T08:31:00+08:00",
+        "heldAt": null,
+        "actualStartAt": "2026-12-21T08:31:00+08:00",
+        "completedAt": null,
+        "allowedActions": [
+          "COMPLETE"
+        ]
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "F.clock.second-advance",
+      "ok": true,
+      "message": "第二次快进后时钟到 08:32:00",
+      "actual": "2026-12-21T08:32:00+08:00"
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "F.return-within-window",
+      "ok": true,
+      "message": "普通患者 24h 内再次挂号取后缀 004、显示 4004（回）",
+      "actual": {
+        "id": "v-cbee4091-4f83-4a65-b6f1-ac169cfc045f",
+        "patientId": "p-8947646a-1580-47fc-ae64-902306bf0e54",
+        "suffix": 4,
+        "displayNumber": "4004",
+        "category": "STANDARD_RETURN",
+        "status": "PENDING_CHECK_IN",
+        "autoPriority": false,
+        "manualPriorityOverride": null,
+        "effectivePriority": false,
+        "autoReturn": true,
+        "registeredAt": "2026-12-21T08:32:00+08:00",
+        "plannedAt": null,
+        "checkedInAt": null,
+        "heldAt": null,
+        "actualStartAt": null,
+        "completedAt": null,
+        "allowedActions": [
+          "CHECK_IN"
+        ]
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "F.return-explain",
+      "ok": true,
+      "message": "回诊反馈只解释 24h 开始记录，不误报 80 岁",
+      "actual": {
+        "hidden": false,
+        "kind": "success",
+        "text": "成功：4004 待签到：24 小时内存在实际接诊开始记录，自动回诊。"
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "B.fourth.standard-first",
+      "ok": true,
+      "message": "第五个后缀 005 给普通初诊，显示 3005",
+      "actual": {
+        "id": "v-5d3cfd4f-580a-4299-9352-c34a3a350431",
+        "patientId": "p-1d08c31e-6fbd-49e5-b3fe-37b40228eccc",
+        "suffix": 5,
+        "displayNumber": "3005",
+        "category": "STANDARD_FIRST",
+        "status": "PENDING_CHECK_IN",
+        "autoPriority": false,
+        "manualPriorityOverride": null,
+        "effectivePriority": false,
+        "autoReturn": false,
+        "registeredAt": "2026-12-21T08:32:00+08:00",
+        "plannedAt": null,
+        "checkedInAt": null,
+        "heldAt": null,
+        "actualStartAt": null,
+        "completedAt": null,
+        "allowedActions": [
+          "CHECK_IN"
+        ]
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "B.shared-counter",
+      "ok": true,
+      "message": "五次登记共用 001–005，nextSuffix=6，审计 9 条",
+      "actual": {
+        "nextSuffix": 6,
+        "patients": 3,
+        "visits": 5,
+        "audit": 9
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "B.intake-cards",
+      "ok": true,
+      "message": "待签到 3 张、已完成 2 张，计数与快照一致",
+      "actual": {
+        "pendingCards": 3,
+        "completedCards": 2,
+        "pendingCount": "3 人",
+        "completedCount": "2 人"
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "B.intake-filled-layout",
+      "ok": true,
+      "message": "待签到/已完成非空时取号页仍占满一屏且不溢出",
+      "actual": {
+        "bottomGap": 14,
+        "overflow": 1
+      }
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "J.preselect.no-write",
+      "ok": true,
+      "message": "再次挂号仅预选，不提交新挂号也不改 revision",
+      "actual": null
+    },
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "J.preselect.form",
+      "ok": false,
+      "message": "预选切到已有患者并选中该患者，焦点到下拉，提示说明尚需确认",
+      "actual": {
+        "mode": "已有患者",
+        "patientId": "p-4380ced8-ea20-4fbd-957d-e5361a74a2fd",
+        "focusName": "patientId",
+        "notice": "提示：已在挂号表单预选 八十回诊；确认资料并点击“挂号取号”才会提交。"
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "H.hold.moves-out",
+      "ok": true,
+      "message": "挂起后移出最终队列和类别队，保留号与资格",
+      "actual": {
+        "id": "v-example-01",
+        "patientId": "p-example-01",
+        "suffix": 1,
+        "displayNumber": "4001",
+        "category": "STANDARD_RETURN",
+        "status": "SUSPENDED",
+        "autoPriority": false,
+        "manualPriorityOverride": null,
+        "effectivePriority": false,
+        "autoReturn": true,
+        "registeredAt": "2026-12-21T08:30:00+08:00",
+        "plannedAt": null,
+        "checkedInAt": "2026-12-21T08:30:00+08:00",
+        "heldAt": "2026-12-21T08:30:00+08:00",
+        "actualStartAt": null,
+        "completedAt": null,
+        "allowedActions": [
+          "RECALL"
+        ]
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "H.hold.dom",
+      "ok": true,
+      "message": "挂起后列表 15 行、已挂起区出现召回",
+      "actual": {
+        "rows": 15,
+        "recall": "召回",
+        "active": "召回 4001"
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "H.hold.focus",
+      "ok": true,
+      "message": "挂起后焦点从消失的行移到同就诊的召回按钮",
+      "actual": "召回 4001"
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "H.recall.tail",
+      "ok": true,
+      "message": "召回回到原类别当前队尾，原号与类别不变",
+      "actual": {
+        "id": "v-example-01",
+        "patientId": "p-example-01",
+        "suffix": 1,
+        "displayNumber": "4001",
+        "category": "STANDARD_RETURN",
+        "status": "WAITING",
+        "autoPriority": false,
+        "manualPriorityOverride": null,
+        "effectivePriority": false,
+        "autoReturn": true,
+        "registeredAt": "2026-12-21T08:30:00+08:00",
+        "plannedAt": null,
+        "checkedInAt": "2026-12-21T08:30:00+08:00",
+        "heldAt": "2026-12-21T08:30:00+08:00",
+        "actualStartAt": null,
+        "completedAt": null,
+        "allowedActions": [
+          "HOLD",
+          "CHANGE_PRIORITY"
+        ]
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "H.recall.audit",
+      "ok": true,
+      "message": "召回追加一条 RECALL 审计",
+      "actual": {
+        "seq": 2,
+        "at": "2026-12-21T08:30:00+08:00",
+        "operator": "演示操作员",
+        "action": "RECALL",
+        "visitId": "v-example-01",
+        "displayNumberBefore": "4001",
+        "displayNumberAfter": "4001",
+        "categoryBefore": "STANDARD_RETURN",
+        "categoryAfter": "STANDARD_RETURN",
+        "statusBefore": "SUSPENDED",
+        "statusAfter": "WAITING",
+        "queueBefore": null,
+        "queueAfter": "STANDARD_RETURN"
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "D.reason-dialog",
+      "ok": true,
+      "message": "改优先弹窗说明对象并把焦点放在必填原因",
+      "actual": {
+        "open": true,
+        "title": "将 4001 升为优先",
+        "text": "将 4001 升为优先\n\n仅改变实际优先：后缀不变；写人工覆盖，从原类别队移除并接目标类别队尾。只有等候者可改，原因必填并进入审计。\n\n原因（必填）\n取消\n确认升为优先",
+        "errorHidden": true,
+        "errorText": "",
+        "textareaValue": "",
+        "activeTag": "TEXTAREA",
+        "activeInDialog": true
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "D.reason.required",
+      "ok": true,
+      "message": "空原因原地提示且不关闭弹窗",
+      "actual": {
+        "open": true,
+        "title": "将 4001 升为优先",
+        "text": "将 4001 升为优先\n\n仅改变实际优先：后缀不变；写人工覆盖，从原类别队移除并接目标类别队尾。只有等候者可改，原因必填并进入审计。\n\n原因（必填）\n\n请填写非空原因。\n\n取消\n确认升为优先",
+        "errorHidden": false,
+        "errorText": "请填写非空原因。",
+        "textareaValue": "",
+        "activeTag": "TEXTAREA",
+        "activeInDialog": true
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "D.reason.required.no-write",
+      "ok": true,
+      "message": "空原因不发送写请求、不改 revision",
+      "actual": 67
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "D.raise.prefix-and-override",
+      "ok": true,
+      "message": "4001 升级为 2001，只换前缀并写人工覆盖，自动回诊保留",
+      "actual": {
+        "id": "v-example-01",
+        "patientId": "p-example-01",
+        "suffix": 1,
+        "displayNumber": "2001",
+        "category": "PRIORITY_RETURN",
+        "status": "WAITING",
+        "autoPriority": false,
+        "manualPriorityOverride": true,
+        "effectivePriority": true,
+        "autoReturn": true,
+        "registeredAt": "2026-12-21T08:30:00+08:00",
+        "plannedAt": null,
+        "checkedInAt": "2026-12-21T08:30:00+08:00",
+        "heldAt": "2026-12-21T08:30:00+08:00",
+        "actualStartAt": null,
+        "completedAt": null,
+        "allowedActions": [
+          "HOLD",
+          "CHANGE_PRIORITY",
+          "RESTORE_AUTO"
+        ]
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "D.raise.tail",
+      "ok": true,
+      "message": "升级者接优先回诊队尾",
+      "actual": [
+        "v-example-09",
+        "v-example-10",
+        "v-example-11",
+        "v-example-12",
+        "v-example-01"
+      ]
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "D.raise.audit",
+      "ok": true,
+      "message": "改级审计含原因、前后号与前后队列",
+      "actual": {
+        "seq": 3,
+        "at": "2026-12-21T08:30:00+08:00",
+        "operator": "演示操作员",
+        "action": "CHANGE_PRIORITY",
+        "visitId": "v-example-01",
+        "displayNumberBefore": "4001",
+        "displayNumberAfter": "2001",
+        "categoryBefore": "STANDARD_RETURN",
+        "categoryAfter": "PRIORITY_RETURN",
+        "statusBefore": "WAITING",
+        "statusAfter": "WAITING",
+        "reason": "教学演示：升为优先",
+        "queueBefore": "STANDARD_RETURN",
+        "queueAfter": "PRIORITY_RETURN"
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "D.raise.dom-visible-override",
+      "ok": true,
+      "message": "工作台持续标出人工覆盖，行按钮可访问名称含号与姓名，焦点留在该行",
+      "actual": {
+        "manual": "人工",
+        "labels": [
+          "挂起 2001 示例患者01",
+          "将 2001 示例患者01 降为普通",
+          "恢复 2001 示例患者01 的自动优先"
+        ],
+        "focusInRow": true
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "D.restore.moves-back",
+      "ok": true,
+      "message": "恢复自动清空覆盖并回到 4001（普通回诊），未重算自动回诊",
+      "actual": {
+        "id": "v-example-01",
+        "patientId": "p-example-01",
+        "suffix": 1,
+        "displayNumber": "4001",
+        "category": "STANDARD_RETURN",
+        "status": "WAITING",
+        "autoPriority": false,
+        "manualPriorityOverride": null,
+        "effectivePriority": false,
+        "autoReturn": true,
+        "registeredAt": "2026-12-21T08:30:00+08:00",
+        "plannedAt": null,
+        "checkedInAt": "2026-12-21T08:30:00+08:00",
+        "heldAt": "2026-12-21T08:30:00+08:00",
+        "actualStartAt": null,
+        "completedAt": null,
+        "allowedActions": [
+          "HOLD",
+          "CHANGE_PRIORITY"
+        ]
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "D.restore.audit",
+      "ok": true,
+      "message": "恢复自动审计保留原因",
+      "actual": {
+        "seq": 4,
+        "at": "2026-12-21T08:30:00+08:00",
+        "operator": "演示操作员",
+        "action": "RESTORE_AUTO",
+        "visitId": "v-example-01",
+        "displayNumberBefore": "2001",
+        "displayNumberAfter": "4001",
+        "categoryBefore": "PRIORITY_RETURN",
+        "categoryAfter": "STANDARD_RETURN",
+        "statusBefore": "WAITING",
+        "statusAfter": "WAITING",
+        "reason": "教学演示：撤销人工优先",
+        "queueBefore": "PRIORITY_RETURN",
+        "queueAfter": "STANDARD_RETURN"
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "E.manual-downgrade",
+      "ok": true,
+      "message": "自然优先者 2009 可被人工降为 4009，自动资格事实未改",
+      "actual": {
+        "id": "v-example-09",
+        "patientId": "p-example-09",
+        "suffix": 9,
+        "displayNumber": "4009",
+        "category": "STANDARD_RETURN",
+        "status": "WAITING",
+        "autoPriority": true,
+        "manualPriorityOverride": false,
+        "effectivePriority": false,
+        "autoReturn": true,
+        "registeredAt": "2026-12-21T08:30:00+08:00",
+        "plannedAt": null,
+        "checkedInAt": "2026-12-21T08:30:00+08:00",
+        "heldAt": null,
+        "actualStartAt": null,
+        "completedAt": null,
+        "allowedActions": [
+          "HOLD",
+          "CHANGE_PRIORITY",
+          "RESTORE_AUTO"
+        ]
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "E.manual-downgrade.tail",
+      "ok": true,
+      "message": "降级者接普通回诊队尾",
+      "actual": [
+        "v-example-02",
+        "v-example-03",
+        "v-example-04",
+        "v-example-01",
+        "v-example-09"
+      ]
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "E.restore-natural-priority",
+      "ok": true,
+      "message": "人工降级后恢复自动，实际优先改变，回到 2009",
+      "actual": {
+        "id": "v-example-09",
+        "patientId": "p-example-09",
+        "suffix": 9,
+        "displayNumber": "2009",
+        "category": "PRIORITY_RETURN",
+        "status": "WAITING",
+        "autoPriority": true,
+        "manualPriorityOverride": null,
+        "effectivePriority": true,
+        "autoReturn": true,
+        "registeredAt": "2026-12-21T08:30:00+08:00",
+        "plannedAt": null,
+        "checkedInAt": "2026-12-21T08:30:00+08:00",
+        "heldAt": null,
+        "actualStartAt": null,
+        "completedAt": null,
+        "allowedActions": [
+          "HOLD",
+          "CHANGE_PRIORITY"
+        ]
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "E.restore-natural-priority.tail",
+      "ok": true,
+      "message": "恢复自动回优先回诊队尾并追加 RESTORE_AUTO 审计",
+      "actual": {
+        "seq": 6,
+        "at": "2026-12-21T08:30:00+08:00",
+        "operator": "演示操作员",
+        "action": "RESTORE_AUTO",
+        "visitId": "v-example-09",
+        "displayNumberBefore": "4009",
+        "displayNumberAfter": "2009",
+        "categoryBefore": "STANDARD_RETURN",
+        "categoryAfter": "PRIORITY_RETURN",
+        "statusBefore": "WAITING",
+        "statusAfter": "WAITING",
+        "reason": "教学演示：恢复自然优先",
+        "queueBefore": "STANDARD_RETURN",
+        "queueAfter": "PRIORITY_RETURN"
+      }
+    },
+    {
+      "case": "P5-D-G-H-ACTIONS",
+      "id": "E.restore.focus",
+      "ok": true,
+      "message": "恢复自动后键盘焦点仍在同一就诊行",
+      "actual": "v-example-09"
+    },
+    {
+      "case": "P5-G-COMPLETE-FREEZE",
+      "id": "G.complete.statuses",
+      "ok": true,
+      "message": "完成 1013 后旧 2、3 位成为就诊中与准备",
+      "actual": {
+        "completed": "COMPLETED",
+        "second": "IN_CONSULTATION",
+        "third": "READY"
+      }
+    },
+    {
+      "case": "P5-G-COMPLETE-FREEZE",
+      "id": "G.complete.window",
+      "ok": true,
+      "message": "旧第 2、3 位直接组成新冻结窗口并追加 COMPLETE 审计",
+      "actual": [
+        "v-example-05",
+        "v-example-09",
+        "v-example-14",
+        "v-example-06"
+      ]
+    },
+    {
+      "case": "P5-G-COMPLETE-FREEZE",
+      "id": "G.complete.dom",
+      "ok": true,
+      "message": "DOM 第 1、2 行同步为 3005 就诊中、2009 准备",
+      "actual": [
+        {
+          "number": "3005",
+          "status": "就诊中"
+        },
+        {
+          "number": "2009",
+          "status": "准备"
+        },
+        {
+          "number": "1014",
+          "status": "等候"
+        }
+      ]
+    },
+    {
+      "case": "P5-G-COMPLETE-FREEZE",
+      "id": "G.new-high-priority.check-in",
+      "ok": true,
+      "message": "已有两位冻结时新签到优先者只能排到其后",
+      "actual": [
+        "v-003c16d3-2078-4a55-8d51-7266ed78e490",
+        "v-c999c546-672f-4567-8729-f455f1049ff4",
+        "v-010a8bd3-0443-4513-a828-94f435ef7670"
+      ]
+    },
+    {
+      "case": "P5-G-COMPLETE-FREEZE",
+      "id": "G.new-high-priority.freeze",
+      "ok": true,
+      "message": "新签到高优先不改变前两位的状态和相对顺序",
+      "actual": [
+        "v-003c16d3-2078-4a55-8d51-7266ed78e490",
+        "v-c999c546-672f-4567-8729-f455f1049ff4",
+        "v-010a8bd3-0443-4513-a828-94f435ef7670"
+      ]
+    },
+    {
+      "case": "P5-G-COMPLETE-FREEZE",
+      "id": "G.freeze.dom",
+      "ok": true,
+      "message": "自定义冻结队列 DOM 为 3001、3002、1003",
+      "actual": [
+        "3001",
+        "3002",
+        "1003"
+      ]
+    },
+    {
+      "case": "P5-G-COMPLETE-FREEZE",
+      "id": "G.freeze.complete",
+      "ok": true,
+      "message": "完成冻结甲后乙升为就诊中，原第三位优先丙成为准备",
+      "actual": [
+        "v-c999c546-672f-4567-8729-f455f1049ff4",
+        "v-010a8bd3-0443-4513-a828-94f435ef7670"
+      ]
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "control.clock.set",
+      "ok": true,
+      "message": "设置虚拟时钟为 09:15:00 并规范为上海偏移",
+      "actual": "2026-12-21T09:15:00+08:00"
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "control.clock.no-recompute",
+      "ok": true,
+      "message": "设钟不追加业务审计、不重算资格、不改变最终队列或四队",
+      "actual": {
+        "audit": 0
+      }
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "control.clock.ui",
+      "ok": true,
+      "message": "时钟控件与右侧当前台账同步显示新时刻、星期和当前首位",
+      "actual": {
+        "time": "2026-12-21 09:15:00 +08:00",
+        "dateTime": "2026-12-21T09:15:00+08:00",
+        "weekday": [
+          "Asia/Shanghai",
+          "周一",
+          "手动 · 可回拨"
+        ],
+        "ledgerNow": "最终队列首位\n就诊中\n\n1013\n示例患者13\n\n共 16 人在最终队列 · 来源 优（优先初诊）\n\n下一后缀\n017\n活动就诊\n16\n已挂起\n0\n已完成\n0\n患者档案\n16\n审计记录\n0\n接下来\n\n1013 示例患者13 · 就诊中。完成当前后，原第 2、3 位会直接前移组成新冻结窗口。"
+      }
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "control.clock.set-backwards",
+      "ok": true,
+      "message": "接口与 UI 允许把虚拟时钟回拨到 08:00",
+      "actual": "2026-12-21T08:00:00+08:00"
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "control.clock.set-backwards.no-recompute",
+      "ok": true,
+      "message": "回拨不重算或追加业务审计",
+      "actual": null
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "control.advance.zero-validation",
+      "ok": true,
+      "message": "快进 0 秒被浏览器约束拦截，有可读校验消息且 revision 不变",
+      "actual": "值必须大于或等于 1。"
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "control.advance.form",
+      "ok": true,
+      "message": "表单快进 60 秒生效且不追加业务审计",
+      "actual": "2026-12-21T08:01:00+08:00"
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "control.operator.blank-validation",
+      "ok": true,
+      "message": "纯空白操作员被拦截并给出中文校验消息",
+      "actual": "操作员姓名不能为空"
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "control.operator.update",
+      "ok": true,
+      "message": "更新操作员标签成功且不追加业务审计",
+      "actual": "质控员"
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "control.operator.ui",
+      "ok": true,
+      "message": "顶栏、表单和当前台账显示同一操作员/审计快照",
+      "actual": {
+        "top": "质控员",
+        "input": "质控员",
+        "ledger": "最终队列首位\n就诊中\n\n1013\n示例患者13\n\n共 16 人在最终队列 · 来源 优（优先初诊）\n\n下一后缀\n017\n活动就诊\n16\n已挂起\n0\n已完成\n0\n患者档案\n16\n审计记录\n0\n接下来\n\n1013 示例患者13 · 就诊中。完成当前后，原第 2、3 位会直接前移组成新冻结窗口。"
+      }
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "J.reset.dialog",
+      "ok": true,
+      "message": "重置弹窗解释清空范围、版本不回退与取消行为",
+      "actual": {
+        "open": true,
+        "title": "重置演示数据？",
+        "text": "重置演示数据？\n\n将清空当前全部业务数据，并恢复默认虚拟时钟与操作员；revision 不回退。取消不会发送任何请求。\n\n取消\n确认重置",
+        "errorHidden": true,
+        "errorText": "",
+        "textareaValue": null,
+        "activeTag": "BUTTON",
+        "activeInDialog": true
+      }
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "J.reset.cancel",
+      "ok": true,
+      "message": "取消重置不发送请求、不改 revision",
+      "actual": 88
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "J.reset.confirm",
+      "ok": true,
+      "message": "确认重置清空业务到初态并恢复默认钟/操作员/后缀，但 revision 不回退",
+      "actual": {
+        "schemaVersion": 1,
+        "revision": 89,
+        "clock": {
+          "now": "2026-12-21T08:30:00+08:00",
+          "zone": "Asia/Shanghai"
+        },
+        "operator": "演示操作员",
+        "nextSuffix": 1,
+        "patients": [],
+        "visits": [],
+        "queues": {
+          "PRIORITY_FIRST": [],
+          "STANDARD_FIRST": [],
+          "PRIORITY_RETURN": [],
+          "STANDARD_RETURN": []
+        },
+        "finalOrder": [],
+        "audit": []
+      }
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "J.reset.ui",
+      "ok": true,
+      "message": "重置后控制台直接重绘为零状态台账与当前影响说明",
+      "actual": {
+        "topClock": "2026-12-21 08:30:00",
+        "topOperator": "演示操作员",
+        "ledger": "最终队列首位\n暂无\n\n当前没有人正在就诊。\n\n下一后缀\n001\n活动就诊\n0\n已挂起\n0\n已完成\n0\n患者档案\n0\n审计记录\n0\n接下来\n\n队列为空。可载入固定示例体验 A 顺序，或到取号页从一位虚构患者开始。",
+        "demo": "固定示例\n需确认\n\n四类各 4 人，按固定快照得到 A 顺序；载入会替换当前患者、就诊、四队、最终队列与审计，版本号 +1。\n\n夹具规模\n4 类 × 4 人\n最终顺序\n固定 A · 16 人\n四拍节奏\n优 → 普 → 优回 → 回\n下一后缀\n017\n载入示例\n先确认，再替换\n重置演示\n不可撤销\n\n当前没有业务记录；重置仍会把虚拟时钟、操作员与 nextSuffix 恢复默认，版本号继续递增。\n\n回到初态\n2026-12-21 08:30:00\n演示操作员 · nextSuffix=1\nrevision 只增不退\n重置演示\n二次确认后清空"
+      }
+    },
+    {
+      "case": "P5-CONTROL-J",
+      "id": "J.reset.workspace",
+      "ok": true,
+      "message": "重置后工作台显示带下一步指引的空态",
+      "actual": "最终队列为空。\n\n患者挂号后先待签到；签到才会进入类别队，并按“优 → 普 → 优回 → 回”四拍出现在这里。可从控制台载入示例，或到“取号与到场”登记一位虚构患者。"
+    },
+    {
+      "case": "P5-NAV-AND-DIALOG",
+      "id": "nav.hash.intake",
+      "ok": true,
+      "message": "点击标签进入 #intake",
+      "actual": "#intake"
+    },
+    {
+      "case": "P5-NAV-AND-DIALOG",
+      "id": "nav.history.back",
+      "ok": true,
+      "message": "浏览器后退恢复工作台",
+      "actual": null
+    },
+    {
+      "case": "P5-NAV-AND-DIALOG",
+      "id": "nav.history.forward-back",
+      "ok": true,
+      "message": "审计→控制台→后退恢复审计",
+      "actual": null
+    },
+    {
+      "case": "P5-NAV-AND-DIALOG",
+      "id": "nav.key.2",
+      "ok": true,
+      "message": "数字键 2 切换到取号与到场",
+      "actual": null
+    },
+    {
+      "case": "P5-NAV-AND-DIALOG",
+      "id": "nav.key.input-guard",
+      "ok": true,
+      "message": "输入框有焦点时数字 3 不切换视图",
+      "actual": null
+    },
+    {
+      "case": "P5-NAV-AND-DIALOG",
+      "id": "nav.key.4",
+      "ok": true,
+      "message": "数字键 4 切换到控制台",
+      "actual": null
+    },
+    {
+      "case": "P5-NAV-AND-DIALOG",
+      "id": "dialog.confirm.focus",
+      "ok": true,
+      "message": "确认类弹窗初始焦点在取消按钮",
+      "actual": {
+        "open": true,
+        "title": "载入固定示例？",
+        "text": "载入固定示例？\n\n这会替换当前全部患者、就诊、四队、最终队列和审计。示例为固定虚构快照，四类各 4 人，最终顺序按 A。版本号递增；取消不会发送任何请求。\n\n取消\n确认载入示例",
+        "errorHidden": true,
+        "errorText": "",
+        "textareaValue": null,
+        "activeTag": "BUTTON",
+        "activeInDialog": true
+      }
+    },
+    {
+      "case": "P5-NAV-AND-DIALOG",
+      "id": "dialog.confirm.focus-trap",
+      "ok": true,
+      "message": "连续 Tab 时焦点保持在模态弹窗内",
+      "actual": null
+    },
+    {
+      "case": "P5-NAV-AND-DIALOG",
+      "id": "dialog.shortcut-guard",
+      "ok": true,
+      "message": "弹窗打开时数字键 1 不切换底层视图",
+      "actual": null
+    },
+    {
+      "case": "P5-NAV-AND-DIALOG",
+      "id": "dialog.escape.no-write",
+      "ok": true,
+      "message": "Esc 取消示例弹窗不改状态",
+      "actual": null
+    },
+    {
+      "case": "P5-NAV-AND-DIALOG",
+      "id": "dialog.focus-return",
+      "ok": true,
+      "message": "Esc 关闭确认弹窗后焦点回到触发按钮",
+      "actual": "载入示例"
+    },
+    {
+      "case": "P5-NAV-AND-DIALOG",
+      "id": "nav.hash.unknown",
+      "ok": true,
+      "message": "未知 hash 回落工作台并把 aria-current 指向工作台",
+      "actual": null
+    },
+    {
+      "case": "P5-RESYNC-CONFLICT",
+      "id": "resync.setup",
+      "ok": true,
+      "message": "测试前置：另一写入方把 revision 推进 1",
+      "actual": 94
+    },
+    {
+      "case": "P5-RESYNC-CONFLICT",
+      "id": "resync.toast",
+      "ok": true,
+      "message": "冲突提示说明版本过期且已重读到最新 revision",
+      "actual": {
+        "hidden": false,
+        "kind": "error",
+        "text": "错误：REVISION_CONFLICT：版本已过期，请刷新后重试。已重新同步到最新快照（REV 94），请确认后重试。"
+      }
+    },
+    {
+      "case": "P5-RESYNC-CONFLICT",
+      "id": "resync.dom",
+      "ok": true,
+      "message": "409 后页面重绘为最新 2001 人工覆盖状态，不再停留在过期 4001",
+      "actual": {
+        "has2001": true,
+        "has4001": false,
+        "manual": "人工"
+      }
+    },
+    {
+      "case": "P5-RESYNC-CONFLICT",
+      "id": "resync.no-retry-write",
+      "ok": true,
+      "message": "自动重同步不擅自重试或重复写入",
+      "actual": 94
+    },
+    {
+      "case": "P5-RESYNC-CONFLICT",
+      "id": "resync.retry-succeeds",
+      "ok": true,
+      "message": "确认最新界面后重试成功，2001 已挂起",
+      "actual": null
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.workspace.document",
+      "ok": true,
+      "message": "文档声明中文与产品标题",
+      "actual": "门诊排队台 · 本机教学演示"
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.workspace.visibility",
+      "ok": true,
+      "message": "仅当前视图可见且一个导航项 aria-current=page",
+      "actual": {
+        "activeView": "workspace",
+        "activeNav": [
+          "workspace"
+        ],
+        "hidden": 3
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.workspace.h1",
+      "ok": true,
+      "message": "每个活动视图恰有一个 h1",
+      "actual": {
+        "h1": 1,
+        "h2": 2,
+        "h3": 4,
+        "h4": 0,
+        "h5": 0,
+        "h6": 0
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.workspace.landmarks",
+      "ok": true,
+      "message": "存在 main/nav 地标与指向 main 的跳转链接",
+      "actual": {
+        "lang": "zh-CN",
+        "title": "门诊排队台 · 本机教学演示",
+        "hiddenViewCount": 3,
+        "activeView": "workspace",
+        "headingCounts": {
+          "h1": 1,
+          "h2": 2,
+          "h3": 4,
+          "h4": 0,
+          "h5": 0,
+          "h6": 0
+        },
+        "nameless": [],
+        "tinyTargets": [],
+        "duplicates": [],
+        "activeNav": [
+          "workspace"
+        ],
+        "skipLinkTarget": "#main",
+        "hasMainLandmark": true,
+        "hasNavLandmark": true,
+        "fragmentLinksMissingTarget": [],
+        "liveNotice": "polite"
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.workspace.names",
+      "ok": true,
+      "message": "所有可见交互控件有可访问名称",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.workspace.ids",
+      "ok": true,
+      "message": "文档内无重复 id",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.workspace.targets",
+      "ok": true,
+      "message": "可见交互目标均不小于 24×24 CSS px",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.workspace.fragment-links",
+      "ok": true,
+      "message": "页内 hash 链接均有真实目标",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.workspace.live",
+      "ok": true,
+      "message": "通知区域保留 polite live region",
+      "actual": "polite"
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.workspace.ax-names",
+      "ok": true,
+      "message": "Chrome AX 树中可见交互节点均有名称",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.workspace.contrast",
+      "ok": true,
+      "message": "可见文本计算对比度达到 WCAG AA",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.intake.document",
+      "ok": true,
+      "message": "文档声明中文与产品标题",
+      "actual": "门诊排队台 · 本机教学演示"
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.intake.visibility",
+      "ok": true,
+      "message": "仅当前视图可见且一个导航项 aria-current=page",
+      "actual": {
+        "activeView": "intake",
+        "activeNav": [
+          "intake"
+        ],
+        "hidden": 3
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.intake.h1",
+      "ok": true,
+      "message": "每个活动视图恰有一个 h1",
+      "actual": {
+        "h1": 1,
+        "h2": 3,
+        "h3": 2,
+        "h4": 0,
+        "h5": 0,
+        "h6": 0
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.intake.landmarks",
+      "ok": true,
+      "message": "存在 main/nav 地标与指向 main 的跳转链接",
+      "actual": {
+        "lang": "zh-CN",
+        "title": "门诊排队台 · 本机教学演示",
+        "hiddenViewCount": 3,
+        "activeView": "intake",
+        "headingCounts": {
+          "h1": 1,
+          "h2": 3,
+          "h3": 2,
+          "h4": 0,
+          "h5": 0,
+          "h6": 0
+        },
+        "nameless": [],
+        "tinyTargets": [],
+        "duplicates": [],
+        "activeNav": [
+          "intake"
+        ],
+        "skipLinkTarget": "#main",
+        "hasMainLandmark": true,
+        "hasNavLandmark": true,
+        "fragmentLinksMissingTarget": [],
+        "liveNotice": "polite"
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.intake.names",
+      "ok": true,
+      "message": "所有可见交互控件有可访问名称",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.intake.ids",
+      "ok": true,
+      "message": "文档内无重复 id",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.intake.targets",
+      "ok": true,
+      "message": "可见交互目标均不小于 24×24 CSS px",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.intake.fragment-links",
+      "ok": true,
+      "message": "页内 hash 链接均有真实目标",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.intake.live",
+      "ok": true,
+      "message": "通知区域保留 polite live region",
+      "actual": "polite"
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.intake.ax-names",
+      "ok": true,
+      "message": "Chrome AX 树中可见交互节点均有名称",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.intake.contrast",
+      "ok": true,
+      "message": "可见文本计算对比度达到 WCAG AA",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.audit.document",
+      "ok": true,
+      "message": "文档声明中文与产品标题",
+      "actual": "门诊排队台 · 本机教学演示"
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.audit.visibility",
+      "ok": true,
+      "message": "仅当前视图可见且一个导航项 aria-current=page",
+      "actual": {
+        "activeView": "audit",
+        "activeNav": [
+          "audit"
+        ],
+        "hidden": 3
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.audit.h1",
+      "ok": true,
+      "message": "每个活动视图恰有一个 h1",
+      "actual": {
+        "h1": 1,
+        "h2": 0,
+        "h3": 0,
+        "h4": 0,
+        "h5": 0,
+        "h6": 0
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.audit.landmarks",
+      "ok": true,
+      "message": "存在 main/nav 地标与指向 main 的跳转链接",
+      "actual": {
+        "lang": "zh-CN",
+        "title": "门诊排队台 · 本机教学演示",
+        "hiddenViewCount": 3,
+        "activeView": "audit",
+        "headingCounts": {
+          "h1": 1,
+          "h2": 0,
+          "h3": 0,
+          "h4": 0,
+          "h5": 0,
+          "h6": 0
+        },
+        "nameless": [],
+        "tinyTargets": [],
+        "duplicates": [],
+        "activeNav": [
+          "audit"
+        ],
+        "skipLinkTarget": "#main",
+        "hasMainLandmark": true,
+        "hasNavLandmark": true,
+        "fragmentLinksMissingTarget": [],
+        "liveNotice": "polite"
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.audit.names",
+      "ok": true,
+      "message": "所有可见交互控件有可访问名称",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.audit.ids",
+      "ok": true,
+      "message": "文档内无重复 id",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.audit.targets",
+      "ok": true,
+      "message": "可见交互目标均不小于 24×24 CSS px",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.audit.fragment-links",
+      "ok": true,
+      "message": "页内 hash 链接均有真实目标",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.audit.live",
+      "ok": true,
+      "message": "通知区域保留 polite live region",
+      "actual": "polite"
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.audit.ax-names",
+      "ok": true,
+      "message": "Chrome AX 树中可见交互节点均有名称",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.audit.contrast",
+      "ok": true,
+      "message": "可见文本计算对比度达到 WCAG AA",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.control.document",
+      "ok": true,
+      "message": "文档声明中文与产品标题",
+      "actual": "门诊排队台 · 本机教学演示"
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.control.visibility",
+      "ok": true,
+      "message": "仅当前视图可见且一个导航项 aria-current=page",
+      "actual": {
+        "activeView": "control",
+        "activeNav": [
+          "control"
+        ],
+        "hidden": 3
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.control.h1",
+      "ok": true,
+      "message": "每个活动视图恰有一个 h1",
+      "actual": {
+        "h1": 1,
+        "h2": 3,
+        "h3": 6,
+        "h4": 0,
+        "h5": 0,
+        "h6": 0
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.control.landmarks",
+      "ok": true,
+      "message": "存在 main/nav 地标与指向 main 的跳转链接",
+      "actual": {
+        "lang": "zh-CN",
+        "title": "门诊排队台 · 本机教学演示",
+        "hiddenViewCount": 3,
+        "activeView": "control",
+        "headingCounts": {
+          "h1": 1,
+          "h2": 3,
+          "h3": 6,
+          "h4": 0,
+          "h5": 0,
+          "h6": 0
+        },
+        "nameless": [],
+        "tinyTargets": [],
+        "duplicates": [],
+        "activeNav": [
+          "control"
+        ],
+        "skipLinkTarget": "#main",
+        "hasMainLandmark": true,
+        "hasNavLandmark": true,
+        "fragmentLinksMissingTarget": [],
+        "liveNotice": "polite"
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.control.names",
+      "ok": true,
+      "message": "所有可见交互控件有可访问名称",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.control.ids",
+      "ok": true,
+      "message": "文档内无重复 id",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.control.targets",
+      "ok": true,
+      "message": "可见交互目标均不小于 24×24 CSS px",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.control.fragment-links",
+      "ok": true,
+      "message": "页内 hash 链接均有真实目标",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.control.live",
+      "ok": true,
+      "message": "通知区域保留 polite live region",
+      "actual": "polite"
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.control.ax-names",
+      "ok": true,
+      "message": "Chrome AX 树中可见交互节点均有名称",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.control.contrast",
+      "ok": true,
+      "message": "可见文本计算对比度达到 WCAG AA",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.skip-link.focus-visible",
+      "ok": true,
+      "message": "第一次 Tab 到跳到主要内容链接，链接可见且有清晰焦点轮廓",
+      "actual": {
+        "cls": "skip-link",
+        "text": "跳到主要内容",
+        "top": 10,
+        "bottom": 42.1875,
+        "outlineStyle": "solid",
+        "outlineWidth": 2
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.tab.focus-visible",
+      "ok": true,
+      "message": "顺序 Tab 经过品牌/四个主视图时均有可见焦点",
+      "actual": [
+        {
+          "tag": "A",
+          "text": "OPD 门诊排队台LOCAL · 虚构数据",
+          "outlineStyle": "solid",
+          "outlineWidth": 3
+        },
+        {
+          "tag": "A",
+          "text": "1工作台16",
+          "outlineStyle": "solid",
+          "outlineWidth": 2
+        },
+        {
+          "tag": "A",
+          "text": "2取号与到场0",
+          "outlineStyle": "solid",
+          "outlineWidth": 2
+        },
+        {
+          "tag": "A",
+          "text": "3审计0",
+          "outlineStyle": "solid",
+          "outlineWidth": 2
+        }
+      ]
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.reason-dialog.focus",
+      "ok": true,
+      "message": "原因弹窗打开后焦点进入 textarea",
+      "actual": {
+        "tag": "TEXTAREA",
+        "inside": true,
+        "dialogRole": null
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.dialog.contrast",
+      "ok": true,
+      "message": "原因弹窗文本对比度达到 WCAG AA",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.dialog.ax-names",
+      "ok": true,
+      "message": "原因弹窗 AX 树控件均有名称",
+      "actual": []
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.reason-dialog.escape-focus",
+      "ok": false,
+      "message": "Esc 关闭原因弹窗不写入，焦点回原行按钮",
+      "actual": {
+        "returnedLabel": "挂起 4001 示例患者01",
+        "beforeEscape": 97
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.reduced-motion",
+      "ok": true,
+      "message": "prefers-reduced-motion=reduce 时过渡时长降至近零",
+      "actual": {
+        "matches": true,
+        "transitionDuration": "1e-05s",
+        "maxMs": 0.01
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1366.workspace.no-horizontal-overflow",
+      "ok": true,
+      "message": "1366×768 workspace 无横向页面溢出",
+      "actual": 1366
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1366.workspace.active",
+      "ok": true,
+      "message": "1366×768 workspace 视图正常渲染",
+      "actual": "workspace"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1366.workspace.desktop-fit",
+      "ok": true,
+      "message": "1366×768 桌面四视图不产生页面级纵向滚动并尽量占满",
+      "actual": {
+        "bottomGap": 14,
+        "scrollHeight": 768
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1366.intake.no-horizontal-overflow",
+      "ok": true,
+      "message": "1366×768 intake 无横向页面溢出",
+      "actual": 1366
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1366.intake.active",
+      "ok": true,
+      "message": "1366×768 intake 视图正常渲染",
+      "actual": "intake"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1366.intake.desktop-fit",
+      "ok": true,
+      "message": "1366×768 桌面四视图不产生页面级纵向滚动并尽量占满",
+      "actual": {
+        "bottomGap": 14,
+        "scrollHeight": 768
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1366.audit.no-horizontal-overflow",
+      "ok": true,
+      "message": "1366×768 audit 无横向页面溢出",
+      "actual": 1366
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1366.audit.active",
+      "ok": true,
+      "message": "1366×768 audit 视图正常渲染",
+      "actual": "audit"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1366.audit.desktop-fit",
+      "ok": true,
+      "message": "1366×768 桌面四视图不产生页面级纵向滚动并尽量占满",
+      "actual": {
+        "bottomGap": 14,
+        "scrollHeight": 768
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1366.control.no-horizontal-overflow",
+      "ok": true,
+      "message": "1366×768 control 无横向页面溢出",
+      "actual": 1366
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1366.control.active",
+      "ok": true,
+      "message": "1366×768 control 视图正常渲染",
+      "actual": "control"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1366.control.desktop-fit",
+      "ok": true,
+      "message": "1366×768 桌面四视图不产生页面级纵向滚动并尽量占满",
+      "actual": {
+        "bottomGap": 14,
+        "scrollHeight": 768
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1024.workspace.no-horizontal-overflow",
+      "ok": true,
+      "message": "1024×768 workspace 无横向页面溢出",
+      "actual": 1024
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1024.workspace.active",
+      "ok": true,
+      "message": "1024×768 workspace 视图正常渲染",
+      "actual": "workspace"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1024.workspace.desktop-fit",
+      "ok": true,
+      "message": "1024×768 桌面四视图不产生页面级纵向滚动并尽量占满",
+      "actual": {
+        "bottomGap": 12,
+        "scrollHeight": 768
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1024.intake.no-horizontal-overflow",
+      "ok": true,
+      "message": "1024×768 intake 无横向页面溢出",
+      "actual": 1024
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1024.intake.active",
+      "ok": true,
+      "message": "1024×768 intake 视图正常渲染",
+      "actual": "intake"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1024.intake.desktop-fit",
+      "ok": true,
+      "message": "1024×768 桌面四视图不产生页面级纵向滚动并尽量占满",
+      "actual": {
+        "bottomGap": 12,
+        "scrollHeight": 768
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1024.audit.no-horizontal-overflow",
+      "ok": true,
+      "message": "1024×768 audit 无横向页面溢出",
+      "actual": 1024
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1024.audit.active",
+      "ok": true,
+      "message": "1024×768 audit 视图正常渲染",
+      "actual": "audit"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1024.audit.desktop-fit",
+      "ok": true,
+      "message": "1024×768 桌面四视图不产生页面级纵向滚动并尽量占满",
+      "actual": {
+        "bottomGap": 12,
+        "scrollHeight": 768
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1024.control.no-horizontal-overflow",
+      "ok": true,
+      "message": "1024×768 control 无横向页面溢出",
+      "actual": 1024
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1024.control.active",
+      "ok": true,
+      "message": "1024×768 control 视图正常渲染",
+      "actual": "control"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.1024.control.desktop-fit",
+      "ok": true,
+      "message": "1024×768 桌面四视图不产生页面级纵向滚动并尽量占满",
+      "actual": {
+        "bottomGap": 12,
+        "scrollHeight": 768
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.390.workspace.no-horizontal-overflow",
+      "ok": true,
+      "message": "390×844 workspace 无横向页面溢出",
+      "actual": 390
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.390.workspace.active",
+      "ok": true,
+      "message": "390×844 workspace 视图正常渲染",
+      "actual": "workspace"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.390.workspace.topbar",
+      "ok": true,
+      "message": "390×844 顶栏/导航完整可见不被裁切",
+      "actual": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.390.nav-scroll",
+      "ok": true,
+      "message": "390px 下四个视图标签可横向滚动并全部可达",
+      "actual": {
+        "scrollWidth": 420,
+        "clientWidth": 366,
+        "count": 4,
+        "lastRightAfterScroll": 378.46875
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.390.intake.no-horizontal-overflow",
+      "ok": true,
+      "message": "390×844 intake 无横向页面溢出",
+      "actual": 390
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.390.intake.active",
+      "ok": true,
+      "message": "390×844 intake 视图正常渲染",
+      "actual": "intake"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.390.intake.topbar",
+      "ok": true,
+      "message": "390×844 顶栏/导航完整可见不被裁切",
+      "actual": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.390.audit.no-horizontal-overflow",
+      "ok": true,
+      "message": "390×844 audit 无横向页面溢出",
+      "actual": 390
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.390.audit.active",
+      "ok": true,
+      "message": "390×844 audit 视图正常渲染",
+      "actual": "audit"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.390.audit.topbar",
+      "ok": true,
+      "message": "390×844 顶栏/导航完整可见不被裁切",
+      "actual": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.390.control.no-horizontal-overflow",
+      "ok": true,
+      "message": "390×844 control 无横向页面溢出",
+      "actual": 390
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.390.control.active",
+      "ok": true,
+      "message": "390×844 control 视图正常渲染",
+      "actual": "control"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.390.control.topbar",
+      "ok": true,
+      "message": "390×844 顶栏/导航完整可见不被裁切",
+      "actual": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.720.workspace.no-horizontal-overflow",
+      "ok": true,
+      "message": "720×450 workspace 无横向页面溢出",
+      "actual": 720
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.720.workspace.active",
+      "ok": true,
+      "message": "720×450 workspace 视图正常渲染",
+      "actual": "workspace"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.720.workspace.topbar",
+      "ok": true,
+      "message": "720×450 顶栏/导航完整可见不被裁切",
+      "actual": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.720.intake.no-horizontal-overflow",
+      "ok": true,
+      "message": "720×450 intake 无横向页面溢出",
+      "actual": 720
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.720.intake.active",
+      "ok": true,
+      "message": "720×450 intake 视图正常渲染",
+      "actual": "intake"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.720.intake.topbar",
+      "ok": true,
+      "message": "720×450 顶栏/导航完整可见不被裁切",
+      "actual": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.720.audit.no-horizontal-overflow",
+      "ok": true,
+      "message": "720×450 audit 无横向页面溢出",
+      "actual": 720
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.720.audit.active",
+      "ok": true,
+      "message": "720×450 audit 视图正常渲染",
+      "actual": "audit"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.720.audit.topbar",
+      "ok": true,
+      "message": "720×450 顶栏/导航完整可见不被裁切",
+      "actual": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      }
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.720.control.no-horizontal-overflow",
+      "ok": true,
+      "message": "720×450 control 无横向页面溢出",
+      "actual": 720
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.720.control.active",
+      "ok": true,
+      "message": "720×450 control 视图正常渲染",
+      "actual": "control"
+    },
+    {
+      "case": "P5-RESPONSIVE",
+      "id": "resp.720.control.topbar",
+      "ok": true,
+      "message": "720×450 顶栏/导航完整可见不被裁切",
+      "actual": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      }
+    },
+    {
+      "case": "P5-CONSOLE",
+      "id": "console.clean",
+      "ok": true,
+      "message": "四视图与关键交互全流程无 console error、未捕获异常或 log error",
+      "actual": []
+    },
+    {
+      "case": "P5-CONSOLE",
+      "id": "network.clean",
+      "ok": true,
+      "message": "全流程无资源/接口加载失败（浏览器主动取消除外）",
+      "actual": []
+    }
+  ],
+  "failures": [
+    {
+      "case": "P5-B-REGISTRATION",
+      "id": "J.preselect.form",
+      "ok": false,
+      "message": "预选切到已有患者并选中该患者，焦点到下拉，提示说明尚需确认",
+      "actual": {
+        "mode": "已有患者",
+        "patientId": "p-4380ced8-ea20-4fbd-957d-e5361a74a2fd",
+        "focusName": "patientId",
+        "notice": "提示：已在挂号表单预选 八十回诊；确认资料并点击“挂号取号”才会提交。"
+      }
+    },
+    {
+      "case": "P5-A11Y",
+      "id": "a11y.reason-dialog.escape-focus",
+      "ok": false,
+      "message": "Esc 关闭原因弹窗不写入，焦点回原行按钮",
+      "actual": {
+        "returnedLabel": "挂起 4001 示例患者01",
+        "beforeEscape": 97
+      }
+    }
+  ],
+  "screenshots": [
+    "screenshots/empty-workspace-1440x900.png",
+    "screenshots/empty-intake-1440x900.png",
+    "screenshots/empty-audit-1440x900.png",
+    "screenshots/empty-control-1440x900.png",
+    "screenshots/example-workspace-1440x900.png",
+    "screenshots/example-intake-1440x900.png",
+    "screenshots/example-audit-1440x900.png",
+    "screenshots/example-control-1440x900.png",
+    "screenshots/p5-intake-filled-1440x900.png",
+    "screenshots/p5-workspace-override-1440x900.png",
+    "screenshots/p5-control-after-actions-1440x900.png",
+    "screenshots/p5-intake-1024x768.png",
+    "screenshots/p5-intake-390x844.png",
+    "screenshots/p5-control-390x844.png"
+  ],
+  "layout": {
+    "empty-workspace-1440x900": {
+      "activeView": "workspace",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1440,
+      "documentScrollHeight": 900,
+      "bodyScrollWidth": 1440,
+      "bodyScrollHeight": 900,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 66,
+        "bottom": 886,
+        "height": 820
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 900,
+        "height": 846
+      },
+      "panels": [
+        {
+          "cls": "panel work-main",
+          "top": 66,
+          "bottom": 886,
+          "left": 18,
+          "right": 1034,
+          "width": 1016,
+          "height": 820,
+          "clientHeight": 818,
+          "scrollHeight": 818,
+          "clientWidth": 1014,
+          "scrollWidth": 1014
+        },
+        {
+          "cls": "panel rail-panel",
+          "top": 66,
+          "bottom": 264.2,
+          "left": 1046,
+          "right": 1422,
+          "width": 376,
+          "height": 198.2,
+          "clientHeight": 196,
+          "scrollHeight": 196,
+          "clientWidth": 374,
+          "scrollWidth": 374
+        },
+        {
+          "cls": "panel rail-panel rail-suspended",
+          "top": 276.2,
+          "bottom": 396.4,
+          "left": 1046,
+          "right": 1422,
+          "width": 376,
+          "height": 120.2,
+          "clientHeight": 118,
+          "scrollHeight": 118,
+          "clientWidth": 374,
+          "scrollWidth": 374
+        }
+      ],
+      "bottomGap": 14,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 198,
+      "interactiveCount": 0,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "empty-intake-1440x900": {
+      "activeView": "intake",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1440,
+      "documentScrollHeight": 900,
+      "bodyScrollWidth": 1440,
+      "bodyScrollHeight": 900,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 66,
+        "bottom": 886,
+        "height": 820
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 900,
+        "height": 846
+      },
+      "panels": [
+        {
+          "cls": "panel intake-form",
+          "top": 66,
+          "bottom": 886,
+          "left": 18,
+          "right": 410,
+          "width": 392,
+          "height": 820,
+          "clientHeight": 818,
+          "scrollHeight": 818,
+          "clientWidth": 390,
+          "scrollWidth": 390
+        },
+        {
+          "cls": "panel intake-pending",
+          "top": 66,
+          "bottom": 429.6,
+          "left": 422,
+          "right": 1122,
+          "width": 700,
+          "height": 363.6,
+          "clientHeight": 362,
+          "scrollHeight": 362,
+          "clientWidth": 698,
+          "scrollWidth": 698
+        },
+        {
+          "cls": "panel intake-completed",
+          "top": 441.6,
+          "bottom": 886,
+          "left": 422,
+          "right": 1122,
+          "width": 700,
+          "height": 444.4,
+          "clientHeight": 442,
+          "scrollHeight": 442,
+          "clientWidth": 698,
+          "scrollWidth": 698
+        },
+        {
+          "cls": "panel intake-ledger",
+          "top": 66,
+          "bottom": 886,
+          "left": 1134,
+          "right": 1422,
+          "width": 288,
+          "height": 820,
+          "clientHeight": 818,
+          "scrollHeight": 818,
+          "clientWidth": 286,
+          "scrollWidth": 286
+        }
+      ],
+      "bottomGap": 14,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 571,
+      "interactiveCount": 7,
+      "counts": {
+        "prefixRules": 4,
+        "flowSteps": 3,
+        "statusTally": 6,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "empty-audit-1440x900": {
+      "activeView": "audit",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1440,
+      "documentScrollHeight": 900,
+      "bodyScrollWidth": 1440,
+      "bodyScrollHeight": 900,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 66,
+        "bottom": 886,
+        "height": 820
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 900,
+        "height": 846
+      },
+      "panels": [
+        {
+          "cls": "panel audit-panel",
+          "top": 66,
+          "bottom": 886,
+          "left": 18,
+          "right": 1422,
+          "width": 1404,
+          "height": 820,
+          "clientHeight": 818,
+          "scrollHeight": 818,
+          "clientWidth": 1402,
+          "scrollWidth": 1402
+        }
+      ],
+      "bottomGap": 14,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 86,
+      "interactiveCount": 0,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "empty-control-1440x900": {
+      "activeView": "control",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1440,
+      "documentScrollHeight": 900,
+      "bodyScrollWidth": 1440,
+      "bodyScrollHeight": 900,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 66,
+        "bottom": 886,
+        "height": 820
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 900,
+        "height": 846
+      },
+      "panels": [
+        {
+          "cls": "panel control-clock",
+          "top": 66,
+          "bottom": 433,
+          "left": 18,
+          "right": 1094,
+          "width": 1076,
+          "height": 367,
+          "clientHeight": 365,
+          "scrollHeight": 365,
+          "clientWidth": 1074,
+          "scrollWidth": 1074
+        },
+        {
+          "cls": "panel control-demo",
+          "top": 445,
+          "bottom": 886,
+          "left": 18,
+          "right": 1094,
+          "width": 1076,
+          "height": 441,
+          "clientHeight": 439,
+          "scrollHeight": 439,
+          "clientWidth": 1074,
+          "scrollWidth": 1074
+        },
+        {
+          "cls": "panel control-ledger",
+          "top": 66,
+          "bottom": 537.3,
+          "left": 1106,
+          "right": 1422,
+          "width": 316,
+          "height": 471.3,
+          "clientHeight": 469,
+          "scrollHeight": 469,
+          "clientWidth": 314,
+          "scrollWidth": 314
+        },
+        {
+          "cls": "panel control-guide",
+          "top": 549.3,
+          "bottom": 886,
+          "left": 1106,
+          "right": 1422,
+          "width": 316,
+          "height": 336.7,
+          "clientHeight": 335,
+          "scrollHeight": 336,
+          "clientWidth": 314,
+          "scrollWidth": 314
+        }
+      ],
+      "bottomGap": 14,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 706,
+      "interactiveCount": 16,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 4,
+        "demoBrief": 4,
+        "ledgerFacts": 6,
+        "keyMap": 4
+      }
+    },
+    "example-workspace-1440x900": {
+      "activeView": "workspace",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1440,
+      "documentScrollHeight": 900,
+      "bodyScrollWidth": 1440,
+      "bodyScrollHeight": 900,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 66,
+        "bottom": 886,
+        "height": 820
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 900,
+        "height": 846
+      },
+      "panels": [
+        {
+          "cls": "panel work-main",
+          "top": 66,
+          "bottom": 886,
+          "left": 18,
+          "right": 1034,
+          "width": 1016,
+          "height": 820,
+          "clientHeight": 818,
+          "scrollHeight": 818,
+          "clientWidth": 1014,
+          "scrollWidth": 1014
+        },
+        {
+          "cls": "panel rail-panel",
+          "top": 66,
+          "bottom": 365.4,
+          "left": 1046,
+          "right": 1422,
+          "width": 376,
+          "height": 299.4,
+          "clientHeight": 297,
+          "scrollHeight": 297,
+          "clientWidth": 374,
+          "scrollWidth": 374
+        },
+        {
+          "cls": "panel rail-panel rail-suspended",
+          "top": 377.4,
+          "bottom": 497.6,
+          "left": 1046,
+          "right": 1422,
+          "width": 376,
+          "height": 120.2,
+          "clientHeight": 118,
+          "scrollHeight": 118,
+          "clientWidth": 374,
+          "scrollWidth": 374
+        }
+      ],
+      "bottomGap": 14,
+      "internalOverflow": [],
+      "finalRowsTotal": 16,
+      "finalRowsInViewport": 16,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 759,
+      "interactiveCount": 29,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "example-intake-1440x900": {
+      "activeView": "intake",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1440,
+      "documentScrollHeight": 900,
+      "bodyScrollWidth": 1440,
+      "bodyScrollHeight": 900,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 66,
+        "bottom": 886,
+        "height": 820
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 900,
+        "height": 846
+      },
+      "panels": [
+        {
+          "cls": "panel intake-form",
+          "top": 66,
+          "bottom": 886,
+          "left": 18,
+          "right": 410,
+          "width": 392,
+          "height": 820,
+          "clientHeight": 818,
+          "scrollHeight": 818,
+          "clientWidth": 390,
+          "scrollWidth": 390
+        },
+        {
+          "cls": "panel intake-pending",
+          "top": 66,
+          "bottom": 429.6,
+          "left": 422,
+          "right": 1122,
+          "width": 700,
+          "height": 363.6,
+          "clientHeight": 362,
+          "scrollHeight": 362,
+          "clientWidth": 698,
+          "scrollWidth": 698
+        },
+        {
+          "cls": "panel intake-completed",
+          "top": 441.6,
+          "bottom": 886,
+          "left": 422,
+          "right": 1122,
+          "width": 700,
+          "height": 444.4,
+          "clientHeight": 442,
+          "scrollHeight": 442,
+          "clientWidth": 698,
+          "scrollWidth": 698
+        },
+        {
+          "cls": "panel intake-ledger",
+          "top": 66,
+          "bottom": 886,
+          "left": 1134,
+          "right": 1422,
+          "width": 288,
+          "height": 820,
+          "clientHeight": 818,
+          "scrollHeight": 818,
+          "clientWidth": 286,
+          "scrollWidth": 286
+        }
+      ],
+      "bottomGap": 14,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 569,
+      "interactiveCount": 7,
+      "counts": {
+        "prefixRules": 4,
+        "flowSteps": 3,
+        "statusTally": 6,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "example-audit-1440x900": {
+      "activeView": "audit",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1440,
+      "documentScrollHeight": 900,
+      "bodyScrollWidth": 1440,
+      "bodyScrollHeight": 900,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 66,
+        "bottom": 886,
+        "height": 820
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 900,
+        "height": 846
+      },
+      "panels": [
+        {
+          "cls": "panel audit-panel",
+          "top": 66,
+          "bottom": 886,
+          "left": 18,
+          "right": 1422,
+          "width": 1404,
+          "height": 820,
+          "clientHeight": 818,
+          "scrollHeight": 818,
+          "clientWidth": 1402,
+          "scrollWidth": 1402
+        }
+      ],
+      "bottomGap": 14,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 86,
+      "interactiveCount": 0,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "example-control-1440x900": {
+      "activeView": "control",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1440,
+      "documentScrollHeight": 900,
+      "bodyScrollWidth": 1440,
+      "bodyScrollHeight": 900,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 66,
+        "bottom": 886,
+        "height": 820
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 900,
+        "height": 846
+      },
+      "panels": [
+        {
+          "cls": "panel control-clock",
+          "top": 66,
+          "bottom": 433,
+          "left": 18,
+          "right": 1094,
+          "width": 1076,
+          "height": 367,
+          "clientHeight": 365,
+          "scrollHeight": 365,
+          "clientWidth": 1074,
+          "scrollWidth": 1074
+        },
+        {
+          "cls": "panel control-demo",
+          "top": 445,
+          "bottom": 886,
+          "left": 18,
+          "right": 1094,
+          "width": 1076,
+          "height": 441,
+          "clientHeight": 439,
+          "scrollHeight": 439,
+          "clientWidth": 1074,
+          "scrollWidth": 1074
+        },
+        {
+          "cls": "panel control-ledger",
+          "top": 66,
+          "bottom": 537.3,
+          "left": 1106,
+          "right": 1422,
+          "width": 316,
+          "height": 471.3,
+          "clientHeight": 469,
+          "scrollHeight": 469,
+          "clientWidth": 314,
+          "scrollWidth": 314
+        },
+        {
+          "cls": "panel control-guide",
+          "top": 549.3,
+          "bottom": 886,
+          "left": 1106,
+          "right": 1422,
+          "width": 316,
+          "height": 336.7,
+          "clientHeight": 335,
+          "scrollHeight": 336,
+          "clientWidth": 314,
+          "scrollWidth": 314
+        }
+      ],
+      "bottomGap": 14,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 736,
+      "interactiveCount": 16,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 4,
+        "demoBrief": 4,
+        "ledgerFacts": 6,
+        "keyMap": 4
+      }
+    },
+    "filled-intake-1440x900": {
+      "activeView": "intake",
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1440,
+      "documentScrollHeight": 900,
+      "bodyScrollWidth": 1440,
+      "bodyScrollHeight": 900,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 66,
+        "bottom": 886,
+        "height": 820
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 900,
+        "height": 846
+      },
+      "panels": [
+        {
+          "cls": "panel intake-form",
+          "top": 66,
+          "bottom": 886,
+          "left": 18,
+          "right": 410,
+          "width": 392,
+          "height": 820,
+          "clientHeight": 818,
+          "scrollHeight": 818,
+          "clientWidth": 390,
+          "scrollWidth": 390
+        },
+        {
+          "cls": "panel intake-pending",
+          "top": 66,
+          "bottom": 429.6,
+          "left": 422,
+          "right": 1122,
+          "width": 700,
+          "height": 363.6,
+          "clientHeight": 362,
+          "scrollHeight": 362,
+          "clientWidth": 698,
+          "scrollWidth": 698
+        },
+        {
+          "cls": "panel intake-completed",
+          "top": 441.6,
+          "bottom": 886,
+          "left": 422,
+          "right": 1122,
+          "width": 700,
+          "height": 444.4,
+          "clientHeight": 442,
+          "scrollHeight": 442,
+          "clientWidth": 698,
+          "scrollWidth": 698
+        },
+        {
+          "cls": "panel intake-ledger",
+          "top": 66,
+          "bottom": 886,
+          "left": 1134,
+          "right": 1422,
+          "width": 288,
+          "height": 820,
+          "clientHeight": 818,
+          "scrollHeight": 818,
+          "clientWidth": 286,
+          "scrollWidth": 286
+        }
+      ],
+      "bottomGap": 14,
+      "internalOverflow": [
+        {
+          "tag": "div",
+          "id": "",
+          "cls": "card-list",
+          "clientHeight": 302,
+          "scrollHeight": 361,
+          "overflowY": "auto"
+        }
+      ],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 802,
+      "interactiveCount": 12,
+      "counts": {
+        "prefixRules": 4,
+        "flowSteps": 3,
+        "statusTally": 6,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "a11y-workspace": {
+      "basics": {
+        "lang": "zh-CN",
+        "title": "门诊排队台 · 本机教学演示",
+        "hiddenViewCount": 3,
+        "activeView": "workspace",
+        "headingCounts": {
+          "h1": 1,
+          "h2": 2,
+          "h3": 4,
+          "h4": 0,
+          "h5": 0,
+          "h6": 0
+        },
+        "nameless": [],
+        "tinyTargets": [],
+        "duplicates": [],
+        "activeNav": [
+          "workspace"
+        ],
+        "skipLinkTarget": "#main",
+        "hasMainLandmark": true,
+        "hasNavLandmark": true,
+        "fragmentLinksMissingTarget": [],
+        "liveNotice": "polite"
+      },
+      "contrast": [],
+      "ax": {
+        "interactiveCount": 35,
+        "nameless": []
+      }
+    },
+    "a11y-intake": {
+      "basics": {
+        "lang": "zh-CN",
+        "title": "门诊排队台 · 本机教学演示",
+        "hiddenViewCount": 3,
+        "activeView": "intake",
+        "headingCounts": {
+          "h1": 1,
+          "h2": 3,
+          "h3": 2,
+          "h4": 0,
+          "h5": 0,
+          "h6": 0
+        },
+        "nameless": [],
+        "tinyTargets": [],
+        "duplicates": [],
+        "activeNav": [
+          "intake"
+        ],
+        "skipLinkTarget": "#main",
+        "hasMainLandmark": true,
+        "hasNavLandmark": true,
+        "fragmentLinksMissingTarget": [],
+        "liveNotice": "polite"
+      },
+      "contrast": [],
+      "ax": {
+        "interactiveCount": 13,
+        "nameless": []
+      }
+    },
+    "a11y-audit": {
+      "basics": {
+        "lang": "zh-CN",
+        "title": "门诊排队台 · 本机教学演示",
+        "hiddenViewCount": 3,
+        "activeView": "audit",
+        "headingCounts": {
+          "h1": 1,
+          "h2": 0,
+          "h3": 0,
+          "h4": 0,
+          "h5": 0,
+          "h6": 0
+        },
+        "nameless": [],
+        "tinyTargets": [],
+        "duplicates": [],
+        "activeNav": [
+          "audit"
+        ],
+        "skipLinkTarget": "#main",
+        "hasMainLandmark": true,
+        "hasNavLandmark": true,
+        "fragmentLinksMissingTarget": [],
+        "liveNotice": "polite"
+      },
+      "contrast": [],
+      "ax": {
+        "interactiveCount": 6,
+        "nameless": []
+      }
+    },
+    "a11y-control": {
+      "basics": {
+        "lang": "zh-CN",
+        "title": "门诊排队台 · 本机教学演示",
+        "hiddenViewCount": 3,
+        "activeView": "control",
+        "headingCounts": {
+          "h1": 1,
+          "h2": 3,
+          "h3": 6,
+          "h4": 0,
+          "h5": 0,
+          "h6": 0
+        },
+        "nameless": [],
+        "tinyTargets": [],
+        "duplicates": [],
+        "activeNav": [
+          "control"
+        ],
+        "skipLinkTarget": "#main",
+        "hasMainLandmark": true,
+        "hasNavLandmark": true,
+        "fragmentLinksMissingTarget": [],
+        "liveNotice": "polite"
+      },
+      "contrast": [],
+      "ax": {
+        "interactiveCount": 21,
+        "nameless": []
+      }
+    },
+    "responsive-1366x768-workspace": {
+      "activeView": "workspace",
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1366,
+      "documentScrollHeight": 768,
+      "bodyScrollWidth": 1366,
+      "bodyScrollHeight": 768,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 66,
+        "bottom": 754,
+        "height": 688
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 768,
+        "height": 714
+      },
+      "panels": [
+        {
+          "cls": "panel work-main",
+          "top": 66,
+          "bottom": 754,
+          "left": 18,
+          "right": 960,
+          "width": 942,
+          "height": 688,
+          "clientHeight": 686,
+          "scrollHeight": 686,
+          "clientWidth": 940,
+          "scrollWidth": 940
+        },
+        {
+          "cls": "panel rail-panel",
+          "top": 66,
+          "bottom": 365.4,
+          "left": 972,
+          "right": 1348,
+          "width": 376,
+          "height": 299.4,
+          "clientHeight": 297,
+          "scrollHeight": 297,
+          "clientWidth": 374,
+          "scrollWidth": 374
+        },
+        {
+          "cls": "panel rail-panel rail-suspended",
+          "top": 377.4,
+          "bottom": 497.6,
+          "left": 972,
+          "right": 1348,
+          "width": 376,
+          "height": 120.2,
+          "clientHeight": 118,
+          "scrollHeight": 118,
+          "clientWidth": 374,
+          "scrollWidth": 374
+        }
+      ],
+      "bottomGap": 14,
+      "internalOverflow": [],
+      "finalRowsTotal": 16,
+      "finalRowsInViewport": 16,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 759,
+      "interactiveCount": 29,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "responsive-1366x768-intake": {
+      "activeView": "intake",
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1366,
+      "documentScrollHeight": 768,
+      "bodyScrollWidth": 1366,
+      "bodyScrollHeight": 768,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 66,
+        "bottom": 754,
+        "height": 688
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 768,
+        "height": 714
+      },
+      "panels": [
+        {
+          "cls": "panel intake-form",
+          "top": 66,
+          "bottom": 754,
+          "left": 18,
+          "right": 410,
+          "width": 392,
+          "height": 688,
+          "clientHeight": 686,
+          "scrollHeight": 686,
+          "clientWidth": 390,
+          "scrollWidth": 390
+        },
+        {
+          "cls": "panel intake-pending",
+          "top": 66,
+          "bottom": 370.2,
+          "left": 422,
+          "right": 1048,
+          "width": 626,
+          "height": 304.2,
+          "clientHeight": 302,
+          "scrollHeight": 302,
+          "clientWidth": 624,
+          "scrollWidth": 624
+        },
+        {
+          "cls": "panel intake-completed",
+          "top": 382.2,
+          "bottom": 754,
+          "left": 422,
+          "right": 1048,
+          "width": 626,
+          "height": 371.8,
+          "clientHeight": 370,
+          "scrollHeight": 370,
+          "clientWidth": 624,
+          "scrollWidth": 624
+        },
+        {
+          "cls": "panel intake-ledger",
+          "top": 66,
+          "bottom": 754,
+          "left": 1060,
+          "right": 1348,
+          "width": 288,
+          "height": 688,
+          "clientHeight": 686,
+          "scrollHeight": 686,
+          "clientWidth": 286,
+          "scrollWidth": 286
+        }
+      ],
+      "bottomGap": 14,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 569,
+      "interactiveCount": 7,
+      "counts": {
+        "prefixRules": 4,
+        "flowSteps": 3,
+        "statusTally": 6,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "responsive-1366x768-audit": {
+      "activeView": "audit",
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1366,
+      "documentScrollHeight": 768,
+      "bodyScrollWidth": 1366,
+      "bodyScrollHeight": 768,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 66,
+        "bottom": 754,
+        "height": 688
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 768,
+        "height": 714
+      },
+      "panels": [
+        {
+          "cls": "panel audit-panel",
+          "top": 66,
+          "bottom": 754,
+          "left": 18,
+          "right": 1348,
+          "width": 1330,
+          "height": 688,
+          "clientHeight": 686,
+          "scrollHeight": 686,
+          "clientWidth": 1328,
+          "scrollWidth": 1328
+        }
+      ],
+      "bottomGap": 14,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 86,
+      "interactiveCount": 0,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "responsive-1366x768-control": {
+      "activeView": "control",
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1366,
+      "documentScrollHeight": 768,
+      "bodyScrollWidth": 1366,
+      "bodyScrollHeight": 768,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 66,
+        "bottom": 754,
+        "height": 688
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 768,
+        "height": 714
+      },
+      "panels": [
+        {
+          "cls": "panel control-clock",
+          "top": 66,
+          "bottom": 433,
+          "left": 18,
+          "right": 1020,
+          "width": 1002,
+          "height": 367,
+          "clientHeight": 365,
+          "scrollHeight": 365,
+          "clientWidth": 1000,
+          "scrollWidth": 1000
+        },
+        {
+          "cls": "panel control-demo",
+          "top": 445,
+          "bottom": 754,
+          "left": 18,
+          "right": 1020,
+          "width": 1002,
+          "height": 309,
+          "clientHeight": 307,
+          "scrollHeight": 307,
+          "clientWidth": 1000,
+          "scrollWidth": 1000
+        },
+        {
+          "cls": "panel control-ledger",
+          "top": 66,
+          "bottom": 459.4,
+          "left": 1032,
+          "right": 1348,
+          "width": 316,
+          "height": 393.4,
+          "clientHeight": 391,
+          "scrollHeight": 391,
+          "clientWidth": 314,
+          "scrollWidth": 314
+        },
+        {
+          "cls": "panel control-guide",
+          "top": 471.4,
+          "bottom": 754,
+          "left": 1032,
+          "right": 1348,
+          "width": 316,
+          "height": 282.6,
+          "clientHeight": 281,
+          "scrollHeight": 336,
+          "clientWidth": 314,
+          "scrollWidth": 314
+        }
+      ],
+      "bottomGap": 14,
+      "internalOverflow": [
+        {
+          "tag": "section",
+          "id": "",
+          "cls": "panel control-guide",
+          "clientHeight": 281,
+          "scrollHeight": 336,
+          "overflowY": "auto"
+        }
+      ],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 736,
+      "interactiveCount": 16,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 4,
+        "demoBrief": 4,
+        "ledgerFacts": 6,
+        "keyMap": 4
+      }
+    },
+    "responsive-1024x768-workspace": {
+      "activeView": "workspace",
+      "innerWidth": 1024,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1024,
+      "documentScrollHeight": 768,
+      "bodyScrollWidth": 1024,
+      "bodyScrollHeight": 768,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 64,
+        "bottom": 756,
+        "height": 692
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 768,
+        "height": 714
+      },
+      "panels": [
+        {
+          "cls": "panel work-main",
+          "top": 64,
+          "bottom": 756,
+          "left": 12,
+          "right": 668,
+          "width": 656,
+          "height": 692,
+          "clientHeight": 690,
+          "scrollHeight": 690,
+          "clientWidth": 654,
+          "scrollWidth": 654
+        },
+        {
+          "cls": "panel rail-panel",
+          "top": 64,
+          "bottom": 363.4,
+          "left": 680,
+          "right": 1012,
+          "width": 332,
+          "height": 299.4,
+          "clientHeight": 297,
+          "scrollHeight": 297,
+          "clientWidth": 330,
+          "scrollWidth": 330
+        },
+        {
+          "cls": "panel rail-panel rail-suspended",
+          "top": 375.4,
+          "bottom": 513.4,
+          "left": 680,
+          "right": 1012,
+          "width": 332,
+          "height": 138,
+          "clientHeight": 136,
+          "scrollHeight": 136,
+          "clientWidth": 330,
+          "scrollWidth": 330
+        }
+      ],
+      "bottomGap": 12,
+      "internalOverflow": [],
+      "finalRowsTotal": 16,
+      "finalRowsInViewport": 16,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 759,
+      "interactiveCount": 29,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "responsive-1024x768-intake": {
+      "activeView": "intake",
+      "innerWidth": 1024,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1024,
+      "documentScrollHeight": 768,
+      "bodyScrollWidth": 1024,
+      "bodyScrollHeight": 768,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 64,
+        "bottom": 756,
+        "height": 692
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 768,
+        "height": 714
+      },
+      "panels": [
+        {
+          "cls": "panel intake-form",
+          "top": 64,
+          "bottom": 756,
+          "left": 12,
+          "right": 350,
+          "width": 338,
+          "height": 692,
+          "clientHeight": 690,
+          "scrollHeight": 690,
+          "clientWidth": 336,
+          "scrollWidth": 336
+        },
+        {
+          "cls": "panel intake-pending",
+          "top": 64,
+          "bottom": 370,
+          "left": 360,
+          "right": 774,
+          "width": 414,
+          "height": 306,
+          "clientHeight": 304,
+          "scrollHeight": 304,
+          "clientWidth": 412,
+          "scrollWidth": 412
+        },
+        {
+          "cls": "panel intake-completed",
+          "top": 382,
+          "bottom": 756,
+          "left": 360,
+          "right": 774,
+          "width": 414,
+          "height": 374,
+          "clientHeight": 372,
+          "scrollHeight": 372,
+          "clientWidth": 412,
+          "scrollWidth": 412
+        },
+        {
+          "cls": "panel intake-ledger",
+          "top": 64,
+          "bottom": 756,
+          "left": 784,
+          "right": 1012,
+          "width": 228,
+          "height": 692,
+          "clientHeight": 690,
+          "scrollHeight": 690,
+          "clientWidth": 226,
+          "scrollWidth": 226
+        }
+      ],
+      "bottomGap": 12,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 569,
+      "interactiveCount": 7,
+      "counts": {
+        "prefixRules": 4,
+        "flowSteps": 3,
+        "statusTally": 6,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "responsive-1024x768-audit": {
+      "activeView": "audit",
+      "innerWidth": 1024,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1024,
+      "documentScrollHeight": 768,
+      "bodyScrollWidth": 1024,
+      "bodyScrollHeight": 768,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 64,
+        "bottom": 756,
+        "height": 692
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 768,
+        "height": 714
+      },
+      "panels": [
+        {
+          "cls": "panel audit-panel",
+          "top": 64,
+          "bottom": 756,
+          "left": 12,
+          "right": 1012,
+          "width": 1000,
+          "height": 692,
+          "clientHeight": 690,
+          "scrollHeight": 690,
+          "clientWidth": 998,
+          "scrollWidth": 998
+        }
+      ],
+      "bottomGap": 12,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 86,
+      "interactiveCount": 0,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "responsive-1024x768-control": {
+      "activeView": "control",
+      "innerWidth": 1024,
+      "innerHeight": 768,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 1024,
+      "documentScrollHeight": 768,
+      "bodyScrollWidth": 1024,
+      "bodyScrollHeight": 768,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 64,
+        "bottom": 756,
+        "height": 692
+      },
+      "mainRect": {
+        "top": 54,
+        "bottom": 768,
+        "height": 714
+      },
+      "panels": [
+        {
+          "cls": "panel control-clock",
+          "top": 64,
+          "bottom": 475.5,
+          "left": 12,
+          "right": 722,
+          "width": 710,
+          "height": 411.5,
+          "clientHeight": 409,
+          "scrollHeight": 409,
+          "clientWidth": 708,
+          "scrollWidth": 708
+        },
+        {
+          "cls": "panel control-demo",
+          "top": 487.5,
+          "bottom": 756,
+          "left": 12,
+          "right": 722,
+          "width": 710,
+          "height": 268.5,
+          "clientHeight": 267,
+          "scrollHeight": 267,
+          "clientWidth": 708,
+          "scrollWidth": 708
+        },
+        {
+          "cls": "panel control-ledger",
+          "top": 64,
+          "bottom": 459.8,
+          "left": 734,
+          "right": 1012,
+          "width": 278,
+          "height": 395.8,
+          "clientHeight": 394,
+          "scrollHeight": 394,
+          "clientWidth": 276,
+          "scrollWidth": 276
+        },
+        {
+          "cls": "panel control-guide",
+          "top": 471.8,
+          "bottom": 756,
+          "left": 734,
+          "right": 1012,
+          "width": 278,
+          "height": 284.2,
+          "clientHeight": 282,
+          "scrollHeight": 356,
+          "clientWidth": 276,
+          "scrollWidth": 276
+        }
+      ],
+      "bottomGap": 12,
+      "internalOverflow": [
+        {
+          "tag": "section",
+          "id": "",
+          "cls": "panel control-guide",
+          "clientHeight": 282,
+          "scrollHeight": 356,
+          "overflowY": "auto"
+        }
+      ],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 54,
+        "height": 54,
+        "clientHeight": 53,
+        "scrollHeight": 53,
+        "overflow": "hidden",
+        "navTop": 0,
+        "navBottom": 53,
+        "navHeight": 53,
+        "navContained": true
+      },
+      "textLength": 736,
+      "interactiveCount": 16,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 4,
+        "demoBrief": 4,
+        "ledgerFacts": 6,
+        "keyMap": 4
+      }
+    },
+    "responsive-390x844-workspace": {
+      "activeView": "workspace",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 390,
+      "documentScrollHeight": 1439,
+      "bodyScrollWidth": 390,
+      "bodyScrollHeight": 1439,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": true,
+      "viewRect": {
+        "top": 94.3,
+        "bottom": 1421.4,
+        "height": 1327.1
+      },
+      "mainRect": {
+        "top": 84.3,
+        "bottom": 1439.4,
+        "height": 1355.1
+      },
+      "panels": [
+        {
+          "cls": "panel work-main",
+          "top": 94.3,
+          "bottom": 730.5,
+          "left": 12,
+          "right": 378,
+          "width": 366,
+          "height": 636.2,
+          "clientHeight": 634,
+          "scrollHeight": 634,
+          "clientWidth": 364,
+          "scrollWidth": 364
+        },
+        {
+          "cls": "panel rail-panel",
+          "top": 742.5,
+          "bottom": 1289.2,
+          "left": 12,
+          "right": 378,
+          "width": 366,
+          "height": 546.8,
+          "clientHeight": 545,
+          "scrollHeight": 545,
+          "clientWidth": 364,
+          "scrollWidth": 364
+        }
+      ],
+      "bottomGap": -445.2,
+      "internalOverflow": [],
+      "finalRowsTotal": 16,
+      "finalRowsInViewport": 16,
+      "topbar": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      },
+      "textLength": 759,
+      "interactiveCount": 29,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "responsive-390x844-intake": {
+      "activeView": "intake",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 390,
+      "documentScrollHeight": 1740,
+      "bodyScrollWidth": 390,
+      "bodyScrollHeight": 1740,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": true,
+      "viewRect": {
+        "top": 94.3,
+        "bottom": 1722.3,
+        "height": 1628
+      },
+      "mainRect": {
+        "top": 84.3,
+        "bottom": 1740.3,
+        "height": 1656
+      },
+      "panels": [
+        {
+          "cls": "panel intake-form",
+          "top": 94.3,
+          "bottom": 882.7,
+          "left": 12,
+          "right": 378,
+          "width": 366,
+          "height": 788.4,
+          "clientHeight": 786,
+          "scrollHeight": 786,
+          "clientWidth": 364,
+          "scrollWidth": 364
+        }
+      ],
+      "bottomGap": -38.7,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      },
+      "textLength": 569,
+      "interactiveCount": 7,
+      "counts": {
+        "prefixRules": 4,
+        "flowSteps": 3,
+        "statusTally": 6,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "responsive-390x844-audit": {
+      "activeView": "audit",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 390,
+      "documentScrollHeight": 844,
+      "bodyScrollWidth": 390,
+      "bodyScrollHeight": 844,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": false,
+      "viewRect": {
+        "top": 94.3,
+        "bottom": 752.6,
+        "height": 658.3
+      },
+      "mainRect": {
+        "top": 84.3,
+        "bottom": 844,
+        "height": 759.7
+      },
+      "panels": [
+        {
+          "cls": "panel audit-panel",
+          "top": 94.3,
+          "bottom": 752.6,
+          "left": 12,
+          "right": 378,
+          "width": 366,
+          "height": 658.3,
+          "clientHeight": 656,
+          "scrollHeight": 656,
+          "clientWidth": 364,
+          "scrollWidth": 364
+        }
+      ],
+      "bottomGap": 91.4,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      },
+      "textLength": 86,
+      "interactiveCount": 0,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "responsive-390x844-control": {
+      "activeView": "control",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 390,
+      "documentScrollHeight": 2156,
+      "bodyScrollWidth": 390,
+      "bodyScrollHeight": 2156,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": true,
+      "viewRect": {
+        "top": 94.3,
+        "bottom": 2137.9,
+        "height": 2043.6
+      },
+      "mainRect": {
+        "top": 84.3,
+        "bottom": 2155.9,
+        "height": 2071.6
+      },
+      "panels": [
+        {
+          "cls": "panel control-clock",
+          "top": 94.3,
+          "bottom": 863.5,
+          "left": 12,
+          "right": 378,
+          "width": 366,
+          "height": 769.2,
+          "clientHeight": 767,
+          "scrollHeight": 767,
+          "clientWidth": 364,
+          "scrollWidth": 364
+        }
+      ],
+      "bottomGap": -19.5,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      },
+      "textLength": 736,
+      "interactiveCount": 10,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 4,
+        "demoBrief": 4,
+        "ledgerFacts": 6,
+        "keyMap": 4
+      }
+    },
+    "responsive-720x450-workspace": {
+      "activeView": "workspace",
+      "innerWidth": 720,
+      "innerHeight": 450,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 720,
+      "documentScrollHeight": 1171,
+      "bodyScrollWidth": 720,
+      "bodyScrollHeight": 1171,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": true,
+      "viewRect": {
+        "top": 94.3,
+        "bottom": 1152.5,
+        "height": 1058.3
+      },
+      "mainRect": {
+        "top": 84.3,
+        "bottom": 1170.5,
+        "height": 1086.3
+      },
+      "panels": [
+        {
+          "cls": "panel work-main",
+          "top": 94.3,
+          "bottom": 709,
+          "left": 12,
+          "right": 708,
+          "width": 696,
+          "height": 614.7,
+          "clientHeight": 613,
+          "scrollHeight": 613,
+          "clientWidth": 694,
+          "scrollWidth": 694
+        }
+      ],
+      "bottomGap": -259,
+      "internalOverflow": [],
+      "finalRowsTotal": 16,
+      "finalRowsInViewport": 8,
+      "topbar": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      },
+      "textLength": 759,
+      "interactiveCount": 15,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "responsive-720x450-intake": {
+      "activeView": "intake",
+      "innerWidth": 720,
+      "innerHeight": 450,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 720,
+      "documentScrollHeight": 1562,
+      "bodyScrollWidth": 720,
+      "bodyScrollHeight": 1562,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": true,
+      "viewRect": {
+        "top": 94.3,
+        "bottom": 1544.1,
+        "height": 1449.8
+      },
+      "mainRect": {
+        "top": 84.3,
+        "bottom": 1562.1,
+        "height": 1477.8
+      },
+      "panels": [
+        {
+          "cls": "panel intake-form",
+          "top": 94.3,
+          "bottom": 722.3,
+          "left": 12,
+          "right": 708,
+          "width": 696,
+          "height": 628,
+          "clientHeight": 626,
+          "scrollHeight": 626,
+          "clientWidth": 694,
+          "scrollWidth": 694
+        }
+      ],
+      "bottomGap": -272.3,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      },
+      "textLength": 569,
+      "interactiveCount": 7,
+      "counts": {
+        "prefixRules": 4,
+        "flowSteps": 3,
+        "statusTally": 6,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "responsive-720x450-audit": {
+      "activeView": "audit",
+      "innerWidth": 720,
+      "innerHeight": 450,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 720,
+      "documentScrollHeight": 572,
+      "bodyScrollWidth": 720,
+      "bodyScrollHeight": 572,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": true,
+      "viewRect": {
+        "top": 94.3,
+        "bottom": 554.3,
+        "height": 460
+      },
+      "mainRect": {
+        "top": 84.3,
+        "bottom": 572.3,
+        "height": 488
+      },
+      "panels": [
+        {
+          "cls": "panel audit-panel",
+          "top": 94.3,
+          "bottom": 554.3,
+          "left": 12,
+          "right": 708,
+          "width": 696,
+          "height": 460,
+          "clientHeight": 458,
+          "scrollHeight": 458,
+          "clientWidth": 694,
+          "scrollWidth": 694
+        }
+      ],
+      "bottomGap": -104.3,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      },
+      "textLength": 86,
+      "interactiveCount": 0,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 0,
+        "demoBrief": 0,
+        "ledgerFacts": 0,
+        "keyMap": 0
+      }
+    },
+    "responsive-720x450-control": {
+      "activeView": "control",
+      "innerWidth": 720,
+      "innerHeight": 450,
+      "devicePixelRatio": 1,
+      "documentScrollWidth": 720,
+      "documentScrollHeight": 1509,
+      "bodyScrollWidth": 720,
+      "bodyScrollHeight": 1509,
+      "horizontalOverflow": false,
+      "verticalPageOverflow": true,
+      "viewRect": {
+        "top": 94.3,
+        "bottom": 1491.4,
+        "height": 1397.2
+      },
+      "mainRect": {
+        "top": 84.3,
+        "bottom": 1509.4,
+        "height": 1425.2
+      },
+      "panels": [
+        {
+          "cls": "panel control-clock",
+          "top": 94.3,
+          "bottom": 505.8,
+          "left": 12,
+          "right": 708,
+          "width": 696,
+          "height": 411.5,
+          "clientHeight": 409,
+          "scrollHeight": 409,
+          "clientWidth": 694,
+          "scrollWidth": 694
+        }
+      ],
+      "bottomGap": -55.8,
+      "internalOverflow": [],
+      "finalRowsTotal": 0,
+      "finalRowsInViewport": 0,
+      "topbar": {
+        "top": 0,
+        "bottom": 84.3,
+        "height": 84.3,
+        "clientHeight": 83,
+        "scrollHeight": 83,
+        "overflow": "visible",
+        "navTop": 45.3,
+        "navBottom": 83.3,
+        "navHeight": 38,
+        "navContained": true
+      },
+      "textLength": 736,
+      "interactiveCount": 9,
+      "counts": {
+        "prefixRules": 0,
+        "flowSteps": 0,
+        "statusTally": 0,
+        "quickSteps": 4,
+        "demoBrief": 4,
+        "ledgerFacts": 6,
+        "keyMap": 4
+      }
+    }
+  },
+  "console": [
+    {
+      "case": "P5-RESYNC-CONFLICT",
+      "kind": "log.error",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict) http://127.0.0.1:18184/api/visits/v-example-01/hold"
+    }
+  ],
+  "networkErrors": [],
+  "finishedAt": "2026-12-21T05:16:15.148Z"
+}

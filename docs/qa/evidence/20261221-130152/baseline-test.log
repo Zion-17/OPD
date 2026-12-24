@@ -1,0 +1,10 @@
+﻿COMMAND: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
+CWD: F:\Data\Documents\deepseek-harness\OPD
+STARTED: 2026-12-21T13:02:23.1868895+08:00
+EXIT_CODE: 0
+Build OK: 29 Java files -> build/classes
+PASS FoundationTest: 74 checks
+PASS QueueEngineTest: 26 checks
+PASS OpdServiceTest: 434 checks
+PASS PersistenceTest: 83 checks
+PASS HttpApiTest: 239 checks

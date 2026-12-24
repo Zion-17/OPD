@@ -1,0 +1,193 @@
+{
+  "startedAt": "2026-12-24T02:49:36.308Z",
+  "assertions": [
+    {
+      "ok": true,
+      "message": "空态显示候诊队列为空"
+    },
+    {
+      "ok": true,
+      "message": "空态接诊位空闲"
+    },
+    {
+      "ok": true,
+      "message": "空态接诊区说明"
+    },
+    {
+      "ok": true,
+      "message": "示例通过接口载入成功"
+    },
+    {
+      "ok": true,
+      "message": "示例 16 人全部在候诊顺序"
+    },
+    {
+      "ok": true,
+      "message": "摘要：16 人候诊、接诊位空闲"
+    },
+    {
+      "ok": true,
+      "message": "空闲时显示下一位候选 1013（优先患者，后缀 13）"
+    },
+    {
+      "ok": true,
+      "message": "空闲时提供叫号按钮"
+    },
+    {
+      "ok": true,
+      "message": "最终候诊顺序首位 1013 标为下一位"
+    },
+    {
+      "ok": true,
+      "message": "候诊行仍显示可用文字状态"
+    },
+    {
+      "ok": true,
+      "message": "API 快照提供派生展示字段：示例 4001 年龄 36、checkedIn=true"
+    },
+    {
+      "ok": true,
+      "message": "候诊行在显示号下显示患者挂号序号：4001 的序号为 1"
+    },
+    {
+      "ok": true,
+      "message": "候诊行在姓名旁显示性别与年龄"
+    },
+    {
+      "ok": true,
+      "message": "候诊行患者姓名是患者资料入口"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：患者ID"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：患者序号"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：患者姓名"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：性别"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：年龄"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：是否优先"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：是否回诊"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：挂号时间"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：门诊时间"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：等候状态"
+    },
+    {
+      "ok": true,
+      "message": "患者资料包含字段：是否签到"
+    },
+    {
+      "ok": true,
+      "message": "患者资料显示患者ID、序号与姓名"
+    },
+    {
+      "ok": true,
+      "message": "患者资料显示性别与年龄"
+    },
+    {
+      "ok": true,
+      "message": "患者资料显示实际优先及其自动来源"
+    },
+    {
+      "ok": true,
+      "message": "患者资料显示是否回诊"
+    },
+    {
+      "ok": true,
+      "message": "未填写计划门诊时间时患者资料显示空值与说明"
+    },
+    {
+      "ok": false,
+      "message": "患者资料显示是否签到与等候状态"
+    },
+    {
+      "ok": true,
+      "message": "患者资料显示挂号时间"
+    },
+    {
+      "ok": true,
+      "message": "关闭患者资料后焦点回到原患者入口"
+    },
+    {
+      "ok": true,
+      "message": "固定示例最终队列为 Excel 两级交替：优患↔优回成优先队、普患↔普回成普通队，再优先队↔普通队"
+    },
+    {
+      "ok": true,
+      "message": "挂起 4003 后移出候诊顺序"
+    },
+    {
+      "ok": true,
+      "message": "挂起 4003 后只移除本人，其余候诊者保持既有顺序"
+    },
+    {
+      "ok": true,
+      "message": "挂起者出现在已挂起/已过号区并可召回"
+    },
+    {
+      "ok": true,
+      "message": "召回 4003 按 suffix 3 回到普通回诊基础队原位，最终队列恢复为初始两级交替顺序"
+    },
+    {
+      "ok": true,
+      "message": "改优先标记只把 3005 改为 1005 并进入优先初诊分类"
+    },
+    {
+      "ok": true,
+      "message": "改优先标记后后缀 5 进入优先患者基础队，最终队列按四类循环重排并成为第一位"
+    },
+    {
+      "ok": true,
+      "message": "优先患者基础队内部按 suffix 升序：1005、1013、1014、1015、1016"
+    },
+    {
+      "ok": false,
+      "message": "工作台明确公示四类循环与前两位锁定"
+    },
+    {
+      "ok": true,
+      "message": "规则证据结束后重新载入示例以继续状态机 smoke"
+    }
+  ],
+  "failures": [
+    "患者资料显示是否签到与等候状态",
+    "工作台明确公示四类循环与前两位锁定",
+    "FATAL Error: waitFor timeout: document.querySelector(\"#consultation-panel\")?.textContent.includes(\"已叫号\")\n    at waitFor (file:///F:/Data/Documents/deepseek-harness/OPD/tools/qa-state-machine-browser.mjs:101:11)\n    at async main (file:///F:/Data/Documents/deepseek-harness/OPD/tools/qa-state-machine-browser.mjs:355:9)"
+  ],
+  "console": [],
+  "screenshots": [
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\two-level-queue-browser\\screenshots\\01-empty-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\two-level-queue-browser\\screenshots\\10-patient-details-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\two-level-queue-browser\\screenshots\\02-example-idle-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\two-level-queue-browser\\screenshots\\13-hold-removed-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\two-level-queue-browser\\screenshots\\14-recall-restored-original-position-1440x900.png",
+    "F:\\Data\\Documents\\deepseek-harness\\OPD\\docs\\qa\\evidence\\two-level-queue-browser\\screenshots\\15-priority-change-reorders-by-base-queue-suffix-1440x900.png"
+  ],
+  "finishedAt": "2026-12-24T02:49:48.209Z",
+  "ok": false
+}

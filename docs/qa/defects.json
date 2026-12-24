@@ -1,0 +1,373 @@
+[
+  {
+    "id": "QA-001",
+    "title": "窄视口顶栏被固定 54px 高度裁切，导航标签只剩一条缝",
+    "severity": "P1",
+    "status": "fixed",
+    "surface": "web/styles.css @media (max-width: 980px) .topbar",
+    "dimension": "响应式/可操作性",
+    "repro": [
+      "把视口宽度设为 980px 或 390px",
+      "打开任一视图并观察顶栏",
+      "在原实现中 .nav-tab 位于 y=45.3–83.3，而顶栏仍被裁为 54px"
+    ],
+    "expected": "窄屏顶栏按内容自适应高度，四个视图标签完整可见或可横向滚动到达",
+    "actual": "原实现 980px 时导航仅约 8.7/38px 可见，320px 时导航与时钟被裁，核心导航不可操作",
+    "evidence": "docs/qa/report.md#前端与可访问性缺陷；最终回归 docs/qa/evidence/20261221-130152/final-round2-browser/result.json (P5-RESPONSIVE)",
+    "root_cause_guess": ".topbar 基础规则 flex: 0 0 54px; overflow: hidden 未被窄屏覆盖，flex-wrap 换行后仍按 54px 分配",
+    "fix_scope": "web/styles.css 窄屏媒体查询：flex:0 0 auto、overflow:visible，并在 ≤620px 压缩标签内边距",
+    "resolution": "已修复；最终两轮 1440/1366/1024/390/720×450 视口下导航可见性、无横向溢出与可达性断言全过。"
+  },
+  {
+    "id": "QA-002",
+    "title": "人工改级/恢复自动的原因只用 ASCII trim，Unicode 空白可绕过非空校验",
+    "severity": "P2",
+    "status": "fixed",
+    "surface": "QueueEngine.requireReason / AuditEntry 规范化 / changePriority / restoreAuto",
+    "dimension": "异常/校验边界",
+    "repro": [
+      "准备一个 WAITING 就诊与当前 revision",
+      "POST /api/visits/{id}/priority，reason 仅填全角空格 U+3000 或 U+00A0/U+2007/U+2028 混合",
+      "原实现返回 200 并把空白写入审计；带 U+3000 两端的原因也未被去除"
+    ],
+    "expected": "原因两端去 Unicode 空白后非空；仅空白的 reason 返回 400 REASON_REQUIRED 且完整快照不变",
+    "actual": "原 trim() 只处理 ≤U+0020；U+3000/U+00A0/U+2007/U+2028 可成功并留空白原因",
+    "evidence": "docs/qa/evidence/20261221-130152/red-regressions.log；docs/qa/evidence/20261221-130152/green-backend-regressions.log",
+    "root_cause_guess": "String.trim() 不识别 Unicode 空白；审计构造器再次用同一 trim 规范化",
+    "fix_scope": "domain/rules/QueueEngine.java、domain/model/AuditEntry.java：统一 Character.isWhitespace || Character.isSpaceChar 的双端裁剪",
+    "resolution": "已修复；新增 Unicode 空白正反向断言，OpdServiceTest 448 checks 通过。"
+  },
+  {
+    "id": "QA-003",
+    "title": "历史/公元前虚拟时刻序列化丢失偏移秒与纪元，返回成功但瞬间漂移且重开继续变",
+    "severity": "P2",
+    "status": "fixed",
+    "surface": "StateCodec.TIME_FORMAT / PUT /api/clock / 落盘与重开",
+    "dimension": "边界/持久化正确性",
+    "repro": [
+      "PUT /api/clock 设置 1900-01-01T08:30:00+08:00",
+      "观察返回的 clock.now 与重开后的 clock.now",
+      "原实现偏移被截成 +08:05，来回重开每次漂移约 43 秒；公元前年份被格式化成正纪元年"
+    ],
+    "expected": "带偏移 ISO-8601 时刻表达同一瞬间，编码/解码/重开逐字段相等",
+    "actual": "yyyy + XXX 丢偏移秒并把 BCE year-of-era 写错；HTTP 200 的响应时刻已不是请求瞬间",
+    "evidence": "docs/qa/evidence/20261221-130152/red-clock-serialization.log；docs/qa/evidence/20261221-130152/green-backend-regressions.log；PersistentTest 新增 6 个往返断言",
+    "root_cause_guess": "DateTimeFormatter 使用 year-of-era 的 yyyy 与只输出到分钟的 XXX",
+    "fix_scope": "infrastructure/json/StateCodec.java：改为 uuuu-MM-dd'T'HH:mm:ssXXXXX 并补充历史 LMT/BCE 文件往返测试",
+    "resolution": "已修复；1900 LMT +08:05:43 与 -0001 年场景内存、JSON、重开逐字段一致。"
+  },
+  {
+    "id": "QA-004",
+    "title": "非法 UTF-8 请求体被替换字符后接受并持久化",
+    "severity": "P2",
+    "status": "fixed",
+    "surface": "ApiHandler.readJsonObject",
+    "dimension": "异常/输入编码",
+    "repro": [
+      "PUT /api/operator，Content-Type: application/json",
+      "Body 的 name 字符串中插入原始字节 0xFF 0xFE",
+      "原实现返回 200，name 变成含 U+FFFD 的文本并推进 revision"
+    ],
+    "expected": "请求体必须是合法 UTF-8 JSON；畸形字节返回 400 INVALID_JSON 且不写状态",
+    "actual": "new String(raw, UTF_8) 默认替换畸形序列后继续解析，造成脏数据持久化",
+    "evidence": "docs/qa/evidence/20261221-130152/red-invalid-utf8.log；docs/qa/evidence/20261221-130152/http-fixes-tests.log",
+    "root_cause_guess": "CharsetDecoder 默认 CodingErrorAction.REPLACE",
+    "fix_scope": "http/ApiHandler.java：显式 REPORT 的严格 UTF-8 解码并映射 400 INVALID_JSON",
+    "resolution": "已修复；Java 原始字节回归与 Node 真实 HTTP 非法 UTF-8 探针均通过。"
+  },
+  {
+    "id": "QA-005",
+    "title": "一个未完成请求独占唯一 HttpServer 处理线程，整个站点（含静态/health）冻结",
+    "severity": "P2",
+    "status": "fixed",
+    "surface": "HttpApp 执行器 / ApiHandler 请求体读取",
+    "dimension": "可用性/异常输入",
+    "repro": [
+      "建立慢套接字，向 /api/registrations 声明 Content-Length: 64 但只发送部分 JSON 开头并保持连接",
+      "另起连接请求 /api/health 或 /js/app.js",
+      "原实现（未 setExecutor）所有请求排队直到慢连接断开"
+    ],
+    "expected": "单个慢/畸形请求不应冻结其他客户端或静态资源；健康检查和正常写仍可用",
+    "actual": "JDK HttpServer 默认单线程执行；阻塞 readNBytes 占住唯一线程，health 与静态资源超时",
+    "evidence": "docs/qa/evidence/20261221-130152/audit-http-report.md#f1；Java HttpApiTest 慢客户端回归；docs/qa/evidence/20261221-130152/final-round2-http/result.json (QA-HTTP-SLOW-CLIENT)",
+    "root_cause_guess": "HttpServer.create 后未设置 executor，默认实现只有一个分发线程",
+    "fix_scope": "http/HttpApp.java：受控 8 线程守护 executor 并注册到 server；close 时 shutdownNow；ApiHandler/持久化仍在 OpdService 串行临界区",
+    "resolution": "已修复单请求造成的全站冻结；保留残余风险：8 个并发慢请求仍可能占满线程池（本机教学演示的本地低风险），详见报告。"
+  },
+  {
+    "id": "QA-006",
+    "title": "过期 revision（409）后页面永久停留在旧快照，后续每次重试继续 409",
+    "severity": "P2",
+    "status": "fixed",
+    "surface": "web/js/app.js perform() 错误分支",
+    "dimension": "并发/界面一致性",
+    "repro": [
+      "浏览器 A 打开示例并保持 revision R",
+      "另一标签页或 HTTP 客户端成功写入使服务端到 R+1",
+      "在 A 点击任一动作：返回 409 后原实现只显示 toast，不重取快照，之后重试都携带 R"
+    ],
+    "expected": "捕获 REVISION_CONFLICT 后只读重取最新快照并如实提示已重同步，不自动重放写命令；确认后可重试成功",
+    "actual": "旧 state 留在页面内直到手动刷新，所有后续操作反复 409",
+    "evidence": "docs/qa/evidence/20261221-130152/final-round2-browser/result.json (P5-RESYNC-CONFLICT)",
+    "root_cause_guess": "perform catch 仅 showNotice，没有刷新分支",
+    "fix_scope": "web/js/app.js：REVISION_CONFLICT 时 GET /api/state → 整体替换并重绘 → 提示新 revision；不自动重发写请求",
+    "resolution": "已修复并通过真实浏览器双写者场景回归。"
+  },
+  {
+    "id": "QA-007",
+    "title": "取号面板切换新/已有患者会清空已填写草稿并把键盘焦点丢到 body",
+    "severity": "P2",
+    "status": "fixed",
+    "surface": "web/js/components/registration-panel.js",
+    "dimension": "交互/表单状态/可访问性",
+    "repro": [
+      "在取号页填写姓名、出生日期、计划时间",
+      "点击已有患者再切回新患者",
+      "原实现整段重绘后三项输入值全部清空，document.activeElement=BODY"
+    ],
+    "expected": "切换分段只改变表单模式，保留各模式草稿，焦点留在新的活动分段；成功后清空合理字段并把焦点放到下一个可输入控件",
+    "actual": "render 从 state 重建输入，未保存用户输入；被点击的按钮销毁后无焦点回退",
+    "evidence": "docs/qa/evidence/20261221-130152/history/browser-first-pass.json；最终回归 docs/qa/evidence/20261221-130152/final-round2-browser/result.json (P5-INTAKE-DRAFT, B.first.pending-ui-focus)",
+    "root_cause_guess": "表单值只存在 DOM；重绘没有草稿或焦点记忆",
+    "fix_scope": "registration-panel.js：按模式维护草稿、输入同步、成功后重置并聚焦；app.js：注册动作返回 Promise，通用焦点恢复",
+    "resolution": "已修复；三项草稿与成功后的焦点均有浏览器断言。"
+  },
+  {
+    "id": "QA-008",
+    "title": "操作后整视图重绘会丢失键盘焦点；表格动作、挂起/召回没有对象级名称",
+    "severity": "P2",
+    "status": "fixed",
+    "surface": "web/js/app.js captureFocus/restoreFocus；final-queue/pending/suspended 按钮",
+    "dimension": "可访问性/键盘操作",
+    "repro": [
+      "用键盘聚焦行内“挂起 4001”并按 Enter",
+      "整页局部重绘后 activeElement 变为 BODY；读屏按名称列按钮时出现 14 个同名“挂起”“升为优先”",
+      "对 4001 改级后行变为 2001，焦点无法留在同就诊卡片"
+    ],
+    "expected": "动作完成后焦点落在同一就诊的新控件或同视图合理的下一个控件；每个动作按钮的可访问名称包含号码和姓名",
+    "actual": "重绘后焦点丢失；行按钮仅以可见短字作名称，读屏无法区分对象",
+    "evidence": "docs/qa/evidence/20261221-130152/history/browser-first-pass.json (D.raise.dom-visible-override, E.restore.focus)；最终回归 final-round2-browser/result.json (H.hold.focus, D.raise.dom-visible-override, E.restore.focus, P5-A11Y)",
+    "root_cause_guess": "render() 整体替换活动视图 DOM，旧控件销毁未恢复；按钮只有 textContent",
+    "fix_scope": "app.js：捕获 id/name/aria-label/就诊容器作为焦点备忘，优先同控件，其次同就诊，最后同视图；final-queue.js：为每个动作生成含号码姓名的 aria-label",
+    "resolution": "已修复；Tab 顺序、挂起→召回的焦点链、恢复自动后同行焦点及 AX 名称检查通过。"
+  },
+  {
+    "id": "QA-009",
+    "title": "工作台不显示人工优先覆盖，用户只能去审计流水或等 6 秒 toast 消失后猜测",
+    "severity": "P2",
+    "status": "fixed",
+    "surface": "web/js/components/final-queue.js 类别单元 / 表格行",
+    "dimension": "可解释性/状态可见性",
+    "repro": [
+      "对 4001 点击升为优先并填写原因",
+      "新行 2001 的类别标签只显示“优回（优先回诊）”，与自然优先外观一致",
+      "toast 自动消失后界面无处指出这是人工覆盖，只能切审计并人工找"
+    ],
+    "expected": "当前快照中经人工覆盖的行要持续、可区分地标识（不仅依赖颜色），原因可从审计回查，不把派生标签误当原始事实",
+    "actual": "状态快照已有 manualPriorityOverride 但工作台完全未渲染，解释链断裂",
+    "evidence": "docs/qa/evidence/20261221-130152/final-round2-browser/screenshots/p5-workspace-override-1440x900.png；final-round2-browser/result.json (D.raise.dom-visible-override)",
+    "root_cause_guess": "final-queue 只渲染 category/status 两个派生标签，未显示覆盖事实",
+    "fix_scope": "final-queue.js/styles.css：在类别旁增加文字型“人工”旗标与 title；未修改任何服务端字段或规则",
+    "resolution": "已修复；人工升级/降级行持续可见标识，AX 名称含号姓名，审计仍保留原因。"
+  },
+  {
+    "id": "QA-010",
+    "title": "自定义有效性消息在用户改正输入后仍滞留，导致表单无法再次提交直到刷新",
+    "severity": "P2",
+    "status": "fixed",
+    "surface": "web/js/components/clock-bar.js 三个表单",
+    "dimension": "表单恢复/异常处理",
+    "repro": [
+      "控制台操作员输入只含空白，点击“更新操作员”触发 setCustomValidity('操作员姓名不能为空')",
+      "随后输入合法姓名并再次点击更新：浏览器约束校验先阻止 submit，原 handler 无法清掉旧 customError，revision 永远不前进"
+    ],
+    "expected": "改正输入后应清除自定义错误并能正常提交；每个字段的校验消息只对应当前值",
+    "actual": "原代码只在 submit 内 setCustomValidity('')，而 invalid 后 submit 根本不会触发",
+    "evidence": "docs/qa/evidence/20261221-130152/history/browser-first-pass.json 与 second-pass；最终 final-round2-browser/result.json (P5-CONTROL-J control.advance.zero-validation → 改正后 control.advance.form / control.operator.update)",
+    "root_cause_guess": "setCustomValidity 不会因数値改变自动清除；缺 input 事件清理",
+    "fix_scope": "clock-bar.js：三个输入的 input 监听先 setCustomValidity('')，随后才允许原生校验或提交",
+    "resolution": "已修复；0 秒非法输入与空白操作员均被拦截且改正后成功提交。"
+  },
+  {
+    "id": "QA-011",
+    "title": "模态弹窗没有 Tab 焦点约束，Esc/确认关闭后焦点也不稳定回到触发按钮",
+    "severity": "P2",
+    "status": "fixed",
+    "surface": "web/js/components/dialogs.js / web/js/app.js",
+    "dimension": "可访问性/键盘焦点",
+    "repro": [
+      "打开示例/重置确认或原因弹窗",
+      "连续 Tab：原实现第二次 Tab 后焦点离开模态内容",
+      "Esc 或取消后 activeElement 不再保证是刚刚触发弹窗的行内按钮"
+    ],
+    "expected": "Tab/Shift+Tab 在弹窗可用控件间循环，Esc/取消/成功关闭后焦点回到触发控件；若触发器已被重绘，则回到同一就诊的新控件",
+    "actual": "原依赖背景 inert 但未显式约束 Tab；close 后未恢复因重绘已销毁的触发器",
+    "evidence": "docs/qa/evidence/20261221-130152/history/browser-first-pass.json (dialog.confirm.focus-trap, dialog.focus-return)；最终 final-round2-browser/result.json (P5-NAV-AND-DIALOG, a11y.reason-dialog.escape-focus)",
+    "root_cause_guess": "原生 dialog 不负责循环 focus；关闭流程未记录打开前焦点",
+    "fix_scope": "dialogs.js：keydown Tab 首尾循环并处理无可用控件；app.js：打开前 captureFocus 保存 returnFocusMemo，dialog close 时 restoreFocus",
+    "resolution": "已修复；确认弹窗 Tab 循环、Esc 取消、原因弹窗 Esc 回原‘升为优先’按钮等全部通过。"
+  },
+  {
+    "id": "QA-012",
+    "title": "--port 80 时同源 Origin 省略默认端口，读写校验把真实浏览器同源请求拒掉",
+    "severity": "P3",
+    "status": "fixed",
+    "surface": "ApiHandler.allowedOrigins / --port 80",
+    "dimension": "边界/配置",
+    "repro": [
+      "以 --port 80 启动服务",
+      "以 Origin: http://127.0.0.1 或 http://localhost 发 PUT /api/operator",
+      "原实现只允许带 :80 的字符串，真实默认端口浏览器 Origin 被拒 400"
+    ],
+    "expected": "默认端口 80 的同源 Origin（无端口串）与显式 :80 都放行；跨源仍拒",
+    "actual": "页面可读但全部写请求 400 VALIDATION_ERROR；仅显式 :80 的伪造 Origin 200",
+    "evidence": "docs/qa/evidence/20261221-130152/audit-http-report.md#f3；修复后真实端口80探针 docs/qa/evidence/20261221-130152/port80-origin.json",
+    "root_cause_guess": "allowedOrigins 固定拼接 ':'+port，没有默认端口规范化",
+    "fix_scope": "http/ApiHandler.java：port==80 时同时允许无端口和 :80 的两个回环主机名",
+    "resolution": "已修复；以 --port 80 启动临时服务，127.0.0.1 与 localhost 的默认 Origin 均 200 并推进 revision。"
+  },
+  {
+    "id": "QA-013",
+    "title": "API 405 响应缺少 RFC 要求的 Allow 头",
+    "severity": "P3",
+    "status": "fixed",
+    "surface": "ApiHandler.write / requireMethod",
+    "dimension": "协议一致性",
+    "repro": [
+      "POST /api/state 或 GET /api/registrations",
+      "原实现返回 405 JSON 但响应头没有 Allow"
+    ],
+    "expected": "405 同时返回 JSON 错误信封和正确的 Allow（成功读取路由为 GET，写路由为 POST/PUT）",
+    "actual": "API 405 无 Allow；静态 405 原有 Allow:GET，二者不一致",
+    "evidence": "docs/qa/evidence/20261221-130152/audit-http-report.md#f4；final-round2-http/result.json (http.allow.get/post)",
+    "root_cause_guess": "HttpProblem 未携带允许方法，write 只写通用头",
+    "fix_scope": "http/ApiHandler.java：按路径映射 allowedMethodFor，405 前设置 Allow 头并新增 Java 测试",
+    "resolution": "已修复；POST /api/state→GET，GET /api/registrations→POST。"
+  },
+  {
+    "id": "QA-014",
+    "title": "极端快进（Long.MAX_VALUE 秒）返回 JDK 英文 EpochDay 异常原文",
+    "severity": "P3",
+    "status": "fixed",
+    "surface": "OpdService.advanceClock / setClock 异常映射",
+    "dimension": "异常/文案",
+    "repro": [
+      "POST /api/clock/advance，seconds=9223372036854775807",
+      "原实现 400 VALIDATION_ERROR，但 message 为 Invalid value for EpochDay ... 英文内部文本"
+    ],
+    "expected": "返回可读中文范围提示，状态与 revision 不变，无堆栈",
+    "actual": "虽然无副作用，但把 JDK 内部边界文本直接给用户",
+    "evidence": "docs/qa/evidence/20261221-130152/audit-http-report.md#f4；final-round2-http/result.json (http.extreme.readable)",
+    "root_cause_guess": "catch 分支直接使用 error.getMessage()",
+    "fix_scope": "application/OpdService.java：映射为固定中文‘虚拟时刻/快进秒数超出可表示范围’",
+    "resolution": "已修复；Java 与 Node HTTP 探针均断言不含 EpochDay / Invalid value。"
+  },
+  {
+    "id": "QA-015",
+    "title": "JSON \\u 转义错误接受全角数字作为十六进制位",
+    "severity": "P3",
+    "status": "fixed",
+    "surface": "Json.Parser.readUnicodeEscape",
+    "dimension": "输入校验",
+    "repro": [
+      "发送 name 含 \\u 后接四个全角数字字符的 JSON",
+      "原实现 Character.digit(digit,16) 把全角数字转成数值并接受为 Unicode 转义"
+    ],
+    "expected": "RFC 8259 的 \\u 只接受 ASCII 0-9a-fA-F，其他返回 400 INVALID_JSON",
+    "actual": "全角数字转义成功并持久化全角数字文本",
+    "evidence": "docs/qa/evidence/20261221-130152/audit-http-report.md#f5；PersistenceTest 新增 Json 拒绝断言；final-round2-http/result.json (badHex)",
+    "root_cause_guess": "Character.digit 支持非 ASCII Unicode 数字",
+    "fix_scope": "infrastructure/json/Json.java：显式 ASCII hex 解析函数",
+    "resolution": "已修复；单元与真实 HTTP 均返回 400 INVALID_JSON 且无副作用。"
+  },
+  {
+    "id": "QA-016",
+    "title": "出生日期接受带符号/扩展年（如 -0001-01-01），偏离 YYYY-MM-DD",
+    "severity": "P3",
+    "status": "fixed",
+    "surface": "ApiHandler.register / StateCodec.date",
+    "dimension": "输入/持久化格式",
+    "repro": [
+      "POST /api/registrations，birthDate=-0001-01-01",
+      "原实现 LocalDate.parse(ISO_LOCAL_DATE) 接受并写入患者档案/快照"
+    ],
+    "expected": "严格四位数字年 YYYY-MM-DD，非法格式返回 400 VALIDATION_ERROR 且不建患者不耗号",
+    "actual": "扩展日期成功，状态与磁盘出现非四位日期",
+    "evidence": "docs/qa/evidence/20261221-130152/audit-http-report.md#f5；HttpApiTest 与 qa-http 新增断言；final-round2-http/result.json (badDate)",
+    "root_cause_guess": "ISO_LOCAL_DATE 支持扩展年份，缺少格式白名单",
+    "fix_scope": "http/ApiHandler.java 与 infrastructure/json/StateCodec.java：先校验 [0-9]{4}-[0-9]{2}-[0-9]{2} 再 LocalDate.parse",
+    "resolution": "已修复；负年份、扩展年、非法日历日期被拒，单元/HTTP 均通过。"
+  },
+  {
+    "id": "QA-017",
+    "title": "活动导航计数贴色对比度 4.43:1，低于普通小字 AA 4.5:1；快捷键区“审计”链接宽 23px",
+    "severity": "P3",
+    "status": "fixed",
+    "surface": "web/styles.css .nav-count / .key-map a",
+    "dimension": "可访问性（对比度/目标尺寸）",
+    "repro": [
+      "选择任一视图并看顶栏活动 tab 的计数徽标，计算 #eff6f3 on #c9432d 得 4.43:1",
+      "控制台页面键位区中“审计”链接渲染为 23×24px"
+    ],
+    "expected": "普通小字对比度 ≥4.5:1；交互目标至少 24×24 CSS px",
+    "actual": "徽标 4.43:1 未达标；审计快捷键链接宽度差 1px",
+    "evidence": "docs/qa/evidence/20261221-130152/history/browser-first-pass.json (a11y.*.contrast, a11y.control.targets)；最终 final-round2-browser/result.json (a11y.* all pass)",
+    "root_cause_guess": "徽标使用略暗的灰白 #eff6f3 而非纯白；短中文链接只有文字宽度且无 min-width",
+    "fix_scope": "web/styles.css：.nav-count 改 color:#fff（4.86:1）；.key-map a 加 min-width:24px",
+    "resolution": "已修复；四视图和原因弹窗的计算对比度/目标尺寸断言通过。"
+  },
+  {
+    "id": "QA-018",
+    "title": "浏览器默认请求 /favicon.ico 得到 404，控制台产生资源错误，且旧页未声明图标",
+    "severity": "P3",
+    "status": "fixed",
+    "surface": "web/index.html / web/favicon.svg / StaticFiles 白名单",
+    "dimension": "一致性/静态资源",
+    "repro": [
+      "无痕打开任意视图，浏览器自动请求 /favicon.ico",
+      "原白名单没有该路径，DevTools log error 404，污染控制台清洁断言"
+    ],
+    "expected": "页面声明本地 favicon，静态白名单精确放行且带 CSP、图片 MIME 与 no-store",
+    "actual": "每次加载出现 favicon.ico 404 console error",
+    "evidence": "docs/qa/evidence/20261221-130152/history/browser-first-pass.json console.clean；修复后 final-round2-browser/result.json (P5-CONSOLE) 与 HttpApiTest favicon 断言",
+    "root_cause_guess": "无 favicon 声明；StaticFiles 无 .ico 白名单条目",
+    "fix_scope": "新增 web/favicon.svg；index.html link rel=icon；StaticFiles 白名单与 image/svg+xml 类型；测试与静态清单同步",
+    "resolution": "已修复；favicon 200，静态白名单与实际运行时文件逐项一致，无意外 console/network error。"
+  },
+  {
+    "id": "QA-019",
+    "title": "HttpApiTest 超过 256KiB 的原始套接字用例偶发被 Windows TCP RST 截断（测试基础设施缺陷）",
+    "severity": "P3",
+    "status": "fixed",
+    "surface": "src/test/java/opd/HttpApiTest.oversizedResponse",
+    "dimension": "测试稳定性",
+    "repro": [
+      "HttpApiTest 运行到超大 Content-Length 的原始套接字读取",
+      "测试一边用后台线程灌 256KiB+ 数据，一边在唯一线程里读响应；服务端提前 413 并关连接时 Windows 偶尔重置，响应只读到一半而误报产品缺陷"
+    ],
+    "expected": "413 场景可稳定读取完整 JSON；实际发送大正文的边界由独立 HTTP 工具/服务测试覆盖",
+    "actual": "未改动测试时全量运行偶发失败：实际响应停在 {\"ok\":false,\"error\":{\"code\":\"PAYLOAD...",
+    "evidence": "docs/qa/evidence/20261221-130152/green-backend-regressions.log 之前的失败输出见本轮工具记录；最终两轮 Java 268 HttpApiTest checks 稳定通过",
+    "root_cause_guess": "声明 Content-Length 超限时服务器无需读正文即返回 413；客户端并发灌数据导致关闭时 RST 丢缓冲",
+    "fix_scope": "测试辅助 oversizedResponse：发送声明超限的请求头后 shutdownOutput，不再启动必然被服务端丢弃的灌数据线程；未改产品行为",
+    "resolution": "已修复测试竞态；连续两轮全量 906 checks 通过。"
+  },
+  {
+    "id": "QA-020",
+    "title": "JDK HttpServer 传输层对畸形 Content-Length/冲突头直接回 text/html 400，应用 handler 无法接管",
+    "severity": "P3",
+    "status": "open-limitation",
+    "surface": "JDK com.sun.net.httpserver 请求解析层（非 ApiHandler 可达路径）",
+    "dimension": "错误信封边界/平台限制",
+    "repro": [
+      "原始套接字发送 Content-Length: -1，或同时发送两个冲突 Content-Length",
+      "JDK 服务器在进入 ApiHandler 前直接返回 HTTP 400 text/html"
+    ],
+    "expected": "API 层的错误响应为 JSON 信封；但 JDK HttpServer 没有可注册的前置解析错误处理器",
+    "actual": "该传输层畸形请求返回 text/html 400；凡是能进入 ApiHandler 的业务/JSON/Content-Type/大小错误均按 JSON 契约返回",
+    "evidence": "docs/qa/evidence/20261221-130152/audit-http-report.md#f4",
+    "root_cause_guess": "JDK 内置 HTTP 解析器独占请求行/头解析失败响应，应用无 hook",
+    "fix_scope": "未改：修复需替换 HTTP 服务器/增加前置代理，超出本阶段固定技术栈和本地教学定位",
+    "resolution": "已记录为残余低风险；正常浏览器/客户端不会产生负 Content-Length。"
+  }
+]

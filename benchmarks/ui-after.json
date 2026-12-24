@@ -1,0 +1,189 @@
+{
+  "capturedAt": "2026-12-21T04:37:35.204Z",
+  "baseUrl": "http://127.0.0.1:18084",
+  "browser": "Chrome/159.0.8154.112",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "requestedViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "runs": 7,
+  "warmupRunsDiscarded": 1,
+  "layoutExample": {
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "scrollHeight": 900,
+    "scrollWidth": 1440,
+    "screens": 1,
+    "finalRowsTotal": 16,
+    "finalRowsVisible": 16,
+    "sourceQueuesVisible": 4,
+    "visibleInteractiveControls": 34,
+    "renderedSections": 13,
+    "activeView": "workspace"
+  },
+  "layoutByView": {
+    "workspace": {
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollHeight": 900,
+      "scrollWidth": 1440,
+      "screens": 1,
+      "finalRowsTotal": 16,
+      "finalRowsVisible": 16,
+      "sourceQueuesVisible": 4,
+      "visibleInteractiveControls": 34,
+      "renderedSections": 13,
+      "activeView": "workspace"
+    },
+    "intake": {
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollHeight": 900,
+      "scrollWidth": 1440,
+      "screens": 1,
+      "finalRowsTotal": 16,
+      "finalRowsVisible": 0,
+      "sourceQueuesVisible": 0,
+      "visibleInteractiveControls": 12,
+      "renderedSections": 13,
+      "activeView": "intake"
+    },
+    "audit": {
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollHeight": 900,
+      "scrollWidth": 1440,
+      "screens": 1,
+      "finalRowsTotal": 16,
+      "finalRowsVisible": 0,
+      "sourceQueuesVisible": 0,
+      "visibleInteractiveControls": 5,
+      "renderedSections": 13,
+      "activeView": "audit"
+    },
+    "control": {
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollHeight": 900,
+      "scrollWidth": 1440,
+      "screens": 1,
+      "finalRowsTotal": 16,
+      "finalRowsVisible": 0,
+      "sourceQueuesVisible": 0,
+      "visibleInteractiveControls": 13,
+      "renderedSections": 13,
+      "activeView": "control"
+    }
+  },
+  "tasks": {
+    "upgradeAndAudit": {
+      "full": {
+        "median": 33.5,
+        "min": 28,
+        "max": 40.4,
+        "samples": [
+          28,
+          32.1,
+          32.3,
+          33.5,
+          33.6,
+          35.6,
+          40.4
+        ]
+      },
+      "upgradeStep": {
+        "median": 27.9,
+        "min": 23.1,
+        "max": 36.7,
+        "samples": [
+          23.1,
+          27.2,
+          27.3,
+          27.9,
+          28.9,
+          31.2,
+          36.7
+        ]
+      },
+      "auditVisibleStep": {
+        "median": 4.9,
+        "min": 3.8,
+        "max": 5.6,
+        "samples": [
+          3.8,
+          4.5,
+          4.6,
+          4.9,
+          4.9,
+          5.1,
+          5.6
+        ]
+      }
+    },
+    "registerCheckInView": {
+      "full": {
+        "median": 68.1,
+        "min": 64.3,
+        "max": 128.3,
+        "samples": [
+          64.3,
+          65.1,
+          66.7,
+          68.1,
+          69.4,
+          72.2,
+          128.3
+        ]
+      },
+      "registerStep": {
+        "median": 29.2,
+        "min": 26.4,
+        "max": 33.8,
+        "samples": [
+          26.4,
+          26.9,
+          29.1,
+          29.2,
+          30.4,
+          31.3,
+          33.8
+        ]
+      },
+      "checkInStep": {
+        "median": 32,
+        "min": 29.7,
+        "max": 93.8,
+        "samples": [
+          29.7,
+          31.2,
+          31.8,
+          32,
+          32.3,
+          32.9,
+          93.8
+        ]
+      },
+      "finalVisibleStep": {
+        "median": 5.9,
+        "min": 5.4,
+        "max": 7.3,
+        "samples": [
+          5.4,
+          5.4,
+          5.5,
+          5.9,
+          6.4,
+          7.2,
+          7.3
+        ]
+      }
+    }
+  },
+  "method": {
+    "stateSetup": "HTTP reset + load example/reset to empty before each measured run",
+    "scrolling": "If the target is outside the viewport, use native smooth scroll and wait until it is visible; otherwise no scroll",
+    "input": "Set the form/textarea values through DOM setters, then click with DOM click; page reload excluded from timings",
+    "timing": "performance.now() inside the benchmark process around page interactions; includes CDP round trips and smooth scrolling"
+  }
+}

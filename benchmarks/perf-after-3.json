@@ -1,0 +1,27 @@
+{
+  "label": "v2 after SYNC write + copy backup",
+  "at": "2026-12-22T00:56:54.258Z",
+  "node": "v26.14.0",
+  "writes": 150,
+  "reads": 120,
+  "writePipeline": {
+    "count": 150,
+    "totalMs": 553.154,
+    "meanMs": 3.688,
+    "p50Ms": 3.576,
+    "p95Ms": 4.707,
+    "maxMs": 7.515,
+    "opsPerSecond": 271.172
+  },
+  "readState": {
+    "count": 120,
+    "totalMs": 50.236,
+    "meanMs": 0.419,
+    "p50Ms": 0.402,
+    "p95Ms": 0.565,
+    "maxMs": 0.694,
+    "opsPerSecond": 2388.739
+  },
+  "stateBytesApprox": 9643,
+  "finalRevision": 166
+}

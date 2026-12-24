@@ -1,0 +1,133 @@
+{
+  "capturedAt": "2026-12-21T05:23:06.879Z",
+  "browser": "Chrome/159.0.8154.112",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "state": "fixed example, after reset+example via real HTTP",
+  "beforeUrl": "http://127.0.0.1:18188",
+  "afterUrl": "http://127.0.0.1:18184",
+  "measurements": {
+    "before": {
+      "intake": {
+        "view": "intake",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollHeight": 900,
+        "scrollWidth": 1440,
+        "screens": 1,
+        "panelBottomGapPx": 517.3,
+        "contentBottomGapPx": 532.3,
+        "contentTopPx": 79.6,
+        "contentVerticalReachPct": 40.9,
+        "visibleInteractiveControls": 7,
+        "visibleTextCharacters": 216,
+        "addedElements": {
+          "prefixRules": 0,
+          "flowSteps": 0,
+          "statusTally": 0,
+          "quickSteps": 0,
+          "demoBrief": 0,
+          "ledgerFacts": 0,
+          "keyMap": 0
+        }
+      },
+      "control": {
+        "view": "control",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollHeight": 900,
+        "scrollWidth": 1440,
+        "screens": 1,
+        "panelBottomGapPx": 580.6,
+        "contentBottomGapPx": 597.6,
+        "contentTopPx": 80.6,
+        "contentVerticalReachPct": 33.6,
+        "visibleInteractiveControls": 8,
+        "visibleTextCharacters": 278,
+        "addedElements": {
+          "prefixRules": 0,
+          "flowSteps": 0,
+          "statusTally": 0,
+          "quickSteps": 0,
+          "demoBrief": 0,
+          "ledgerFacts": 0,
+          "keyMap": 0
+        }
+      }
+    },
+    "after": {
+      "intake": {
+        "view": "intake",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollHeight": 900,
+        "scrollWidth": 1440,
+        "screens": 1,
+        "panelBottomGapPx": 14,
+        "contentBottomGapPx": 30.8,
+        "contentTopPx": 80.6,
+        "contentVerticalReachPct": 96.6,
+        "visibleInteractiveControls": 7,
+        "visibleTextCharacters": 563,
+        "addedElements": {
+          "prefixRules": 4,
+          "flowSteps": 3,
+          "statusTally": 6,
+          "quickSteps": 0,
+          "demoBrief": 0,
+          "ledgerFacts": 0,
+          "keyMap": 0
+        }
+      },
+      "control": {
+        "view": "control",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollHeight": 900,
+        "scrollWidth": 1440,
+        "screens": 1,
+        "panelBottomGapPx": 14,
+        "contentBottomGapPx": 29.2,
+        "contentTopPx": 80.6,
+        "contentVerticalReachPct": 96.8,
+        "visibleInteractiveControls": 16,
+        "visibleTextCharacters": 736,
+        "addedElements": {
+          "prefixRules": 0,
+          "flowSteps": 0,
+          "statusTally": 0,
+          "quickSteps": 4,
+          "demoBrief": 4,
+          "ledgerFacts": 6,
+          "keyMap": 4
+        }
+      }
+    }
+  },
+  "comparison": {
+    "intake": {
+      "contentBottomGapPxBefore": 532.3,
+      "contentBottomGapPxAfter": 30.8,
+      "bottomGapReductionPx": 501.5,
+      "contentVerticalReachPctBefore": 40.9,
+      "contentVerticalReachPctAfter": 96.6,
+      "visibleInteractiveControlsBefore": 7,
+      "visibleInteractiveControlsAfter": 7,
+      "visibleTextCharactersBefore": 216,
+      "visibleTextCharactersAfter": 563
+    },
+    "control": {
+      "contentBottomGapPxBefore": 597.6,
+      "contentBottomGapPxAfter": 29.2,
+      "bottomGapReductionPx": 568.4,
+      "contentVerticalReachPctBefore": 33.6,
+      "contentVerticalReachPctAfter": 96.8,
+      "visibleInteractiveControlsBefore": 8,
+      "visibleInteractiveControlsAfter": 16,
+      "visibleTextCharactersBefore": 278,
+      "visibleTextCharactersAfter": 736
+    }
+  }
+}

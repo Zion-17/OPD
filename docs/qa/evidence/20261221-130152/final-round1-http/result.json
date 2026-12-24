@@ -1,0 +1,1133 @@
+{
+  "startedAt": "2026-12-21T05:26:01.779Z",
+  "maybeFinishedAt": "2026-12-21T05:26:03.853Z",
+  "baseUrl": "http://127.0.0.1:18186",
+  "assertions": [
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.health",
+      "ok": true,
+      "message": "GET /api/health 返回约定 200 JSON",
+      "actual": "{\"ok\":true,\"data\":{\"status\":\"UP\"}}"
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.health.type",
+      "ok": true,
+      "message": "健康响应为 application/json",
+      "actual": "application/json; charset=utf-8"
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.health.headers",
+      "ok": true,
+      "message": "API 响应带 no-store 与 nosniff",
+      "actual": {
+        "date": "Mon, 21 Dec 2026 05:26:02 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "34",
+        "x-content-type-options": "nosniff",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.no-cors",
+      "ok": true,
+      "message": "API 不启 CORS",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.initial",
+      "ok": true,
+      "message": "无数据目录启动后 GET /api/state 为规范初态",
+      "actual": {
+        "schemaVersion": 1,
+        "revision": 0,
+        "clock": {
+          "now": "2026-12-21T08:30:00+08:00",
+          "zone": "Asia/Shanghai"
+        },
+        "operator": "演示操作员",
+        "nextSuffix": 1,
+        "patients": [],
+        "visits": [],
+        "queues": {
+          "PRIORITY_FIRST": [],
+          "STANDARD_FIRST": [],
+          "PRIORITY_RETURN": [],
+          "STANDARD_RETURN": []
+        },
+        "finalOrder": [],
+        "audit": []
+      }
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.static.headers",
+      "ok": true,
+      "message": "静态首页 200，带 CSP/nosniff/no-store",
+      "actual": {
+        "referrer-policy": "no-referrer",
+        "date": "Mon, 21 Dec 2026 05:26:02 GMT",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "13284",
+        "x-content-type-options": "nosniff",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.static.content",
+      "ok": true,
+      "message": "首页包含必要区域、favicon 链接且无 innerHTML",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.static.favicon",
+      "ok": true,
+      "message": "favicon.svg 200 且 MIME 为 image/svg+xml",
+      "actual": "image/svg+xml; charset=utf-8"
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.static.script",
+      "ok": true,
+      "message": "白名单脚本 200 且类型正确",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.static./missing.js",
+      "ok": true,
+      "message": "静态路径 /missing.js 被拒为 404",
+      "actual": 404
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.static./README.md",
+      "ok": true,
+      "message": "静态路径 /README.md 被拒为 404",
+      "actual": 404
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.static./%2e%2e/README.md",
+      "ok": true,
+      "message": "静态路径 /%2e%2e/README.md 被拒为 404",
+      "actual": 404
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.static./js/../../README.md",
+      "ok": true,
+      "message": "静态路径 /js/../../README.md 被拒为 404",
+      "actual": 404
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.static.method",
+      "ok": true,
+      "message": "静态只读：POST / 返回 405 且 Allow: GET",
+      "actual": {
+        "date": "Mon, 21 Dec 2026 05:26:02 GMT",
+        "allow": "GET",
+        "content-type": "text/plain; charset=utf-8",
+        "content-length": "13",
+        "x-content-type-options": "nosniff",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "POST /api/state.status",
+      "ok": true,
+      "message": "POST /api/state：HTTP 405",
+      "actual": 405
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "POST /api/state.ok",
+      "ok": true,
+      "message": "POST /api/state：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "POST /api/state.code",
+      "ok": true,
+      "message": "POST /api/state：错误码 METHOD_NOT_ALLOWED",
+      "actual": {
+        "code": "METHOD_NOT_ALLOWED",
+        "message": "仅支持 GET"
+      }
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "POST /api/state.message",
+      "ok": true,
+      "message": "POST /api/state：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "POST /api/state.no-stack",
+      "ok": true,
+      "message": "POST /api/state：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.allow.get",
+      "ok": true,
+      "message": "POST /api/state 的 Allow 为 GET",
+      "actual": "GET"
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "GET /api/registrations.status",
+      "ok": true,
+      "message": "GET /api/registrations：HTTP 405",
+      "actual": 405
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "GET /api/registrations.ok",
+      "ok": true,
+      "message": "GET /api/registrations：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "GET /api/registrations.code",
+      "ok": true,
+      "message": "GET /api/registrations：错误码 METHOD_NOT_ALLOWED",
+      "actual": {
+        "code": "METHOD_NOT_ALLOWED",
+        "message": "仅支持 POST"
+      }
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "GET /api/registrations.message",
+      "ok": true,
+      "message": "GET /api/registrations：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "GET /api/registrations.no-stack",
+      "ok": true,
+      "message": "GET /api/registrations：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.allow.post",
+      "ok": true,
+      "message": "GET /api/registrations 的 Allow 为 POST",
+      "actual": "POST"
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "未知 API.status",
+      "ok": true,
+      "message": "未知 API：HTTP 404",
+      "actual": 404
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "未知 API.ok",
+      "ok": true,
+      "message": "未知 API：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "未知 API.code",
+      "ok": true,
+      "message": "未知 API：错误码 NOT_FOUND",
+      "actual": {
+        "code": "NOT_FOUND",
+        "message": "接口不存在"
+      }
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "未知 API.message",
+      "ok": true,
+      "message": "未知 API：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "未知 API.no-stack",
+      "ok": true,
+      "message": "未知 API：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.error.no-cors",
+      "ok": true,
+      "message": "错误响应也不包含 CORS 放行头",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "跨源写请求.status",
+      "ok": true,
+      "message": "跨源写请求：HTTP 400",
+      "actual": 400
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "跨源写请求.ok",
+      "ok": true,
+      "message": "跨源写请求：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "跨源写请求.code",
+      "ok": true,
+      "message": "跨源写请求：错误码 VALIDATION_ERROR",
+      "actual": {
+        "code": "VALIDATION_ERROR",
+        "message": "仅允许同源本机请求",
+        "field": "origin"
+      }
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "跨源写请求.message",
+      "ok": true,
+      "message": "跨源写请求：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "跨源写请求.no-stack",
+      "ok": true,
+      "message": "跨源写请求：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.origin.reject-no-write",
+      "ok": true,
+      "message": "跨源请求被拒且不改 revision",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-BASIC",
+      "id": "http.origin.same",
+      "ok": true,
+      "message": "同源 Origin 写请求 200 并推进 revision",
+      "actual": 200
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "缺失 revision.status",
+      "ok": true,
+      "message": "缺失 revision：HTTP 409",
+      "actual": 409
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "缺失 revision.ok",
+      "ok": true,
+      "message": "缺失 revision：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "缺失 revision.code",
+      "ok": true,
+      "message": "缺失 revision：错误码 REVISION_CONFLICT",
+      "actual": {
+        "code": "REVISION_CONFLICT",
+        "message": "expectedRevision 缺失或不是整数"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "缺失 revision.message",
+      "ok": true,
+      "message": "缺失 revision：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "缺失 revision.no-stack",
+      "ok": true,
+      "message": "缺失 revision：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "字符串 revision.status",
+      "ok": true,
+      "message": "字符串 revision：HTTP 409",
+      "actual": 409
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "字符串 revision.ok",
+      "ok": true,
+      "message": "字符串 revision：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "字符串 revision.code",
+      "ok": true,
+      "message": "字符串 revision：错误码 REVISION_CONFLICT",
+      "actual": {
+        "code": "REVISION_CONFLICT",
+        "message": "expectedRevision 缺失或不是整数"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "字符串 revision.message",
+      "ok": true,
+      "message": "字符串 revision：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "字符串 revision.no-stack",
+      "ok": true,
+      "message": "字符串 revision：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "小数 revision.status",
+      "ok": true,
+      "message": "小数 revision：HTTP 409",
+      "actual": 409
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "小数 revision.ok",
+      "ok": true,
+      "message": "小数 revision：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "小数 revision.code",
+      "ok": true,
+      "message": "小数 revision：错误码 REVISION_CONFLICT",
+      "actual": {
+        "code": "REVISION_CONFLICT",
+        "message": "expectedRevision 缺失或不是整数"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "小数 revision.message",
+      "ok": true,
+      "message": "小数 revision：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "小数 revision.no-stack",
+      "ok": true,
+      "message": "小数 revision：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "负数 revision.status",
+      "ok": true,
+      "message": "负数 revision：HTTP 409",
+      "actual": 409
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "负数 revision.ok",
+      "ok": true,
+      "message": "负数 revision：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "负数 revision.code",
+      "ok": true,
+      "message": "负数 revision：错误码 REVISION_CONFLICT",
+      "actual": {
+        "code": "REVISION_CONFLICT",
+        "message": "版本已过期，请刷新后重试"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "负数 revision.message",
+      "ok": true,
+      "message": "负数 revision：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "负数 revision.no-stack",
+      "ok": true,
+      "message": "负数 revision：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "过期 revision.status",
+      "ok": true,
+      "message": "过期 revision：HTTP 409",
+      "actual": 409
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "过期 revision.ok",
+      "ok": true,
+      "message": "过期 revision：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "过期 revision.code",
+      "ok": true,
+      "message": "过期 revision：错误码 REVISION_CONFLICT",
+      "actual": {
+        "code": "REVISION_CONFLICT",
+        "message": "版本已过期，请刷新后重试"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "过期 revision.message",
+      "ok": true,
+      "message": "过期 revision：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "过期 revision.no-stack",
+      "ok": true,
+      "message": "过期 revision：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "http.revision.failures-no-change",
+      "ok": true,
+      "message": "revision 类失败后完整快照不变",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "错误 Content-Type.status",
+      "ok": true,
+      "message": "错误 Content-Type：HTTP 415",
+      "actual": 415
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "错误 Content-Type.ok",
+      "ok": true,
+      "message": "错误 Content-Type：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "错误 Content-Type.code",
+      "ok": true,
+      "message": "错误 Content-Type：错误码 UNSUPPORTED_MEDIA_TYPE",
+      "actual": {
+        "code": "UNSUPPORTED_MEDIA_TYPE",
+        "message": "写请求必须使用 application/json"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "错误 Content-Type.message",
+      "ok": true,
+      "message": "错误 Content-Type：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "错误 Content-Type.no-stack",
+      "ok": true,
+      "message": "错误 Content-Type：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "缺失 Content-Type.status",
+      "ok": true,
+      "message": "缺失 Content-Type：HTTP 415",
+      "actual": 415
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "缺失 Content-Type.ok",
+      "ok": true,
+      "message": "缺失 Content-Type：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "缺失 Content-Type.code",
+      "ok": true,
+      "message": "缺失 Content-Type：错误码 UNSUPPORTED_MEDIA_TYPE",
+      "actual": {
+        "code": "UNSUPPORTED_MEDIA_TYPE",
+        "message": "写请求必须使用 application/json"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "缺失 Content-Type.message",
+      "ok": true,
+      "message": "缺失 Content-Type：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "缺失 Content-Type.no-stack",
+      "ok": true,
+      "message": "缺失 Content-Type：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "空请求体.status",
+      "ok": true,
+      "message": "空请求体：HTTP 400",
+      "actual": 400
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "空请求体.ok",
+      "ok": true,
+      "message": "空请求体：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "空请求体.code",
+      "ok": true,
+      "message": "空请求体：错误码 INVALID_JSON",
+      "actual": {
+        "code": "INVALID_JSON",
+        "message": "请求体不能为空"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "空请求体.message",
+      "ok": true,
+      "message": "空请求体：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "空请求体.no-stack",
+      "ok": true,
+      "message": "空请求体：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "截断 JSON.status",
+      "ok": true,
+      "message": "截断 JSON：HTTP 400",
+      "actual": 400
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "截断 JSON.ok",
+      "ok": true,
+      "message": "截断 JSON：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "截断 JSON.code",
+      "ok": true,
+      "message": "截断 JSON：错误码 INVALID_JSON",
+      "actual": {
+        "code": "INVALID_JSON",
+        "message": "请求体不是合法 JSON"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "截断 JSON.message",
+      "ok": true,
+      "message": "截断 JSON：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "截断 JSON.no-stack",
+      "ok": true,
+      "message": "截断 JSON：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "非对象 JSON.status",
+      "ok": true,
+      "message": "非对象 JSON：HTTP 400",
+      "actual": 400
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "非对象 JSON.ok",
+      "ok": true,
+      "message": "非对象 JSON：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "非对象 JSON.code",
+      "ok": true,
+      "message": "非对象 JSON：错误码 INVALID_JSON",
+      "actual": {
+        "code": "INVALID_JSON",
+        "message": "请求体必须是 JSON 对象"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "非对象 JSON.message",
+      "ok": true,
+      "message": "非对象 JSON：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "非对象 JSON.no-stack",
+      "ok": true,
+      "message": "非对象 JSON：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "非法 UTF-8.status",
+      "ok": true,
+      "message": "非法 UTF-8：HTTP 400",
+      "actual": 400
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "非法 UTF-8.ok",
+      "ok": true,
+      "message": "非法 UTF-8：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "非法 UTF-8.code",
+      "ok": true,
+      "message": "非法 UTF-8：错误码 INVALID_JSON",
+      "actual": {
+        "code": "INVALID_JSON",
+        "message": "请求体必须使用合法的 UTF-8 编码"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "非法 UTF-8.message",
+      "ok": true,
+      "message": "非法 UTF-8：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "非法 UTF-8.no-stack",
+      "ok": true,
+      "message": "非法 UTF-8：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "全角数字的 \\u 转义.status",
+      "ok": true,
+      "message": "全角数字的 \\u 转义：HTTP 400",
+      "actual": 400
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "全角数字的 \\u 转义.ok",
+      "ok": true,
+      "message": "全角数字的 \\u 转义：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "全角数字的 \\u 转义.code",
+      "ok": true,
+      "message": "全角数字的 \\u 转义：错误码 INVALID_JSON",
+      "actual": {
+        "code": "INVALID_JSON",
+        "message": "请求体不是合法 JSON"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "全角数字的 \\u 转义.message",
+      "ok": true,
+      "message": "全角数字的 \\u 转义：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "全角数字的 \\u 转义.no-stack",
+      "ok": true,
+      "message": "全角数字的 \\u 转义：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "带符号扩展年出生日期.status",
+      "ok": true,
+      "message": "带符号扩展年出生日期：HTTP 400",
+      "actual": 400
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "带符号扩展年出生日期.ok",
+      "ok": true,
+      "message": "带符号扩展年出生日期：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "带符号扩展年出生日期.code",
+      "ok": true,
+      "message": "带符号扩展年出生日期：错误码 VALIDATION_ERROR",
+      "actual": {
+        "code": "VALIDATION_ERROR",
+        "message": "出生日期必须为 YYYY-MM-DD",
+        "field": "birthDate"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "带符号扩展年出生日期.message",
+      "ok": true,
+      "message": "带符号扩展年出生日期：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "带符号扩展年出生日期.no-stack",
+      "ok": true,
+      "message": "带符号扩展年出生日期：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "极端快进.status",
+      "ok": true,
+      "message": "极端快进：HTTP 400",
+      "actual": 400
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "极端快进.ok",
+      "ok": true,
+      "message": "极端快进：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "极端快进.code",
+      "ok": true,
+      "message": "极端快进：错误码 VALIDATION_ERROR",
+      "actual": {
+        "code": "VALIDATION_ERROR",
+        "message": "seconds 必须是整数",
+        "field": "seconds"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "极端快进.message",
+      "ok": true,
+      "message": "极端快进：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "极端快进.no-stack",
+      "ok": true,
+      "message": "极端快进：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "http.extreme.readable",
+      "ok": true,
+      "message": "极端快进消息为可读中文，不暴露 JDK 内部异常文本",
+      "actual": {
+        "code": "VALIDATION_ERROR",
+        "message": "seconds 必须是整数",
+        "field": "seconds"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "未知就诊.status",
+      "ok": true,
+      "message": "未知就诊：HTTP 404",
+      "actual": 404
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "未知就诊.ok",
+      "ok": true,
+      "message": "未知就诊：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "未知就诊.code",
+      "ok": true,
+      "message": "未知就诊：错误码 VISIT_NOT_FOUND",
+      "actual": {
+        "code": "VISIT_NOT_FOUND",
+        "message": "未找到就诊: missing"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "未知就诊.message",
+      "ok": true,
+      "message": "未知就诊：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "未知就诊.no-stack",
+      "ok": true,
+      "message": "未知就诊：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "http.input.failures-no-change",
+      "ok": true,
+      "message": "畸形/非法/超限输入失败后业务快照不变",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "http.limit.construct",
+      "ok": true,
+      "message": "构造恰好 262144 字节的请求体",
+      "actual": 262144
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "http.limit.exact-256k",
+      "ok": true,
+      "message": "恰好 256 KiB 的合法写请求成功",
+      "actual": {
+        "status": 200,
+        "len": 262112
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "http.limit.construct-over",
+      "ok": true,
+      "message": "构造 262145 字节请求体",
+      "actual": 262145
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "超过 256 KiB.status",
+      "ok": true,
+      "message": "超过 256 KiB：HTTP 413",
+      "actual": 413
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "超过 256 KiB.ok",
+      "ok": true,
+      "message": "超过 256 KiB：ok=false",
+      "actual": false
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "超过 256 KiB.code",
+      "ok": true,
+      "message": "超过 256 KiB：错误码 PAYLOAD_TOO_LARGE",
+      "actual": {
+        "code": "PAYLOAD_TOO_LARGE",
+        "message": "请求体不能超过 256 KiB"
+      }
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "超过 256 KiB.message",
+      "ok": true,
+      "message": "超过 256 KiB：包含可读 message",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "超过 256 KiB.no-stack",
+      "ok": true,
+      "message": "超过 256 KiB：响应不泄露异常堆栈",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-INPUT-BOUNDARIES",
+      "id": "http.limit.over-no-change",
+      "ok": true,
+      "message": "413 请求不推进 revision",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-CONCURRENCY",
+      "id": "http.concurrent.one-winner",
+      "ok": true,
+      "message": "四个同版本并发写恰一成功、三 409",
+      "actual": [
+        200,
+        409,
+        409,
+        409
+      ]
+    },
+    {
+      "case": "QA-HTTP-CONCURRENCY",
+      "id": "http.concurrent.final-state",
+      "ok": true,
+      "message": "并发后只推进一次版本、只快进 1 秒、不追加业务审计",
+      "actual": {
+        "schemaVersion": 1,
+        "revision": 6,
+        "clock": {
+          "now": "2026-12-21T08:30:01+08:00",
+          "zone": "Asia/Shanghai"
+        },
+        "operator": "演示操作员",
+        "nextSuffix": 1,
+        "patients": [],
+        "visits": [],
+        "queues": {
+          "PRIORITY_FIRST": [],
+          "STANDARD_FIRST": [],
+          "PRIORITY_RETURN": [],
+          "STANDARD_RETURN": []
+        },
+        "finalOrder": [],
+        "audit": []
+      }
+    },
+    {
+      "case": "QA-HTTP-ACTIONS-PERSIST",
+      "id": "http.persist.nontrivial",
+      "ok": true,
+      "message": "重启前快照含审计原因、换队、操作员、钟与后缀",
+      "actual": {
+        "revision": 20,
+        "audit": 11,
+        "operator": "恢复验证员",
+        "clock": "2026-12-21T08:32:00+08:00",
+        "nextSuffix": 4
+      }
+    },
+    {
+      "case": "QA-HTTP-ACTIONS-PERSIST",
+      "id": "http.persist.restart-identical",
+      "ok": true,
+      "message": "停服重启后 GET /api/state 与重启前逐字段一致",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-ACTIONS-PERSIST",
+      "id": "http.persist.continue-after-restart",
+      "ok": true,
+      "message": "重启后使用恢复的 revision 继续快进 60 秒成功",
+      "actual": "2026-12-21T08:33:00+08:00"
+    },
+    {
+      "case": "QA-HTTP-SLOW-CLIENT",
+      "id": "http.slow.health-responsive",
+      "ok": true,
+      "message": "慢连接挂起时健康检查仍快速 200",
+      "actual": {
+        "status": 200,
+        "elapsed": 2
+      }
+    },
+    {
+      "case": "QA-HTTP-SLOW-CLIENT",
+      "id": "http.slow.no-half-write",
+      "ok": true,
+      "message": "不完整写请求不发布半写状态",
+      "actual": null
+    },
+    {
+      "case": "QA-HTTP-SLOW-CLIENT",
+      "id": "http.slow.closed-still-empty",
+      "ok": true,
+      "message": "关闭慢连接后仍无半写记录",
+      "actual": null
+    }
+  ],
+  "cases": [
+    {
+      "id": "QA-HTTP-BASIC",
+      "title": "健康、初态、静态资源、同源与 404/405 错误信封",
+      "ok": true,
+      "assertions": 39,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "QA-HTTP-INPUT-BOUNDARIES",
+      "title": "revision、Content-Type、JSON/UTF-8、256KiB、字段与极端时间",
+      "ok": true,
+      "assertions": 87,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "QA-HTTP-CONCURRENCY",
+      "title": "同 revision 并发快进恰一成功，其余 409，无双重推进",
+      "ok": true,
+      "assertions": 2,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "QA-HTTP-ACTIONS-PERSIST",
+      "title": "真实 HTTP 业务流、关停重启逐字段恢复、恢复后继续写",
+      "ok": true,
+      "assertions": 3,
+      "failed": 0,
+      "error": null
+    },
+    {
+      "id": "QA-HTTP-SLOW-CLIENT",
+      "title": "一个只发部分正文的连接不冻结健康检查或写半状态",
+      "ok": true,
+      "assertions": 3,
+      "failed": 0,
+      "error": null
+    }
+  ],
+  "failures": [],
+  "serverErrors": [],
+  "notes": []
+}

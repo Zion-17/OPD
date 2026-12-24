@@ -1,0 +1,2153 @@
+{
+  "source": "F:\\Data\\Documents\\deepseek-harness\\OPD\\analysis\\副本门诊排队视图实习待完善版.分析副本.xlsx",
+  "properties": {
+    "title": null,
+    "subject": null,
+    "creator": "wjc",
+    "description": null,
+    "created": "2023-05-12T19:23:08",
+    "modified": "2026-12-21T08:41:14"
+  },
+  "calculation": "<openpyxl.workbook.properties.CalcProperties object>\nParameters:\ncalcId=124519, calcMode=None, fullCalcOnLoad=True, refMode='A1', iterate=False, iterateCount=100, iterateDelta=0.001, fullPrecision=None, calcCompleted=None, calcOnSave=None, concurrentCalc=None, concurrentManualCount=None, forceFullCalc=None",
+  "defined_names": {},
+  "sheets": [
+    {
+      "title": "Sheet1",
+      "state": "visible",
+      "max_row": 38,
+      "max_column": 19,
+      "dimensions": "A1:S38",
+      "merged": [
+        "N20:O20",
+        "A1:S4",
+        "K6:M6",
+        "H20:K20",
+        "F7:H7",
+        "K7:M7"
+      ],
+      "hidden_rows": [],
+      "hidden_cols": [],
+      "freeze_panes": null,
+      "auto_filter": null,
+      "tables": [],
+      "validations": [],
+      "conditional_formatting": [],
+      "cells": [
+        {
+          "coord": "A1",
+          "value": "门诊排队规则\n1.四条队列，显示按照优先1001，优先回诊2001，普通3001，回诊4001分别开始计数。患者挂号的时候就获取序号，患者签到后加入队列，可以通过挂起，将患者移出等候队列，也可以召回挂起的患者重新入队\n2.要能够手动对患者的优先级进行提升和降级，升级或降级后相对序号不变，比如3003升级后就是1003，2022降级后就是4022\n3.年龄80岁以上的患者自动优先，24小时内有过门诊记录的患者自动回诊\n4.队列第一位的就诊状态是就诊中，第二位是准备，其余是等候，前两位的顺序不会因为后面加入的不同等级的患者改变。",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": true,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": true
+          }
+        },
+        {
+          "coord": "K6",
+          "value": "回诊患者隔一插一",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": "FFFF0000"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "S6",
+          "value": "患者结构体",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "general",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "F7",
+          "value": "优先队列",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FF33CCCC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": "FF000000"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K7",
+          "value": "普通队列",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FF33CCCC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "S7",
+          "value": "患者ID",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "general",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "S8",
+          "value": "患者序号",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "general",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "F9",
+          "value": "优先回诊患者",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H9",
+          "value": "优先患者",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K9",
+          "value": "回诊患者",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "M9",
+          "value": "普通患者",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "S9",
+          "value": "患者姓名",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "general",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H10",
+          "value": 13,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "M10",
+          "value": 5,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "S10",
+          "value": "性别",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "general",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "F11",
+          "value": 9,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FF33CCCC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "G11",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FF33CCCC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K11",
+          "value": 1,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFFFF99",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "L11",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFFFF99",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "S11",
+          "value": "年龄",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "general",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H12",
+          "value": 14,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "M12",
+          "value": 6,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "S12",
+          "value": "是否优先",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "general",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "F13",
+          "value": 10,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FF33CCCC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "G13",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FF33CCCC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K13",
+          "value": 2,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFFFF99",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "L13",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFFFF99",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "S13",
+          "value": "是否回诊",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "general",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H14",
+          "value": 15,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "M14",
+          "value": 7,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "S14",
+          "value": "挂号时间",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "general",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "F15",
+          "value": 11,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FF33CCCC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "G15",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FF33CCCC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K15",
+          "value": 3,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFFFF99",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "L15",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFFFF99",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "S15",
+          "value": "门诊时间",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "general",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H16",
+          "value": 16,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "M16",
+          "value": 8,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "S16",
+          "value": "等候状态",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "general",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "F17",
+          "value": 12,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFCCFFFF",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "G17",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFCCFFFF",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K17",
+          "value": 4,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFFFF99",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "L17",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFFFF99",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "S17",
+          "value": "是否签到",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "general",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H20",
+          "value": "优先患者隔一插一",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": "FFFF0000"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N20",
+          "value": "最终队列",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": "FFFF0000"
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H21",
+          "value": "优先队列",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K21",
+          "value": "普通队列",
+          "data_type": "s",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H22",
+          "value": 13,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "I22",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "J22",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N22",
+          "value": "优",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O22",
+          "value": 13,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K23",
+          "value": 5,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N23",
+          "value": "普",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FF33CCCC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O23",
+          "value": 5,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H24",
+          "value": 9,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "I24",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "J24",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N24",
+          "value": "优回",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O24",
+          "value": 9,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K25",
+          "value": 1,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N25",
+          "value": "回",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFCCCCFF",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O25",
+          "value": 1,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H26",
+          "value": 14,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "I26",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "J26",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N26",
+          "value": "优",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O26",
+          "value": 14,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K27",
+          "value": 6,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N27",
+          "value": "普",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FF33CCCC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O27",
+          "value": 6,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H28",
+          "value": 10,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "I28",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "J28",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N28",
+          "value": "优回",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O28",
+          "value": 10,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K29",
+          "value": 2,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N29",
+          "value": "回",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFCCCCFF",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O29",
+          "value": 2,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H30",
+          "value": 15,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "I30",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "J30",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N30",
+          "value": "优",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O30",
+          "value": 15,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K31",
+          "value": 7,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N31",
+          "value": "普",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FF33CCCC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O31",
+          "value": 7,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H32",
+          "value": 11,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "I32",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "J32",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N32",
+          "value": "优回",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O32",
+          "value": 11,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K33",
+          "value": 3,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N33",
+          "value": "回",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFCCCCFF",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O33",
+          "value": 3,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H34",
+          "value": 16,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "I34",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "J34",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N34",
+          "value": "优",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O34",
+          "value": 16,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K35",
+          "value": 8,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N35",
+          "value": "普",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FF33CCCC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O35",
+          "value": 8,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "H36",
+          "value": 12,
+          "data_type": "n",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "I36",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "J36",
+          "value": "→",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N36",
+          "value": "优回",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFFF99CC",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O36",
+          "value": 12,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "K37",
+          "value": 4,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "N37",
+          "value": "回",
+          "data_type": "s",
+          "fill": {
+            "type": "solid",
+            "fgColor": "FFCCCCFF",
+            "theme": "Values must be of type <class 'int'>"
+          },
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        },
+        {
+          "coord": "O37",
+          "value": 4,
+          "data_type": "n",
+          "font": {
+            "name": "宋体",
+            "size": 12.0,
+            "bold": false,
+            "color": null
+          },
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sheet2",
+      "state": "visible",
+      "max_row": 1,
+      "max_column": 1,
+      "dimensions": "A1:A1",
+      "merged": [],
+      "hidden_rows": [],
+      "hidden_cols": [],
+      "freeze_panes": null,
+      "auto_filter": null,
+      "tables": [],
+      "validations": [],
+      "conditional_formatting": [],
+      "cells": []
+    },
+    {
+      "title": "Sheet3",
+      "state": "visible",
+      "max_row": 1,
+      "max_column": 1,
+      "dimensions": "A1:A1",
+      "merged": [],
+      "hidden_rows": [],
+      "hidden_cols": [],
+      "freeze_panes": null,
+      "auto_filter": null,
+      "tables": [],
+      "validations": [],
+      "conditional_formatting": [],
+      "cells": []
+    }
+  ]
+}

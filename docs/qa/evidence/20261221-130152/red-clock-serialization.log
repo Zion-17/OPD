@@ -1,0 +1,13 @@
+﻿COMMAND: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
+STARTED: 2026-12-21T13:10:32.8010043+08:00
+EXIT_CODE: 1
+Build OK: 29 Java files -> build/classes
+PASS FoundationTest: 74 checks
+PASS QueueEngineTest: 26 checks
+PASS OpdServiceTest: 448 checks
+Exception in thread "main" java.lang.AssertionError: 历史上海 LMT 偏移按秒完整编码: {"schemaVersion":1,"revision":1,"clock":{"now":"1900-01-01T08:35:43+08:05","zone":"Asia/Shanghai"},"operator":"演示操作员","nextSuffix":1,"patients":[],"visits":[],"queues":{"PRIORITY_FIRST":[],"STANDARD_FIRST":[],"PRIORITY_RETURN":[],"STANDARD_RETURN":[]},"finalOrder":[],"audit":[]}
+	at opd.TestKit.check(TestKit.java:13)
+	at opd.PersistenceTest.codecRoundTripsHistoricalAndBceClockOffsets(PersistenceTest.java:207)
+	at opd.PersistenceTest.run(PersistenceTest.java:49)
+	at opd.PersistenceTest.main(PersistenceTest.java:38)
+	at opd.AllTests.main(AllTests.java:11)

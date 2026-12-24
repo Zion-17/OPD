@@ -1,0 +1,38 @@
+﻿ROUND 2 START 2026-12-21T13:26:20.4034467+08:00
+== Java/build: scripts/test.ps1 ==
+Build OK: 29 Java files -> build/classes
+PASS FoundationTest: 74 checks
+PASS QueueEngineTest: 26 checks
+PASS OpdServiceTest: 448 checks
+PASS PersistenceTest: 90 checks
+PASS HttpApiTest: 268 checks
+EXIT=0
+== Static: tools/qa-static.mjs ==
+QA static: 28/28 checks passed
+EXIT=0
+== HTTP: tools/qa-http.mjs ==
+PASS QA-HTTP-BASIC 健康、初态、静态资源、同源与 404/405 错误信封 (39/39)
+PASS QA-HTTP-INPUT-BOUNDARIES revision、Content-Type、JSON/UTF-8、256KiB、字段与极端时间 (87/87)
+PASS QA-HTTP-CONCURRENCY 同 revision 并发快进恰一成功，其余 409，无双重推进 (2/2)
+PASS QA-HTTP-ACTIONS-PERSIST 真实 HTTP 业务流、关停重启逐字段恢复、恢复后继续写 (3/3)
+PASS QA-HTTP-SLOW-CLIENT 一个只发部分正文的连接不冻结健康检查或写半状态 (3/3)
+QA HTTP finished: 134/134 assertions, 5 cases, 0 failures
+EXIT=0
+== Browser: tools/qa-browser.mjs ==
+PASS P5-LAYOUT-EMPTY 四视图空态布局与截图 (12/12)
+PASS P5-LAYOUT-EXAMPLE 示例态四视图布局、密度与截图 (18/18)
+PASS P5-A-EXAMPLE A 示例：确认替换、取消零请求、16 号完整显示 (10/10)
+PASS P5-INTAKE-DRAFT 取号表单模式切换保留草稿并把焦点放回控件 (3/3)
+PASS P5-B-REGISTRATION B/E/F 统一流水、80 岁、24h 回诊、到场表单与完成预选 (20/20)
+PASS P5-C-FOUR-BEAT C 四拍缺类：普 X,Y + 优回 A,B 显示 X→A→Y→B (5/5)
+PASS P5-D-G-H-ACTIONS D/E/G/H 工作台操作、人工覆盖可见性、原因与焦点回退 (19/19)
+PASS P5-G-COMPLETE-FREEZE G 完成滑窗与新签到高优先不改冻结前两位 (7/7)
+PASS P5-CONTROL-J 控制台设钟/回拨/快进/操作员/重置与只读约束 (15/15)
+PASS P5-NAV-AND-DIALOG 四视图导航、历史、数字键、弹窗焦点与 Esc 取消 (12/12)
+PASS P5-RESYNC-CONFLICT 过期 revision：409 后自动重读最新快照并可继续操作 (5/5)
+PASS P5-A11Y 四视图语义、可访问名称、对比度、目标尺寸、键盘焦点与减少动态效果 (51/51)
+PASS P5-RESPONSIVE 1366/1024/390/720×450 响应式、缩放与页面导航可见性 (49/49)
+PASS P5-CONSOLE 全流程 console/资源错误为空 (2/2)
+QA browser finished: 228/228 assertions, 14 cases, 0 failures
+EXIT=0
+ROUND 2 END 2026-12-21T13:26:43.2317371+08:00 FAILURES=0

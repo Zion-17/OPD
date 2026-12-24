@@ -1,0 +1,27 @@
+{
+  "label": "v2 after copy backup",
+  "at": "2026-12-22T00:56:21.580Z",
+  "node": "v26.14.0",
+  "writes": 150,
+  "reads": 120,
+  "writePipeline": {
+    "count": 150,
+    "totalMs": 803.605,
+    "meanMs": 5.357,
+    "p50Ms": 5.135,
+    "p95Ms": 6.595,
+    "maxMs": 7.963,
+    "opsPerSecond": 186.659
+  },
+  "readState": {
+    "count": 120,
+    "totalMs": 50.773,
+    "meanMs": 0.423,
+    "p50Ms": 0.39,
+    "p95Ms": 0.664,
+    "maxMs": 0.871,
+    "opsPerSecond": 2363.475
+  },
+  "stateBytesApprox": 9643,
+  "finalRevision": 166
+}
